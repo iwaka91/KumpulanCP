@@ -1,11 +1,6 @@
 name: Bangun database CP
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'scripts/**'
-      - '.github/workflows/build-database.yml'
 permissions:
   contents: write
 jobs:
