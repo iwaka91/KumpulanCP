@@ -1,0 +1,3377 @@
+[
+  {
+    "section": "046-2025-I-I",
+    "annex": "I",
+    "subject": "PAUD",
+    "startPage": 7,
+    "phases": [
+      "Fondasi"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-I.1",
+    "annex": "II",
+    "subject": "Pendidikan Agama Islam Dan Budi Pekerti",
+    "startPage": 23,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": false
+  },
+  {
+    "section": "046-2025-II-I.2",
+    "annex": "II",
+    "subject": "Pendidikan Agama Kristen Dan Budi Pekerti",
+    "startPage": 30,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": false
+  },
+  {
+    "section": "046-2025-II-I.3",
+    "annex": "II",
+    "subject": "Pendidikan Agama Katolik Dan Budi Pekerti",
+    "startPage": 43,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": false
+  },
+  {
+    "section": "046-2025-II-I.4",
+    "annex": "II",
+    "subject": "Pendidikan Agama Hindu Dan Budi Pekerti",
+    "startPage": 52,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": false
+  },
+  {
+    "section": "046-2025-II-I.5",
+    "annex": "II",
+    "subject": "Pendidikan Agama Buddha Dan Budi Pekerti",
+    "startPage": 59,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": false
+  },
+  {
+    "section": "046-2025-II-I.6",
+    "annex": "II",
+    "subject": "Pendidikan Agama Khonghucu Dan Budi Pekerti",
+    "startPage": 67,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": false
+  },
+  {
+    "section": "046-2025-II-II",
+    "annex": "II",
+    "subject": "Pendidikan Pancasila",
+    "startPage": 76,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-III.1",
+    "annex": "II",
+    "subject": "Bahasa Indonesia",
+    "startPage": 88,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-III.2",
+    "annex": "II",
+    "subject": "Bahasa Indonesia Tingkat Lanjut",
+    "startPage": 100,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-IV.1",
+    "annex": "II",
+    "subject": "Matematika",
+    "startPage": 106,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-IV.2",
+    "annex": "II",
+    "subject": "Matematika Tingkat Lanjut",
+    "startPage": 120,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-V.1",
+    "annex": "II",
+    "subject": "Bahasa Inggris",
+    "startPage": 126,
+    "phases": [
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-V.2",
+    "annex": "II",
+    "subject": "Bahasa Inggris Tingkat Lanjut",
+    "startPage": 139,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-VI",
+    "annex": "II",
+    "subject": "Ilmu Pengetahuan Alam Dan Sosial (IPAS)",
+    "startPage": 146,
+    "phases": [
+      "B",
+      "C"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-VII",
+    "annex": "II",
+    "subject": "Ilmu Pengetahuan Alam (IPA)",
+    "startPage": 153,
+    "phases": [
+      "D",
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-VIII",
+    "annex": "II",
+    "subject": "Fisika",
+    "startPage": 160,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-IX",
+    "annex": "II",
+    "subject": "Kimia",
+    "startPage": 166,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-X",
+    "annex": "II",
+    "subject": "Biologi",
+    "startPage": 172,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-XI",
+    "annex": "II",
+    "subject": "Informatika",
+    "startPage": 177,
+    "phases": [
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-XII",
+    "annex": "II",
+    "subject": "Ilmu Pengetahuan Sosial",
+    "startPage": 186,
+    "phases": [
+      "D",
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-XIII.1",
+    "annex": "II",
+    "subject": "Sejarah",
+    "startPage": 195,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-XIII.2",
+    "annex": "II",
+    "subject": "Sejarah Tingkat Lanjut",
+    "startPage": 200,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-XIV",
+    "annex": "II",
+    "subject": "Geografi",
+    "startPage": 207,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-XV",
+    "annex": "II",
+    "subject": "Ekonomi",
+    "startPage": 214,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-XVI",
+    "annex": "II",
+    "subject": "Sosiologi",
+    "startPage": 220,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-XVII",
+    "annex": "II",
+    "subject": "Antropologi",
+    "startPage": 227,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-XVIII.1",
+    "annex": "II",
+    "subject": "Seni Musik",
+    "startPage": 234,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-XVIII.2",
+    "annex": "II",
+    "subject": "Seni Rupa",
+    "startPage": 243,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-XVIII.3",
+    "annex": "II",
+    "subject": "Seni Tari",
+    "startPage": 250,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-XVIII.4",
+    "annex": "II",
+    "subject": "Seni Teater",
+    "startPage": 260,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-XIX.1",
+    "annex": "II",
+    "subject": "Prakarya Budi Daya",
+    "startPage": 268,
+    "phases": [
+      "D",
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-XIX.2",
+    "annex": "II",
+    "subject": "Prakarya Kerajinan",
+    "startPage": 273,
+    "phases": [
+      "D",
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-XIX.3",
+    "annex": "II",
+    "subject": "Prakarya Pengolahan",
+    "startPage": 278,
+    "phases": [
+      "D",
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-XIX.4",
+    "annex": "II",
+    "subject": "Prakarya Rekayasa",
+    "startPage": 282,
+    "phases": [
+      "D",
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-XX.1",
+    "annex": "II",
+    "subject": "Prakarya Dan Kewirausahaan Budi Daya",
+    "startPage": 287,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-XX.2",
+    "annex": "II",
+    "subject": "Prakarya Dan Kewirausahaan Kerajinan",
+    "startPage": 290,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-XX.3",
+    "annex": "II",
+    "subject": "Prakarya Dan Kewirausahaan Pengolahan",
+    "startPage": 295,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-XX.4",
+    "annex": "II",
+    "subject": "Prakarya Dan Kewirausahaan Rekayasa",
+    "startPage": 298,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-XXI",
+    "annex": "II",
+    "subject": "Pendidikan Jasmani, Olahraga, Dan Kesehatan",
+    "startPage": 302,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-XXII",
+    "annex": "II",
+    "subject": "Bahasa Arab",
+    "startPage": 316,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-XXIII",
+    "annex": "II",
+    "subject": "Bahasa Jepang",
+    "startPage": 319,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-XXIV",
+    "annex": "II",
+    "subject": "Bahasa Jerman",
+    "startPage": 322,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-XXV",
+    "annex": "II",
+    "subject": "Bahasa Korea",
+    "startPage": 326,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-XXVI",
+    "annex": "II",
+    "subject": "Bahasa Mandarin",
+    "startPage": 330,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-XXVII",
+    "annex": "II",
+    "subject": "Bahasa Prancis",
+    "startPage": 334,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-II-XXVIII",
+    "annex": "II",
+    "subject": "Koding Dan Kecerdasan Artifisial",
+    "startPage": 338,
+    "phases": [
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-II",
+    "annex": "III",
+    "subject": "Sejarah SMK/MAK",
+    "startPage": 348,
+    "phases": [
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-III",
+    "annex": "III",
+    "subject": "Projek Ilmu Pengetahuan Alam Dan Sosial",
+    "startPage": 356,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-IV",
+    "annex": "III",
+    "subject": "Koding Dan Kecerdasan Artifisial",
+    "startPage": 361,
+    "phases": [
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.1",
+    "annex": "III",
+    "subject": "Dasar-Dasar Teknik Perawatan Gedung",
+    "startPage": 367,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.2",
+    "annex": "III",
+    "subject": "Dasar-Dasar Konstruksi Dan Perawatan Bangunan Sipil",
+    "startPage": 371,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.3",
+    "annex": "III",
+    "subject": "Dasar-Dasar Teknik Konstruksi Dan Perumahan",
+    "startPage": 375,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.4",
+    "annex": "III",
+    "subject": "Dasar-Dasar Desain Pemodelan Dan Informasi Bangunan",
+    "startPage": 379,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.5",
+    "annex": "III",
+    "subject": "Dasar-Dasar Teknik Furnitur",
+    "startPage": 383,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.6",
+    "annex": "III",
+    "subject": "Dasar-Dasar Teknik Mesin",
+    "startPage": 388,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.7",
+    "annex": "III",
+    "subject": "Dasar-Dasar Teknik Otomotif",
+    "startPage": 392,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.8",
+    "annex": "III",
+    "subject": "Dasar-Dasar Teknik Pengelasan Dan Fabrikasi Logam",
+    "startPage": 397,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.9",
+    "annex": "III",
+    "subject": "Dasar-Dasar Teknik Logistik",
+    "startPage": 402,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.10",
+    "annex": "III",
+    "subject": "Dasar-Dasar Teknik Elektronika",
+    "startPage": 406,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.11",
+    "annex": "III",
+    "subject": "Dasar-Dasar Teknik Pesawat Udara",
+    "startPage": 414,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.12",
+    "annex": "III",
+    "subject": "Dasar-Dasar Teknik Konstruksi Kapal",
+    "startPage": 419,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.13",
+    "annex": "III",
+    "subject": "Dasar-Dasar Kimia Analisis",
+    "startPage": 423,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.14",
+    "annex": "III",
+    "subject": "Dasar-Dasar Teknik Kimia Industri",
+    "startPage": 426,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.15",
+    "annex": "III",
+    "subject": "Dasar-Dasar Teknik Tekstil",
+    "startPage": 430,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.16",
+    "annex": "III",
+    "subject": "Dasar-Dasar Teknik Ketenagalistrikan",
+    "startPage": 433,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.17",
+    "annex": "III",
+    "subject": "Dasar-Dasar Teknik Energi Terbarukan",
+    "startPage": 437,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.18",
+    "annex": "III",
+    "subject": "Dasar-Dasar Teknik Geospasial",
+    "startPage": 441,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.19",
+    "annex": "III",
+    "subject": "Dasar-Dasar Teknik Geologi Pertambangan",
+    "startPage": 444,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.20",
+    "annex": "III",
+    "subject": "Dasar-Dasar Teknik Perminyakan",
+    "startPage": 449,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.21",
+    "annex": "III",
+    "subject": "Dasar-Dasar Pengembangan Perangkat Lunak Dan Gim",
+    "startPage": 452,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.22",
+    "annex": "III",
+    "subject": "Dasar-Dasar Teknik Jaringan Komputer Dan Telekomunikasi",
+    "startPage": 458,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.23",
+    "annex": "III",
+    "subject": "Dasar-Dasar Layanan Kesehatan",
+    "startPage": 462,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.24",
+    "annex": "III",
+    "subject": "Dasar-Dasar Teknik Laboratorium Medik",
+    "startPage": 467,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.25",
+    "annex": "III",
+    "subject": "Dasar-Dasar Teknologi Farmasi",
+    "startPage": 471,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.26",
+    "annex": "III",
+    "subject": "Dasar-Dasar Pekerjaan Sosial",
+    "startPage": 474,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.27",
+    "annex": "III",
+    "subject": "Dasar-Dasar Agribisnis Tanaman",
+    "startPage": 478,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.28",
+    "annex": "III",
+    "subject": "Dasar-Dasar Agribisnis Ternak",
+    "startPage": 482,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.29",
+    "annex": "III",
+    "subject": "Dasar-Dasar Agribisnis Perikanan",
+    "startPage": 485,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.30",
+    "annex": "III",
+    "subject": "Dasar-Dasar Usaha Pertanian Terpadu",
+    "startPage": 492,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.31",
+    "annex": "III",
+    "subject": "Dasar-Dasar Agriteknologi Pengolahan Hasil Pertanian",
+    "startPage": 497,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.32",
+    "annex": "III",
+    "subject": "Dasar-Dasar Kehutanan",
+    "startPage": 503,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.33",
+    "annex": "III",
+    "subject": "Dasar-Dasar Teknika Kapal Penangkap Ikan",
+    "startPage": 509,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.34",
+    "annex": "III",
+    "subject": "Dasar-Dasar Nautika Kapal Penangkap Ikan",
+    "startPage": 514,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.35",
+    "annex": "III",
+    "subject": "Dasar-Dasar Teknika Kapal Niaga",
+    "startPage": 519,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.36",
+    "annex": "III",
+    "subject": "Dasar-Dasar Nautika Kapal Niaga",
+    "startPage": 523,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.37",
+    "annex": "III",
+    "subject": "Dasar-Dasar Pemasaran",
+    "startPage": 528,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.38",
+    "annex": "III",
+    "subject": "Dasar-Dasar Manajemen Perkantoran Dan Layanan Bisnis",
+    "startPage": 533,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.39",
+    "annex": "III",
+    "subject": "Dasar-Dasar Akuntansi Dan Keuangan Lembaga",
+    "startPage": 536,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.40",
+    "annex": "III",
+    "subject": "Dasar-Dasar Usaha Layanan Wisata",
+    "startPage": 540,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.41",
+    "annex": "III",
+    "subject": "Dasar-Dasar Perhotelan",
+    "startPage": 544,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.42",
+    "annex": "III",
+    "subject": "Dasar-Dasar Kuliner",
+    "startPage": 546,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.43",
+    "annex": "III",
+    "subject": "Dasar-Dasar Kecantikan Dan Spa",
+    "startPage": 550,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.44",
+    "annex": "III",
+    "subject": "Dasar-Dasar Seni Rupa",
+    "startPage": 553,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.45",
+    "annex": "III",
+    "subject": "Dasar-Dasar Desain Komunikasi Visual",
+    "startPage": 558,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.46",
+    "annex": "III",
+    "subject": "Dasar-Dasar Desain Dan Produksi Kriya",
+    "startPage": 562,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.47",
+    "annex": "III",
+    "subject": "Dasar-Dasar Seni Pertunjukan",
+    "startPage": 566,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.48",
+    "annex": "III",
+    "subject": "Dasar-Dasar Broadcasting Dan Perfilman",
+    "startPage": 570,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.49",
+    "annex": "III",
+    "subject": "Dasar-Dasar Animasi",
+    "startPage": 574,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-V.50",
+    "annex": "III",
+    "subject": "Dasar-Dasar Busana",
+    "startPage": 582,
+    "phases": [
+      "E"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.1",
+    "annex": "III",
+    "subject": "Teknik Perawatan Gedung",
+    "startPage": 587,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.2",
+    "annex": "III",
+    "subject": "Konstruksi Jalan, Irigasi, Dan Jembatan",
+    "startPage": 591,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.3",
+    "annex": "III",
+    "subject": "Konstruksi Jalan Dan Jembatan",
+    "startPage": 596,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.4",
+    "annex": "III",
+    "subject": "Teknik Konstruksi Dan Perumahan",
+    "startPage": 601,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.5",
+    "annex": "III",
+    "subject": "Konstruksi Gedung Dan Sanitasi",
+    "startPage": 604,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.6",
+    "annex": "III",
+    "subject": "Desain Pemodelan Dan Informasi Bangunan",
+    "startPage": 607,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.7",
+    "annex": "III",
+    "subject": "Desain Interior Dan Teknik Furnitur",
+    "startPage": 611,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.8",
+    "annex": "III",
+    "subject": "Desain Dan Teknik Furnitur",
+    "startPage": 616,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.9",
+    "annex": "III",
+    "subject": "Teknik Pemesinan",
+    "startPage": 619,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.10",
+    "annex": "III",
+    "subject": "Teknik Mekanik Industri",
+    "startPage": 623,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.11",
+    "annex": "III",
+    "subject": "Teknik Pengecoran Logam",
+    "startPage": 628,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.12",
+    "annex": "III",
+    "subject": "Desain Gambar Mesin",
+    "startPage": 631,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.13",
+    "annex": "III",
+    "subject": "Teknik Pemesinan Pesawat Udara",
+    "startPage": 635,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.14",
+    "annex": "III",
+    "subject": "Teknik Konstruksi Rangka Pesawat Udara",
+    "startPage": 640,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.15",
+    "annex": "III",
+    "subject": "Teknik Pemesinan Kapal",
+    "startPage": 643,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.16",
+    "annex": "III",
+    "subject": "Teknik Kendaraan Ringan",
+    "startPage": 647,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.17",
+    "annex": "III",
+    "subject": "Teknik Sepeda Motor",
+    "startPage": 652,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.18",
+    "annex": "III",
+    "subject": "Teknik Alat Berat",
+    "startPage": 656,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.19",
+    "annex": "III",
+    "subject": "Teknik Ototronik",
+    "startPage": 660,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.20",
+    "annex": "III",
+    "subject": "Teknik Bodi Kendaraan Ringan",
+    "startPage": 665,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.21",
+    "annex": "III",
+    "subject": "Teknik Pengelasan",
+    "startPage": 669,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.22",
+    "annex": "III",
+    "subject": "Teknik Pengelasan Kapal",
+    "startPage": 673,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.23",
+    "annex": "III",
+    "subject": "Teknik Konstruksi Badan Pesawat Udara (Aircraft Sheet Metal Forming)",
+    "startPage": 677,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.24",
+    "annex": "III",
+    "subject": "Teknik Fabrikasi Logam Dan Manufaktur",
+    "startPage": 683,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.25",
+    "annex": "III",
+    "subject": "Teknik Pengendalian Produksi",
+    "startPage": 689,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.26",
+    "annex": "III",
+    "subject": "Teknik Logistik",
+    "startPage": 693,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.27",
+    "annex": "III",
+    "subject": "Teknik Audio Video",
+    "startPage": 696,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.28",
+    "annex": "III",
+    "subject": "Teknik Mekatronika",
+    "startPage": 701,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.29",
+    "annex": "III",
+    "subject": "Teknik Elektronika Industri",
+    "startPage": 705,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.30",
+    "annex": "III",
+    "subject": "Teknik Otomasi Industri",
+    "startPage": 708,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.31",
+    "annex": "III",
+    "subject": "Teknik Elektronika Komunikasi",
+    "startPage": 711,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.32",
+    "annex": "III",
+    "subject": "Teknik Instrumentasi Medik",
+    "startPage": 717,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.33",
+    "annex": "III",
+    "subject": "Teknik Elektronika Pesawat Udara",
+    "startPage": 723,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.34",
+    "annex": "III",
+    "subject": "Instrumentasi Dan Otomatisasi Proses",
+    "startPage": 727,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.35",
+    "annex": "III",
+    "subject": "Airframe Powerplant",
+    "startPage": 732,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.36",
+    "annex": "III",
+    "subject": "Electrical Avionic",
+    "startPage": 740,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.37",
+    "annex": "III",
+    "subject": "Desain Rancang Bangun Kapal",
+    "startPage": 745,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.38",
+    "annex": "III",
+    "subject": "Konstruksi Kapal Baja",
+    "startPage": 749,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.39",
+    "annex": "III",
+    "subject": "Konstruksi Kapal Non Baja",
+    "startPage": 754,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.40",
+    "annex": "III",
+    "subject": "Interior Kapal",
+    "startPage": 757,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.41",
+    "annex": "III",
+    "subject": "Kimia Analisis",
+    "startPage": 763,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.42",
+    "annex": "III",
+    "subject": "Analisis Pengujian Laboratorium",
+    "startPage": 766,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.43",
+    "annex": "III",
+    "subject": "Teknik Kimia Industri",
+    "startPage": 770,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.44",
+    "annex": "III",
+    "subject": "Kimia Tekstil",
+    "startPage": 775,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.45",
+    "annex": "III",
+    "subject": "Teknik Pembuatan Serat Filamen",
+    "startPage": 779,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.46",
+    "annex": "III",
+    "subject": "Teknik Pembuatan Benang Stapel",
+    "startPage": 783,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.47",
+    "annex": "III",
+    "subject": "Teknik Pembuatan Kain",
+    "startPage": 787,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.48",
+    "annex": "III",
+    "subject": "Teknik Penyempurnaan Tekstil",
+    "startPage": 791,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.49",
+    "annex": "III",
+    "subject": "Teknik Instalasi Tenaga Listrik",
+    "startPage": 795,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.50",
+    "annex": "III",
+    "subject": "Teknik Pembangkit Tenaga Listrik",
+    "startPage": 800,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.51",
+    "annex": "III",
+    "subject": "Teknik Jaringan Tenaga Listrik",
+    "startPage": 804,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.52",
+    "annex": "III",
+    "subject": "Teknik Pemanasan, Tata Udara, Dan Pendinginan",
+    "startPage": 809,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.53",
+    "annex": "III",
+    "subject": "Teknik Kelistrikan Pesawat Udara",
+    "startPage": 813,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.54",
+    "annex": "III",
+    "subject": "Teknik Kelistrikan Kapal",
+    "startPage": 817,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.55",
+    "annex": "III",
+    "subject": "Teknik Energi Surya Hidro Dan Angin",
+    "startPage": 822,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.56",
+    "annex": "III",
+    "subject": "Teknik Energi Biomassa",
+    "startPage": 825,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.57",
+    "annex": "III",
+    "subject": "Teknik Geomatika",
+    "startPage": 829,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.58",
+    "annex": "III",
+    "subject": "Informasi Geospasial",
+    "startPage": 833,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.59",
+    "annex": "III",
+    "subject": "Geologi Pertambangan",
+    "startPage": 837,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.60",
+    "annex": "III",
+    "subject": "Teknik Produksi Minyak Dan Gas",
+    "startPage": 842,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.61",
+    "annex": "III",
+    "subject": "Teknik Pemboran Minyak Dan Gas",
+    "startPage": 846,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.62",
+    "annex": "III",
+    "subject": "Teknik Pengolahan Minyak, Gas, Dan Petrokimia",
+    "startPage": 850,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.63",
+    "annex": "III",
+    "subject": "Rekayasa Perangkat Lunak",
+    "startPage": 855,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.64",
+    "annex": "III",
+    "subject": "Pengembangan Gim",
+    "startPage": 859,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.65",
+    "annex": "III",
+    "subject": "Sistem Informasi, Jaringan, Dan Aplikasi",
+    "startPage": 863,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.66",
+    "annex": "III",
+    "subject": "Teknik Komputer Dan Jaringan",
+    "startPage": 869,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.67",
+    "annex": "III",
+    "subject": "Teknik Jaringan Akses Telekomunikasi",
+    "startPage": 875,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.68",
+    "annex": "III",
+    "subject": "Teknik Transmisi Telekomunikasi",
+    "startPage": 879,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.69",
+    "annex": "III",
+    "subject": "Layanan Penunjang Keperawatan Dan Caregiving",
+    "startPage": 882,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.70",
+    "annex": "III",
+    "subject": "Layanan Penunjang Dental Care",
+    "startPage": 887,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.71",
+    "annex": "III",
+    "subject": "Layanan Penunjang Laboratorium Medik",
+    "startPage": 891,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.72",
+    "annex": "III",
+    "subject": "Layanan Penunjang Kefarmasian Klinis Dan Komunitas",
+    "startPage": 895,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.73",
+    "annex": "III",
+    "subject": "Farmasi Industri",
+    "startPage": 898,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.74",
+    "annex": "III",
+    "subject": "Pekerjaan Sosial",
+    "startPage": 901,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.75",
+    "annex": "III",
+    "subject": "Agribisnis Tanaman Perkebunan",
+    "startPage": 908,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.76",
+    "annex": "III",
+    "subject": "Agribisnis Tanaman Pangan Dan Hortikultura",
+    "startPage": 914,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.77",
+    "annex": "III",
+    "subject": "Agribisnis Perbenihan Tanaman",
+    "startPage": 919,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.78",
+    "annex": "III",
+    "subject": "Agribisnis Lanskap Dan Pertamanan",
+    "startPage": 923,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.79",
+    "annex": "III",
+    "subject": "Agribisnis Ternak Ruminansia",
+    "startPage": 927,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.80",
+    "annex": "III",
+    "subject": "Agribisnis Ternak Unggas",
+    "startPage": 932,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.81",
+    "annex": "III",
+    "subject": "Kesehatan Hewan",
+    "startPage": 936,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.82",
+    "annex": "III",
+    "subject": "Agribisnis Ikan Hias",
+    "startPage": 940,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.83",
+    "annex": "III",
+    "subject": "Agribisnis Perikanan Payau Dan Laut",
+    "startPage": 945,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.84",
+    "annex": "III",
+    "subject": "Agribisnis Perikanan Air Tawar",
+    "startPage": 954,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.85",
+    "annex": "III",
+    "subject": "Agribisnis Rumput Laut",
+    "startPage": 961,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.86",
+    "annex": "III",
+    "subject": "Usaha Pertanian Terpadu",
+    "startPage": 969,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.87",
+    "annex": "III",
+    "subject": "Mekanisasi Pertanian",
+    "startPage": 974,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.88",
+    "annex": "III",
+    "subject": "Agribisnis Pengolahan Hasil Pertanian",
+    "startPage": 978,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.89",
+    "annex": "III",
+    "subject": "Agribisnis Pengolahan Hasil Perikanan",
+    "startPage": 982,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.90",
+    "annex": "III",
+    "subject": "Pengawasan Mutu Hasil Pertanian",
+    "startPage": 987,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.91",
+    "annex": "III",
+    "subject": "Kehutanan",
+    "startPage": 992,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.92",
+    "annex": "III",
+    "subject": "Teknika Kapal Penangkap Ikan",
+    "startPage": 998,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.93",
+    "annex": "III",
+    "subject": "Nautika Kapal Penangkap Ikan",
+    "startPage": 1003,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.94",
+    "annex": "III",
+    "subject": "Teknika Kapal Niaga",
+    "startPage": 1009,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.95",
+    "annex": "III",
+    "subject": "Nautika Kapal Niaga",
+    "startPage": 1016,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.96",
+    "annex": "III",
+    "subject": "Bisnis Digital",
+    "startPage": 1024,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.97",
+    "annex": "III",
+    "subject": "Bisnis Ritel",
+    "startPage": 1028,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.98",
+    "annex": "III",
+    "subject": "Manajemen Perkantoran",
+    "startPage": 1033,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.99",
+    "annex": "III",
+    "subject": "Manajemen Logistik",
+    "startPage": 1037,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.100",
+    "annex": "III",
+    "subject": "Layanan Perbankan",
+    "startPage": 1043,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.101",
+    "annex": "III",
+    "subject": "Layanan Perbankan Syariah",
+    "startPage": 1049,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.102",
+    "annex": "III",
+    "subject": "Akuntansi",
+    "startPage": 1054,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.103",
+    "annex": "III",
+    "subject": "Usaha Layanan Wisata",
+    "startPage": 1059,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.104",
+    "annex": "III",
+    "subject": "Ekowisata",
+    "startPage": 1064,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.105",
+    "annex": "III",
+    "subject": "Perhotelan",
+    "startPage": 1070,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.106",
+    "annex": "III",
+    "subject": "Kuliner",
+    "startPage": 1073,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.107",
+    "annex": "III",
+    "subject": "Tata Kecantikan Kulit Dan Rambut",
+    "startPage": 1078,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.108",
+    "annex": "III",
+    "subject": "Spa Dan Beauty Therapy",
+    "startPage": 1086,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.109",
+    "annex": "III",
+    "subject": "Seni Lukis",
+    "startPage": 1091,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.110",
+    "annex": "III",
+    "subject": "Seni Patung",
+    "startPage": 1096,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.111",
+    "annex": "III",
+    "subject": "Desain Komunikasi Visual",
+    "startPage": 1101,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.112",
+    "annex": "III",
+    "subject": "Teknik Grafika",
+    "startPage": 1107,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.113",
+    "annex": "III",
+    "subject": "Kriya Kreatif Batik Dan Tekstil",
+    "startPage": 1112,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.114",
+    "annex": "III",
+    "subject": "Kriya Kreatif Kulit Dan Imitasi",
+    "startPage": 1119,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.115",
+    "annex": "III",
+    "subject": "Kriya Keramik",
+    "startPage": 1123,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.116",
+    "annex": "III",
+    "subject": "Kriya Kreatif Logam Dan Perhiasan",
+    "startPage": 1128,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.117",
+    "annex": "III",
+    "subject": "Kriya Kreatif Kayu Dan Rotan",
+    "startPage": 1133,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.118",
+    "annex": "III",
+    "subject": "Seni Musik",
+    "startPage": 1137,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.119",
+    "annex": "III",
+    "subject": "Seni Tari",
+    "startPage": 1142,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.120",
+    "annex": "III",
+    "subject": "Seni Karawitan",
+    "startPage": 1146,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.121",
+    "annex": "III",
+    "subject": "Seni Pedalangan",
+    "startPage": 1150,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.122",
+    "annex": "III",
+    "subject": "Seni Teater",
+    "startPage": 1154,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.123",
+    "annex": "III",
+    "subject": "Tata Artistik Teater",
+    "startPage": 1157,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.124",
+    "annex": "III",
+    "subject": "Produksi Dan Siaran Program Radio",
+    "startPage": 1160,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.125",
+    "annex": "III",
+    "subject": "Produksi Dan Siaran Program Televisi",
+    "startPage": 1165,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.126",
+    "annex": "III",
+    "subject": "Produksi Film",
+    "startPage": 1170,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.127",
+    "annex": "III",
+    "subject": "Animasi",
+    "startPage": 1174,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VI.128",
+    "annex": "III",
+    "subject": "Desain Dan Produksi Busana",
+    "startPage": 1178,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VII",
+    "annex": "III",
+    "subject": "Kreativitas, Inovasi, Dan Kewirausahaan",
+    "startPage": 1183,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-VIII",
+    "annex": "III",
+    "subject": "Mata Pelajaran Pilihan SMK/MAK",
+    "startPage": 1186,
+    "phases": [],
+    "active": true
+  },
+  {
+    "section": "046-2025-III-IX",
+    "annex": "III",
+    "subject": "Praktik Kerja Lapangan",
+    "startPage": 1187,
+    "phases": [
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-IV-I",
+    "annex": "IV",
+    "subject": "Muatan Pemberdayaan",
+    "startPage": 1191,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-IV-II",
+    "annex": "IV",
+    "subject": "Muatan Keterampilan Robotika",
+    "startPage": 1203,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-IV-III",
+    "annex": "IV",
+    "subject": "Muatan Keterampilan Pengelolaan Sampah",
+    "startPage": 1211,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-IV-IV",
+    "annex": "IV",
+    "subject": "Muatan Keterampilan Pertanian Terpadu",
+    "startPage": 1219,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-IV-V",
+    "annex": "IV",
+    "subject": "Muatan Keterampilan Barista",
+    "startPage": 1229,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-IV-VI",
+    "annex": "IV",
+    "subject": "Muatan Keterampilan Perikanan Tangkap",
+    "startPage": 1237,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-IV-VII",
+    "annex": "IV",
+    "subject": "Muatan Keterampilan Tata Boga",
+    "startPage": 1246,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-IV-VIII",
+    "annex": "IV",
+    "subject": "Muatan Keterampilan Tata Busana",
+    "startPage": 1254,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-IV-IX",
+    "annex": "IV",
+    "subject": "Muatan Keterampilan Komputer Aplikasi Perkantoran",
+    "startPage": 1262,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-IV-X",
+    "annex": "IV",
+    "subject": "Muatan Keterampilan Kreator Konten",
+    "startPage": 1270,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-IV-XI",
+    "annex": "IV",
+    "subject": "Muatan Keterampilan Koding Dan Kecerdasan Artifisial",
+    "startPage": 1279,
+    "phases": [
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-I.1",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Pendidikan Agama Islam Dan Budi Pekerti",
+    "startPage": 1288,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": false
+  },
+  {
+    "section": "046-2025-V-I.2",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Pendidikan Agama Kristen Dan Budi Pekerti",
+    "startPage": 1295,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": false
+  },
+  {
+    "section": "046-2025-V-I.3",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Pendidikan Agama Katolik Dan Budi Pekerti",
+    "startPage": 1306,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": false
+  },
+  {
+    "section": "046-2025-V-I.4",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Pendidikan Agama Hindu Dan Budi Pekerti",
+    "startPage": 1313,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": false
+  },
+  {
+    "section": "046-2025-V-I.5",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Pendidikan Agama Buddha Dan Budi Pekerti",
+    "startPage": 1320,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": false
+  },
+  {
+    "section": "046-2025-V-I.6",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Pendidikan Agama Khonghucu Dan Budi Pekerti",
+    "startPage": 1327,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": false
+  },
+  {
+    "section": "046-2025-V-II",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Pendidikan Pancasila",
+    "startPage": 1333,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-III",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Bahasa Indonesia",
+    "startPage": 1344,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-IV",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Matematika",
+    "startPage": 1354,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-V",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Bahasa Inggris",
+    "startPage": 1364,
+    "phases": [
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-VI",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Ilmu Pengetahuan Alam Dan Sosial",
+    "startPage": 1373,
+    "phases": [
+      "B",
+      "C"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-VII",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Ilmu Pengetahuan Alam",
+    "startPage": 1379,
+    "phases": [
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-VIII",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Ilmu Pengetahuan Sosial",
+    "startPage": 1389,
+    "phases": [
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-IX.1",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Seni Musik",
+    "startPage": 1399,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-IX.2",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Seni Rupa",
+    "startPage": 1410,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-IX.3",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Seni Tari",
+    "startPage": 1421,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-IX.4",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Seni Teater",
+    "startPage": 1430,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-X",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Pendidikan Jasmani, Olahraga, Dan Kesehatan",
+    "startPage": 1439,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-XI",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Keterampilan Perbengkelan Sepeda Motor",
+    "startPage": 1451,
+    "phases": [
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-XII",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Keterampilan Seni Membatik",
+    "startPage": 1455,
+    "phases": [
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-XIII",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Keterampilan Tata Gerha",
+    "startPage": 1463,
+    "phases": [
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-XIV",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Keterampilan Pijat (Massage)",
+    "startPage": 1469,
+    "phases": [
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-XV",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Keterampilan Budi Daya Peternakan Unggas",
+    "startPage": 1477,
+    "phases": [
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-XVI",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Keterampilan Cetak Sablon",
+    "startPage": 1486,
+    "phases": [
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-XVII",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Keterampilan Budi Daya Perikanan",
+    "startPage": 1493,
+    "phases": [
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-XVIII",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Keterampilan Fotografi",
+    "startPage": 1498,
+    "phases": [
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-XIX",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Keterampilan Teknologi Informasi Dan Komunikasi",
+    "startPage": 1503,
+    "phases": [
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-XX",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Keterampilan Tata Busana",
+    "startPage": 1510,
+    "phases": [
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-XXI",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Keterampilan Tata Boga",
+    "startPage": 1518,
+    "phases": [
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-XXII",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Keterampilan Budi Daya Tanaman Hortikultura",
+    "startPage": 1523,
+    "phases": [
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-XXIII",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Keterampilan Tata Kecantikan",
+    "startPage": 1531,
+    "phases": [
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-XXIV",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Keterampilan Suvenir",
+    "startPage": 1538,
+    "phases": [
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-XXV",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Keterampilan Elektronika Alat Rumah Tangga",
+    "startPage": 1548,
+    "phases": [
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-XXVI",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Keterampilan Seni Tari",
+    "startPage": 1554,
+    "phases": [
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-XXVII",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Keterampilan Desain Grafis",
+    "startPage": 1562,
+    "phases": [
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-XXVIII",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Keterampilan Penyiaran Radio",
+    "startPage": 1570,
+    "phases": [
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-XXIX",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Keterampilan Seni Lukis",
+    "startPage": 1575,
+    "phases": [
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-XXX",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Keterampilan Seni Musik",
+    "startPage": 1583,
+    "phases": [
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-XXXI",
+    "annex": "V",
+    "subject": "Pendidikan Khusus Keterampilan Koding Dan Kecerdasan Artifisial",
+    "startPage": 1592,
+    "phases": [
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-XXXII.1",
+    "annex": "V",
+    "subject": "Fase Fondasi Program Kebutuhan Khusus: Pengembangan Orientasi, Mobilitas, Sosial, Dan Komunikasi (POMSK) Untuk Murid Dengan Hambatan Penglihatan/Tunanetra",
+    "startPage": 1599,
+    "phases": [
+      "Fondasi"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-XXXII.2",
+    "annex": "V",
+    "subject": "Fase Fondasi Program Kebutuhan Khusus Pengembangan Komunikasi, Persepsi Bunyi, Dan Irama (PKPBI)",
+    "startPage": 1602,
+    "phases": [
+      "Fondasi"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-XXII.3",
+    "annex": "V",
+    "subject": "Fase Fondasi Program Kebutuhan Khusus Pengembangan Diri Untuk Murid Berkebutuhan Khusus Hambatan Intelektual/Tunagrahita",
+    "startPage": 1606,
+    "phases": [
+      "Fondasi"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-XXXII.4",
+    "annex": "V",
+    "subject": "Fase Fondasi Program Kebutuhan Khusus Pengembangan Diri Dan Gerak Untuk Murid Berkebutuhan Khusus Dengan Hambatan Fisik/Tunadaksa",
+    "startPage": 1609,
+    "phases": [
+      "Fondasi"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-XXXII.5",
+    "annex": "V",
+    "subject": "Fase Fondasi Program Kebutuhan Khusus Pengembangan Interaksi Sosial, Komunikasi, Dan Perilaku Murid Berkebutuhan Khusus Dengan Autisme",
+    "startPage": 1613,
+    "phases": [
+      "Fondasi"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-XXXIII.1",
+    "annex": "V",
+    "subject": "Program Kebutuhan Khusus Pengembangan Orientasi, Mobilitas, Sosial Dan Komunikasi (Pomsk) Untuk Murid Dengan Hambatan Penglihatan/Tunanetra",
+    "startPage": 1616,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-XXXIII.2",
+    "annex": "V",
+    "subject": "Program Kebutuhan Khusus Pengembangan Komunikasi, Persepsi Bunyi, Dan Irama (PKPBI)",
+    "startPage": 1631,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-XXXIII.3",
+    "annex": "V",
+    "subject": "Program Kebutuhan Khusus Pengembangan Diri Untuk Murid Berkebutuhan Khusus Hambatan Intelektual/Tunagrahita",
+    "startPage": 1650,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-XXXIII.4",
+    "annex": "V",
+    "subject": "Program Kebutuhan Khusus Pengembangan Diri Dan Gerak Untuk Murid Berkebutuhan Khusus Dengan Hambatan Fisik/Tunadaksa",
+    "startPage": 1664,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "046-2025-V-XXXIII.5",
+    "annex": "V",
+    "subject": "Program Kebutuhan Khusus Pengembangan Interaksi Sosial, Komunikasi, Dan Perilaku Peserta Didik Berkebutuhan Khusus Dengan Autisme",
+    "startPage": 1679,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "020-2026-I-1.1",
+    "annex": "I",
+    "subject": "Pendidikan Agama Islam Dan Budi Pekerti",
+    "startPage": 4,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "020-2026-I-1.2",
+    "annex": "I",
+    "subject": "Pendidikan Agama Kristen Dan Budi Pekerti",
+    "startPage": 9,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "020-2026-I-1.3",
+    "annex": "I",
+    "subject": "Pendidikan Agama Katolik Dan Budi Pekerti",
+    "startPage": 18,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "020-2026-I-1.4",
+    "annex": "I",
+    "subject": "Pendidikan Agama Hindu Dan Budi Pekerti",
+    "startPage": 25,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "020-2026-I-1.5",
+    "annex": "I",
+    "subject": "Pendidikan Agama Buddha Dan Budi Pekerti",
+    "startPage": 30,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "020-2026-I-1.6",
+    "annex": "I",
+    "subject": "Pendidikan Agama Khonghucu Dan Budi Pekerti",
+    "startPage": 38,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "020-2026-II-2.1",
+    "annex": "II",
+    "subject": "Pendidikan Khusus Agama Islam Dan Budi Pekerti",
+    "startPage": 45,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "020-2026-II-2.2",
+    "annex": "II",
+    "subject": "Pendidikan Khusus Agama Kristen Dan Budi Pekerti",
+    "startPage": 50,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "020-2026-II-2.3",
+    "annex": "II",
+    "subject": "Pendidikan Khusus Agama Katolik Dan Budi Pekerti",
+    "startPage": 59,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "020-2026-II-2.4",
+    "annex": "II",
+    "subject": "Pendidikan Khusus Agama Hindu Dan Budi Pekerti",
+    "startPage": 63,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "020-2026-II-2.5",
+    "annex": "II",
+    "subject": "Pendidikan Khusus Agama Buddha Dan Budi Pekerti",
+    "startPage": 68,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  },
+  {
+    "section": "020-2026-II-2.6",
+    "annex": "II",
+    "subject": "Pendidikan Khusus Agama Khonghucu Dan Budi Pekerti",
+    "startPage": 75,
+    "phases": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "active": true
+  }
+]

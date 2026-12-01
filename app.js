@@ -1,28 +1,86 @@
-(()=>{'use strict';
-const el=id=>document.getElementById(id), out=el('result'),grade=el('jenjang'),subject=el('mapel'),phase=el('fase');
-const GRADES=['PAUD','SD/MI','SMP/MTs','SMA/MA','SMK/MAK','Paket A','Paket B','Paket C','Pendidikan Khusus'];
-const PHASES={'PAUD':['Fondasi'],'SD/MI':['A','B','C'],'SMP/MTs':['D'],'SMA/MA':['E','F'],'SMK/MAK':['E','F'],'Paket A':['A','B','C'],'Paket B':['D'],'Paket C':['E','F'],'Pendidikan Khusus':['Fondasi','A','B','C','D','E','F']};
-let db,promptInstall;
-const canon=t=>String(t||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
-function name(r){let s=r.subject.replace(/\bSmk\s*\/\s*Mak\b/ig,'SMK/MAK');if(r.group==='SMK'&&/^Sejarah SMK\/MAK$/i.test(s))return 'Sejarah';if(r.group==='Khusus')s=s.replace(/^Pendidikan Khusus\s+/i,'');return s;}
-function supports(r,g){if(r.group==='PAUD')return g==='PAUD';if(r.group==='Khusus')return g==='Pendidikan Khusus';if(g==='PAUD'||g==='Pendidikan Khusus'||!PHASES[g]?.includes(r.phase))return false;if(r.group==='Umum')return true;if(r.group==='SMK')return g==='SMK/MAK';if(r.group==='Paket')return g.startsWith('Paket ');return false;}
-const list=g=>(db?.records||[]).filter(r=>supports(r,g)), text=(tag,cls,value)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(value!==undefined)a.textContent=value;return a};
-function opts(select,values,placeholder,selected){select.replaceChildren();const empty=new Option(placeholder,'');select.add(empty);for(const v of values)select.add(new Option(v.label,v.value));select.value=values.some(v=>v.value===selected)?selected:(values[0]?.value||'');}
-function refresh(keep){const g=grade.value,s=keep?subject.value:null,p=keep?phase.value:null;const names=[...new Set(list(g).map(name))].sort((a,b)=>a.localeCompare(b,'id'));opts(subject,names.map(v=>({label:v,value:v})),'Pilih mata pelajaran',s);opts(phase,(PHASES[g]||[]).map(v=>({label:v==='Fondasi'?'Fase Fondasi':'Fase '+v,value:v})),'Pilih fase',p);el('submit').disabled=!names.length;out.replaceChildren();}
-function sourceLink(r){return db.sources[r.source]+'#page='+r.pageStart;}
-function card(r,g){const c=text('article','result-card'),head=text('div','card-heading'),info=text('div');info.append(text('div','overline','FASE '+r.phase+' · '+g),text('h2','',name(r)),text('p','subline','Lampiran '+r.annex+' · Halaman '+r.pageStart+'–'+r.pageEnd+' · '+(r.source==='020-2026'?'BKPDM 020/2026':'BSKAP 046/H/KR/2025')));head.append(info,text('span','tag','Sumber regulasi'));c.append(head,text('div','warning',r.quality+'. Teks ini hasil ekstraksi otomatis yang belum diaudit kata demi kata. Bandingkan dengan PDF resmi sebelum digunakan secara formal.'),text('div','cp-content',r.text));
- const actions=text('div','actions'),copy=text('button','outline','⧉ Salin teks CP');copy.type='button';copy.onclick=async()=>{try{await navigator.clipboard.writeText(r.text);copy.textContent='✓ Tersalin'}catch(e){copy.textContent='Pilih teks untuk menyalin'}setTimeout(()=>copy.textContent='⧉ Salin teks CP',2000)};actions.append(copy);const a=text('a','outline','Lihat PDF asli ↗');a.href=sourceLink(r);a.target='_blank';a.rel='noopener noreferrer';actions.append(a);c.append(actions,text('p','source','ID: '+r.id+' · Belum diverifikasi · Sumber: '+r.source));out.append(c);
-}
-function choose(g,s,p){grade.value=g;refresh();subject.value=s;phase.value=p;search();}
-function suggest(g,s,p){const c=text('section','message-card');c.append(text('h2','empty-title','CP tidak ditemukan untuk pilihan tersebut'),text('p','empty-detail',s+' — Fase '+p+' ('+g+'). Pilih CP alternatif yang relevan di bawah ini.'));const alts=text('div','alt-grid'),seen=new Set();let count=0;
- function add(gg,ss,pp,why){const key=[gg,ss,pp].join('|');if(seen.has(key)||count>=5||!list(gg).some(r=>name(r)===ss&&r.phase===pp))return;seen.add(key);const b=text('button','alternative');b.type='button';b.append(text('strong','',ss+' · Fase '+pp+' ('+gg+')'),text('small','',why));b.onclick=()=>choose(gg,ss,pp);alts.append(b);count++;}
- if(g==='SMA/MA'&&canon(s)==='sejarah'&&p==='E'){add('SMA/MA','Ilmu Pengetahuan Sosial','E','CP IPS Fase E memuat bidang Sejarah.');add('SMA/MA','Sejarah','F','CP Sejarah tersendiri tersedia di Fase F.');add('SMK/MAK','Sejarah','E','SMK/MAK memiliki CP Sejarah Fase E tersendiri.');}
- for(const r of list(g).filter(r=>canon(name(r))===canon(s)&&r.phase!==p))add(g,name(r),r.phase,'Mata pelajaran sama pada fase lain.');
- for(const other of GRADES){if(other===g)continue;for(const r of list(other).filter(r=>r.phase===p&&canon(name(r))===canon(s)))add(other,name(r),r.phase,'CP serupa pada jenjang berbeda.');}
- if(count)c.append(text('p','source','Rekomendasi berdasarkan katalog yang tersedia:'),alts);else c.append(text('p','source','Tidak ada alternatif terverifikasi. Periksa dokumen resmi.'));out.append(c);
-}
-function search(){out.replaceChildren();const g=grade.value,s=subject.value,p=phase.value;if(!db||!g||!s||!p)return;const hits=list(g).filter(r=>r.phase===p&&canon(name(r))===canon(s));if(hits.length){const specific=hits.filter(r=>g==='SMK/MAK'&&r.group==='SMK');for(const r of specific.length?specific:hits)card(r,g);}else suggest(g,s,p);out.scrollIntoView({behavior:'smooth',block:'start'});}
-async function boot(){try{const response=await fetch('data/cp.json',{cache:'no-cache'});if(!response.ok)throw Error('HTTP '+response.status);db=await response.json();if(!db.records?.length)throw Error('Data kosong');el('data-count').textContent=db.records.length+' entri fase';opts(grade,GRADES.map(v=>({value:v,label:v})),'Pilih jenjang','SMA/MA');refresh();subject.value='Sejarah';phase.value='E';}catch(e){el('data-count').textContent='Database belum tersedia';out.append(text('section','message-card error','Data CP belum tersedia. Tunggu hasil pembentukan database otomatis di GitHub, atau gunakan paket unduhan lengkap. '+e.message));}}
-grade.onchange=()=>refresh();el('search-form').onsubmit=e=>{e.preventDefault();search();};window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptInstall=e;el('install').hidden=false;});el('install').onclick=async()=>{if(promptInstall){promptInstall.prompt();await promptInstall.userChoice;promptInstall=null;el('install').hidden=true}};
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.warn));boot();
+(() => {
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ const controls={grade:$('jenjang'),subject:$('mapel'),phase:$('fase')};
+ const result=$('result');
+ let db,installPrompt;
+ const GRADES=['PAUD','SD/MI','SMP/MTs','SMA/MA','SMK/MAK','Paket A','Paket B','Paket C','Pendidikan Khusus'];
+ const PHASES={'PAUD':['Fondasi'],'SD/MI':['A','B','C'],'SMP/MTs':['D'],'SMA/MA':['E','F'],'SMK/MAK':['E','F'],'Paket A':['A','B','C'],'Paket B':['D'],'Paket C':['E','F'],'Pendidikan Khusus':['Fondasi','A','B','C','D','E','F']};
+ const ALIASES=[[/\bSmk\s*\/\s*Mak\b/ig,'SMK/MAK'],[/\bIpas\b/ig,'IPAS'],[/\bIpa\b/ig,'IPA'],[/\bIps\b/ig,'IPS']];
+ const canon=x=>String(x||'').toLocaleLowerCase('id').normalize('NFKD').replace(/\p{M}/gu,'').replace(/[^a-z0-9]/g,'');
+ const SMK_GENERAL=new Set(['pendidikanpancasila','bahasaindonesia','matematika','pendidikanjasmaniolahragadankesehatan','senimusik','senirupa','senitari','seniteater','bahasainggris','informatika']);
+ const SMK_ART=new Set(['senimusik','senitari','seniteater']);
+ function subjectName(row,grade){
+  let s=row.subject;for(const [a,b] of ALIASES)s=s.replace(a,b);
+  if(row.group==='SMK' && /^Sejarah SMK\/MAK$/i.test(s))return 'Sejarah';
+  if(row.group==='Khusus'){
+   s=s.replace(/^Pendidikan Khusus\s+/i,'');
+   if(/^Agama\s+/i.test(s))s='Pendidikan '+s;
+  }
+  if(grade==='SMK/MAK'&&SMK_ART.has(canon(s))){
+   s+=' '+(row.group==='SMK'?'(Konsentrasi Keahlian)':'(Umum)');
+  }
+  return s;
+ }
+ function relevant(r,grade){
+  const group=r.group,phase=r.phase;
+  if(group==='PAUD')return grade==='PAUD';
+  if(group==='Khusus')return grade==='Pendidikan Khusus';
+  if(grade==='Pendidikan Khusus'||grade==='PAUD')return false;
+  if(!(PHASES[grade]||[]).includes(phase))return false;
+  if(group==='Umum'){
+   if(grade!=='SMK/MAK')return true;
+   // Lampiran III lists exactly which general subjects refer to Lampiran II.
+   return r.source==='020-2026' || SMK_GENERAL.has(canon(r.subject));
+  }
+  if(group==='SMK')return grade==='SMK/MAK';
+  if(group==='Paket')return grade.startsWith('Paket ');
+  return false;
+ }
+ function available(grade){return (db?.records||[]).filter(r=>relevant(r,grade));}
+ function options(sel,items,prompt,chosen){sel.replaceChildren();const empty=document.createElement('option');empty.value='';empty.textContent=prompt;sel.appendChild(empty);for(const item of items){const o=document.createElement('option');o.value=item.value;o.textContent=item.label;sel.appendChild(o)}if(chosen&&items.some(i=>i.value===chosen))sel.value=chosen;else if(items.length)sel.value=items[0].value;}
+ function updateGrade(keep=false){const grade=controls.grade.value,oldSubject=keep?controls.subject.value:null,oldPhase=keep?controls.phase.value:null;
+  const names=[...new Set(available(grade).map(r=>subjectName(r,grade)))].sort((a,b)=>a.localeCompare(b,'id'));
+  options(controls.subject,names.map(x=>({value:x,label:x})),'Pilih mata pelajaran',oldSubject);
+  options(controls.phase,(PHASES[grade]||[]).map(x=>({value:x,label:x==='Fondasi'?'Fase Fondasi':'Fase '+x})), 'Pilih fase',oldPhase);
+  $('submit').disabled=!names.length;result.replaceChildren();
+ }
+ const tag=(name,cls,text)=>{const e=document.createElement(name);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+ function linkFor(r){const base=db.sources[r.source];return `${base}#page=${r.pageStart}`;}
+ function showRecord(r,grade){const card=tag('article','result-card');const heading=tag('div','card-heading');const info=tag('div','');info.append(tag('span','overline',`Fase ${r.phase} · ${grade}`),tag('h2','',subjectName(r,grade)),tag('div','subline',`Lampiran ${r.annex} · Halaman ${r.pageStart}–${r.pageEnd} · ${r.source==='020-2026'?'BKPDM 020/2026':'BSKAP 046/H/KR/2025'}`));heading.append(info,tag('span','tag','Sumber regulasi'));card.append(heading);
+ const warning=tag('div','warning',r.quality+'. Teks ini adalah hasil ekstraksi otomatis dan belum diverifikasi kata demi kata. Untuk penggunaan resmi, periksa dokumen sumber.');card.append(warning);
+ const body=tag('div','cp-content',r.text);card.append(body);
+ const actions=tag('div','actions');const copy=tag('button','outline','⧉ Salin teks CP');copy.type='button';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(r.text);copy.textContent='✓ Tersalin'}catch(_){copy.textContent='Salin tidak tersedia; seleksi teks secara manual'}setTimeout(()=>copy.textContent='⧉ Salin teks CP',2000)});actions.append(copy);
+ const source=tag('a','outline','Lihat PDF asli ↗');source.href=linkFor(r);source.target='_blank';source.rel='noopener noreferrer';actions.append(source);card.append(actions);card.append(tag('p','source',`ID data: ${r.id} · Status: belum diaudit · Sumber: ${r.source}`));result.append(card);
+ }
+ function setSearch(grade,subject,phase){controls.grade.value=grade;updateGrade();controls.subject.value=subject;controls.phase.value=phase;runSearch();}
+ function alternate(label,grade,subject,phase,why){const b=tag('button','alternative');b.type='button';b.append(tag('strong','',label),tag('small','',why));b.addEventListener('click',()=>{setSearch(grade,subject,phase);window.scrollTo({top:500,behavior:'smooth'})});return b}
+ function recommend(grade,subject,phase){const card=tag('section','message-card');card.append(tag('h2','empty-title','CP tidak ditemukan untuk pilihan tersebut'),tag('p','empty-detail',`${subject} — Fase ${phase} (${grade}). Beberapa mata pelajaran memiliki CP induk atau hanya tersedia pada fase/jenjang tertentu.`));const alts=tag('div','alt-grid');let n=0;const seen=new Set();
+ const add=(label,g,s,p,why)=>{const key=[g,s,p].join('|');if(seen.has(key)||n>=5)return;seen.add(key);alts.append(alternate(label,g,s,p,why));n++};
+ if(grade==='SMA/MA'&&canon(subject)==='sejarah'&&phase==='E'){
+  add('Tampilkan IPS · Fase E','SMA/MA','Ilmu Pengetahuan Sosial','E','Di SMA/MA, materi Sejarah Fase E tercakup dalam CP IPS.');
+  add('Lihat Sejarah · Fase F','SMA/MA','Sejarah','F','CP Sejarah tersendiri di SMA/MA ada pada Fase F.');
+  add('Lihat Sejarah · Fase E (SMK)','SMK/MAK','Sejarah','E','Untuk SMK/MAK tersedia mata pelajaran Sejarah Fase E.');
+ }
+ const related=available(grade).filter(r=>canon(subjectName(r,grade))===canon(subject));
+ for(const r of related){if(r.phase===phase)continue;add(`${subjectName(r,grade)} · Fase ${r.phase}`,grade,subjectName(r,grade),r.phase,'Mata pelajaran yang sama pada fase lain.');}
+ for(const r of (db.records||[])){
+  if(!PHASES[grade]?.includes(r.phase)||r.phase!==phase)continue;
+  const same=canon(subjectName(r,grade))===canon(subject);if(!same||relevant(r,grade))continue;
+  const g=r.group==='SMK'?'SMK/MAK':r.group==='Khusus'?'Pendidikan Khusus':r.group==='Paket'?'Paket C':'SMA/MA';if(available(g).some(x=>x.id===r.id))add(`${subjectName(r,g)} · ${g} · Fase ${r.phase}`,g,subjectName(r,g),r.phase,'Mata pelajaran dan fase sama pada satuan pendidikan berbeda.');
+ }
+ if(n){card.append(tag('p','source','Pilihan yang mungkin relevan:'),alts)}else card.append(tag('p','source','Tidak tersedia alternatif yang dapat dipastikan dari database saat ini. Periksa PDF resmi.'));
+ result.append(card);
+ }
+ function runSearch(){result.replaceChildren();if(!db)return;const grade=controls.grade.value,subject=controls.subject.value,phase=controls.phase.value;if(!grade||!subject||!phase)return;
+ const matches=available(grade).filter(r=>r.phase===phase&&canon(subjectName(r,grade))===canon(subject));
+ if(matches.length){for(const r of matches)showRecord(r,grade)}else recommend(grade,subject,phase);
+ result.scrollIntoView({block:'start',behavior:'smooth'});
+ }
+ async function init(){try{const response=await fetch('data/cp.json',{cache:'no-cache'});if(!response.ok)throw new Error(`HTTP ${response.status}`);db=await response.json();if(!Array.isArray(db.records)||!db.records.length)throw new Error('Data kosong');$('data-count').textContent=`${db.records.length} entri fase`;options(controls.grade,GRADES.map(x=>({value:x,label:x})),'Pilih jenjang','SMA/MA');updateGrade();controls.subject.value='Sejarah';controls.phase.value='E';}
+ catch(err){$('data-count').textContent='Database tidak terbaca';result.append(tag('p','message-card error','Data CP belum tersedia. Jika membuka dari repositori GitHub, pastikan workflow pembentukan database selesai. Untuk versi unduhan lokal, gunakan server HTTP agar data JSON dapat dimuat. '+err.message))}}
+ $('search-form').addEventListener('submit',e=>{e.preventDefault();runSearch()});controls.grade.addEventListener('change',()=>updateGrade());
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').hidden=false});$('install').addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('install').hidden=true});
+ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.warn));
+ init();
 })();

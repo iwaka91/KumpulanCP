@@ -1,29 +1,39 @@
-# Kumpulan CP
+# Kumpulan CP — PWA v2 (Audit Struktur)
 
-**Kumpulan CP** adalah PWA sederhana untuk menelusuri Capaian Pembelajaran berdasarkan **Jenjang → Mata Pelajaran → Fase**. Dibuat tanpa login atau server aplikasi, menggunakan HTML, CSS, JavaScript, dan database JSON lokal yang dapat di-cache untuk penggunaan offline.
+PWA statis untuk mencari CP menurut **Jenjang → Mata Pelajaran → Fase**. Ringan, tanpa akun, mendukung offline setelah sumber daya ter-cache.
 
-## Sumber utama
-- [Kepka BSKAP 046/H/KR/2025](https://kurikulum.kemendikdasmen.go.id/file/1753929861_manage_file.pdf) — jenjang umum, kesetaraan, SMK, pendidikan khusus dan PAUD.
-- [Kepka BKPDM 020 Tahun 2026](https://kurikulum.kemendikdasmen.go.id/file/Salinan%20Kepka%20BKPDM%20No.%20020%20Tahun%202026%20tentang%20Perubahan%20atas%20Keputusan%20Kepala%20BSKAP%20Kemendikdasmen%20No.%20046_H_KR_2025.pdf) — perubahan Pendidikan Agama dan Budi Pekerti, termasuk pendidikan khusus.
+## Status data (1 Desember 2026)
+- **577 entri per fase**: 505 dari BSKAP 046/H/KR/2025 (teks PDF digital), 72 dari BKPDM 020/2026 (OCR scan).
+- **303 judul bagian ditemukan** (291 dokumen 2025 + 12 dokumen 2026). Termasuk **40 judul 2025 yang terlewat** pada versi sebelumnya.
+- Batas antarbagian, phase heading, halaman tepat, dan risiko salah mewarisi CP umum ke SMK diperbaiki.
+- Entri lama agama 2025 tidak dipakai; agama baru mengikuti 020/2026 termasuk pendidikan khusus.
+- **Belum diaudit redaksi kata demi kata**; OCR 2026 masih memerlukan pengecekan manual dan beberapa simbol Mandarin mungkin salah.
+- CP Pendidikan Kepercayaan terhadap Tuhan Yang Maha Esa **belum dimasukkan** (menunggu keputusan 021/2026).
 
-**Peringatan akurasi:** DB dibuat dari ekstraksi PDF otomatis. Sumber 2026 merupakan PDF pindaian (OCR). Redaksi CP belum diaudit baris demi baris. Selalu cocokkan ke dokumen resmi sebelum menjadi acuan administratif. Keputusan **021 Tahun 2026** (Pendidikan Kepercayaan terhadap Tuhan YME dan Budi Pekerti) belum masuk ke database.
+Lihat `AUDIT.md`, `data/index_audit.json`, dan `tests/audit_db.py`.
 
-## Fitur
-- Pilih jenjang, mata pelajaran, fase; daftar otomatis menyesuaikan jenjang.
-- Tampilkan CP berdasarkan fase, salin teks, buka PDF sumber dan lihat nomor halaman.
-- Jika CP tidak ada, tampilkan rekomendasi yang benar-benar ada dalam data. Misalnya Sejarah SMA Fase E → IPS Fase E, Sejarah SMA Fase F, atau Sejarah SMK Fase E.
-- Responsif dan siap dipasang sebagai PWA. Cache offline setelah pertama kali online.
-- Tanpa analytics, iklan, login, atau data pribadi.
+## Memulai
 
-## Data
-Berisi file `data/cp.json`, dihasilkan oleh workflow **Bangun database CP** dari kedua PDF di atas. Bila data belum tersedia di repositori, buka tab **Actions** dan jalankan workflow secara manual. Workflow akan mengunduh PDF asli, membaca teks 2025, melakukan OCR untuk 2026, memvalidasi entri, lalu melakukan commit hasil JSON.
+```bash
+python -m http.server 8000
+```
 
-Untuk menjalankan lokal: `python -m http.server 8000`, lalu buka `http://localhost:8000`. Membuka `index.html` langsung melalui file:// tidak akan memuat JSON dengan benar.
+Buka `http://localhost:8000` pada folder root. GitHub Pages: Settings → Pages → Deploy from a branch → main / root. Gunakan HTTPS untuk instal PWA. Offline perlu membuka situs sekali saat online.
 
-## Deploy
-Situs statis dapat diterbitkan melalui GitHub Pages. Setelah workflow menghasilkan `data/cp.json`, buka **Settings → Pages → Deploy from branch**, pilih branch `main` folder `/ (root)`, kemudian simpan. Lokasi yang diharapkan jika Pages diaktifkan: `https://iwaka91.github.io/KumpulanCP/`.
+## Basis regulasi dan pewarisan
+- Lampiran I 046/2025: PAUD/Fondasi.
+- Lampiran II 046/2025: mapel umum SD/MI, SMP/MTs, SMA/MA dan kelompok umum Paket A–C.
+- Lampiran III 046/2025: SMK/MAK; mapel umum SMK hanya yang secara eksplisit mengacu pada Lampiran II.
+- Lampiran IV 046/2025: muatan pemberdayaan dan keterampilan Paket A–C.
+- Lampiran V 046/2025: pendidikan khusus selain mapel agama yang digantikan 020/2026.
+- Lampiran I–II 020/2026: agama reguler dan pendidikan khusus.
 
-## Catatan pengembangan
-- Saran hanya muncul bila target alternatif tersedia dalam database, tidak dihasilkan AI.
-- Pemetaan fase dan teks hasil OCR merupakan versi beta, membutuhkan tinjauan guru sebelum dipublikasikan sebagai CP final.
-- Sebagian CP jenjang SMK mengikuti lampiran umum 046/2025 selain dokumen khusus SMK.
+## Memperbarui database
+`GitHub Actions → Bangun database CP → Run workflow` menjalankan parser v2. Aktivasi manual, karena tautan unduh PDF pemerintah pernah mengalami kegagalan. Workflow akan gagal aman tanpa menimpa data apabila PDF gagal diunduh. Ekstraksi lokal dari berkas PDF yang telah disimpan:
+
+```bash
+OMP_THREAD_LIMIT=1 python scripts/rebuild_v2.py --pdf2025 2025.pdf --pdf2026 2026.pdf --cache-dir /tmp/cp/cache --out data/cp.json
+python tests/audit_db.py
+```
+
+Kedua dokumen sumber harus identik dengan berkas resmi. Perbaikan OCR tidak boleh otomatis diklaim sebagai teks final yang resmi.
