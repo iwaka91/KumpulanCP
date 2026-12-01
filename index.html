@@ -36,15 +36,30 @@
       <div class="section-head"><h2 id="search-title">Cari Capaian Pembelajaran</h2><span id="data-count" class="count">Memuat data…</span></div>
       <form id="search-form">
         <div class="field"><label for="jenjang">01 — Jenjang / Satuan Pendidikan</label><select id="jenjang" required><option value="">Memuat jenjang…</option></select></div>
-        <div class="field"><label for="mapel">02 — Mata Pelajaran</label><select id="mapel" required><option value="">Pilih jenjang dahulu</option></select></div>
+        <div class="field subject-field"><label for="mapel-input">02 — Mata Pelajaran</label>
+<div class="subject-combobox"><input id="mapel-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="mapel-suggestions" autocomplete="off" spellcheck="false" placeholder="Ketik mata pelajaran, contoh: sej…" required>
+<select id="mapel" class="subject-native" tabindex="-1" aria-hidden="true"><option value="">Pilih mata pelajaran</option></select>
+<div id="mapel-suggestions" class="subject-suggestions" role="listbox" hidden></div></div>
+<p class="field-hint">Mulai mengetik, lalu pilih nama mapel yang sesuai.</p></div>
         <div class="field"><label for="fase">03 — Fase</label><select id="fase" required><option value="">Pilih jenjang dahulu</option></select></div>
         <button id="submit" type="submit" class="primary" disabled>Cari CP <span aria-hidden="true">→</span></button>
       </form>
     </section>
+    <section class="saved-panel" aria-labelledby="saved-title">
+<div class="saved-head"><h2 id="saved-title">CP tersimpan di perangkat</h2><span class="saved-note">Tanpa akun</span></div>
+<div class="saved-tabs"><button type="button" class="saved-tab active" id="tab-favorites" aria-pressed="true">☆ Favorit <span id="favorite-count">0</span></button><button type="button" class="saved-tab" id="tab-history" aria-pressed="false">◷ Riwayat <span id="history-count">0</span></button></div><div id="saved-list" class="saved-list" aria-live="polite"></div></section>
     <section id="result" class="results" aria-live="polite" aria-label="Hasil pencarian"></section>
   </main>
   <footer><span>BSKAP 046/H/KR/2025 & BKPDM 020/2026 · Teks digital diuji; OCR pindaian masih diaudit.</span><span>Pengembangan bertahap · Tanpa akun</span></footer>
 </div>
+<dialog id="report-dialog" class="report-dialog" aria-labelledby="report-title"><form id="report-form" method="dialog">
+<div class="report-top"><h2 id="report-title">Laporkan kesalahan CP</h2><button type="button" id="report-close" aria-label="Tutup" class="report-close">×</button></div>
+<p id="report-context" class="report-context"></p>
+<label for="report-detail">Bagian yang perlu diperiksa</label><textarea id="report-detail" rows="5" required minlength="8" placeholder="Tuliskan kutipan yang diduga salah dan perbaikan yang diusulkan…"></textarea>
+<p class="report-help">Laporan menyertakan ID CP, jenjang, fase, serta tautan dan halaman PDF. Untuk mengirim melalui GitHub diperlukan akun GitHub.</p>
+<div class="report-actions"><button type="button" class="outline" id="report-copy">Salin laporan</button><button type="button" class="primary" id="report-github">Kirim lewat GitHub</button></div>
+<p id="report-status" class="report-status" aria-live="polite"></p></form></dialog>
+<script src="cp-extras.js" defer></script>
 <script src="cp-formatter.js" defer></script>
 <script src="cp-relations.js" defer></script>
 <script src="cp-search.js" defer></script>

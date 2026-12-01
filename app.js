@@ -1,10 +1,11 @@
 (() => {
  'use strict';
  const $=id=>document.getElementById(id);
- const controls={grade:$('jenjang'),subject:$('mapel'),phase:$('fase')};
+ const controls={grade:$('jenjang'),subject:$('mapel'),subjectInput:$('mapel-input'),suggestions:$('mapel-suggestions'),phase:$('fase')};
  const result=$('result');
  const quick={input:$('keyword'),form:$('keyword-form'),grade:$('keyword-grade'),phase:$('keyword-phase'),results:$('keyword-results')};
- let db,installPrompt,searchIndex=[],searchTimer=null,shown=0;
+ let db,installPrompt,searchIndex=[],searchTimer=null,shown=0,subjectNames=[],suggestItems=[],activeSuggestion=-1,savedTab='favorites',reportRow=null;
+ const library=window.CPExtras.createLibrary(window.localStorage);
  const GRADES=['PAUD','SD/MI','SMP/MTs','SMA/MA','SMK/MAK','Paket A','Paket B','Paket C','Pendidikan Khusus'];
  const PHASES={'PAUD':['Fondasi'],'SD/MI':['A','B','C'],'SMP/MTs':['D'],'SMA/MA':['E','F'],'SMK/MAK':['E','F'],'Paket A':['A','B','C'],'Paket B':['D'],'Paket C':['E','F'],'Pendidikan Khusus':['Fondasi','A','B','C','D','E','F']};
  const ALIASES=[[/\bSmk\s*\/\s*Mak\b/ig,'SMK/MAK'],[/\bIpas\b/ig,'IPAS'],[/\bIpa\b/ig,'IPA'],[/\bIps\b/ig,'IPS']];
@@ -40,24 +41,98 @@
  }
  function available(grade){return (db?.records||[]).filter(r=>relevant(r,grade));}
  function options(sel,items,prompt,chosen){sel.replaceChildren();const empty=document.createElement('option');empty.value='';empty.textContent=prompt;sel.appendChild(empty);for(const item of items){const o=document.createElement('option');o.value=item.value;o.textContent=item.label;sel.appendChild(o)}if(chosen&&items.some(i=>i.value===chosen))sel.value=chosen;else if(items.length)sel.value=items[0].value;}
+
+ function selectSubject(name){const found=window.CPExtras.exact(subjectNames,name);controls.subject.value=found;controls.subjectInput.value=found||name||'';hideSubjectSuggestions();$('submit').disabled=!found}
+ function hideSubjectSuggestions(){controls.suggestions.hidden=true;controls.subjectInput.setAttribute('aria-expanded','false');controls.subjectInput.removeAttribute('aria-activedescendant');activeSuggestion=-1}
+ function showSubjectSuggestions(){
+  const input=controls.subjectInput;suggestItems=window.CPExtras.suggest(subjectNames,input.value,9);activeSuggestion=-1;controls.suggestions.replaceChildren();
+  for(let i=0;i<suggestItems.length;i++){
+   const name=suggestItems[i],opt=tag('button','subject-option',name);opt.id='subject-opt-'+i;opt.type='button';opt.setAttribute('role','option');opt.setAttribute('aria-selected','false');
+   opt.addEventListener('pointerdown',e=>e.preventDefault());opt.addEventListener('click',()=>selectSubject(name));controls.suggestions.append(opt)
+  }
+  if(!suggestItems.length)controls.suggestions.append(tag('p','saved-empty','Tidak ada mata pelajaran yang cocok pada jenjang ini.'));
+  controls.suggestions.hidden=false;input.setAttribute('aria-expanded','true')
+ }
+ function setSuggestionActive(idx){
+  if(!suggestItems.length)return;activeSuggestion=Math.max(0,Math.min(suggestItems.length-1,idx));
+  const options=[...controls.suggestions.querySelectorAll('[role="option"]')];
+  for(let i=0;i<options.length;i++)options[i].setAttribute('aria-selected',String(i===activeSuggestion));
+  if(options[activeSuggestion]){controls.subjectInput.setAttribute('aria-activedescendant',options[activeSuggestion].id);options[activeSuggestion].scrollIntoView({block:'nearest'})}
+ }
+ function initSubjectInput(){
+  const input=controls.subjectInput;
+  input.addEventListener('focus',showSubjectSuggestions);
+  input.addEventListener('input',()=>{const found=window.CPExtras.exact(subjectNames,input.value);controls.subject.value=found;$('submit').disabled=!found;showSubjectSuggestions()});
+  input.addEventListener('keydown',e=>{
+   if(e.key==='Escape'){hideSubjectSuggestions();return}
+   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(controls.suggestions.hidden)showSubjectSuggestions();if(suggestItems.length)setSuggestionActive(activeSuggestion<0?(e.key==='ArrowDown'?0:suggestItems.length-1):activeSuggestion+(e.key==='ArrowDown'?1:-1))}
+   if(e.key==='Enter'&&!controls.suggestions.hidden&&suggestItems.length){e.preventDefault();selectSubject(suggestItems[Math.max(0,activeSuggestion)])}
+  });
+  input.addEventListener('blur',()=>setTimeout(hideSubjectSuggestions,120));
+  document.addEventListener('pointerdown',e=>{if(!e.target.closest('.subject-combobox'))hideSubjectSuggestions()})
+ }
+
  function updateGrade(keep=false){const grade=controls.grade.value,oldSubject=keep?controls.subject.value:null,oldPhase=keep?controls.phase.value:null;
   const names=[...new Set(available(grade).map(r=>subjectName(r,grade)))].sort((a,b)=>a.localeCompare(b,'id'));
+  subjectNames=names;
   options(controls.subject,names.map(x=>({value:x,label:x})),'Pilih mata pelajaran',oldSubject);
   options(controls.phase,(PHASES[grade]||[]).map(x=>({value:x,label:x==='Fondasi'?'Fase Fondasi':'Fase '+x})), 'Pilih fase',oldPhase);
-  $('submit').disabled=!names.length;result.replaceChildren();
+  if(keep&&oldSubject)selectSubject(oldSubject);else{controls.subject.value='';controls.subjectInput.value='';hideSubjectSuggestions()}
+  $('submit').disabled=!controls.subject.value;result.replaceChildren();
  }
  const tag=(name,cls,text)=>{const e=document.createElement(name);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
  function linkFor(r){const base=db.sources[r.source];return `${base}#page=${r.pageStart}`;}
  function showRecord(r,grade,keyword=''){const card=tag('article','result-card');const heading=tag('div','card-heading');const info=tag('div','');info.append(tag('span','overline',`Fase ${r.phase} · ${grade}`),tag('h2','',subjectName(r,grade)),tag('div','subline',`Lampiran ${r.annex} · Halaman ${r.pageStart}–${r.pageEnd} · ${r.source==='020-2026'?'BKPDM 020/2026':r.source==='046-2025'?'BSKAP 046/H/KR/2025':r.source}`));heading.append(info,tag('span','tag','Sumber regulasi'));card.append(heading);
+ const entry={id:r.id,grade},fav=tag('button','card-favorite');fav.type='button';
+ const updateFav=()=>{const yes=library.has(entry);fav.textContent=yes?'★ Tersimpan':'☆ Tambah favorit';fav.setAttribute('aria-pressed',String(yes))};
+ updateFav();fav.addEventListener('click',()=>{library.toggle(entry);updateFav();renderSaved()});card.append(fav);
  const verifyStatus=r.verification?.status;
  const verified=verifyStatus==='passed'||verifyStatus==='passed_visual';
  const verifyLabel=verifyStatus==='passed'?'✓ Cocok dengan teks digital PDF sumber':verifyStatus==='passed_visual'?'✓ Ditelaah visual terhadap pindaian sumber':'Belum diverifikasi terhadap keputusan sumber';
  const state=tag('div',verified?'verification verified':'verification scan',verifyLabel);card.append(state);if(r.sourceWarning)card.append(tag('div','warning',r.sourceWarning));
  const body=tag('div','cp-content');window.CPFormatter.render(body,r.text);if(keyword)highlightTerms(body,keyword);card.append(body);
+ addCopyParts(body,r.text);
  const actions=tag('div','actions');const copy=tag('button','outline','⧉ Salin teks CP');copy.type='button';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(r.text);copy.textContent='✓ Tersalin'}catch(_){copy.textContent='Salin tidak tersedia; seleksi teks secara manual'}setTimeout(()=>copy.textContent='⧉ Salin teks CP',2000)});actions.append(copy);
+ const report=tag('button','outline','⚑ Laporkan kesalahan');report.type='button';report.addEventListener('click',()=>openReport(r,grade));actions.append(report);
  const source=tag('a','outline','Lihat PDF asli ↗');source.href=linkFor(r);source.target='_blank';source.rel='noopener noreferrer';actions.append(source);card.append(actions);card.append(tag('p','source',`ID data: ${r.id} · Status: ${verifyStatus==='passed'?'cocok teks PDF digital':verifyStatus==='passed_visual'?'ditelaah visual dari gambar PDF':'belum diverifikasi'} · Sumber: ${r.source}`));result.append(card);
  }
- function setSearch(grade,subject,phase,keyword=''){controls.grade.value=grade;updateGrade();controls.subject.value=subject;controls.phase.value=phase;runSearch(keyword);}
+
+ function addCopyParts(body,source){
+  const chunks=window.CPExtras.copySegments(source),nodes=[...body.querySelectorAll('.cp-section,.cp-element')];
+  if(nodes.length!==chunks.length){console.warn('Copy-part mismatch',nodes.length,chunks.length);return}
+  for(let i=0;i<nodes.length;i++){const chunk=chunks[i],label=chunk.kind==='element'?'⧉ Salin elemen':'⧉ Salin bagian';const b=tag('button','cp-part-copy',label);b.type='button';b.setAttribute('aria-label','Salin '+chunk.label);
+   b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(chunk.text);b.textContent='✓ Tersalin'}catch(e){b.textContent='Gagal menyalin'}setTimeout(()=>b.textContent=label,1800)});
+   nodes[i].append(b)}
+ }
+ function resolveSaved(e){const r=db.records.find(x=>x.id===e.id);return r&&available(e.grade).some(x=>x.id===r.id)?r:null}
+ function renderSaved(){
+  if(!db)return;
+  $('favorite-count').textContent=library.favorites.length;$('history-count').textContent=library.history.length;
+  for(const [id,active] of [['tab-favorites',savedTab==='favorites'],['tab-history',savedTab==='history']]){$(id).classList.toggle('active',active);$(id).setAttribute('aria-pressed',String(active))}
+  const list=$('saved-list');list.replaceChildren();const entries=savedTab==='favorites'?library.favorites:library.history;
+  if(!entries.length){list.append(tag('p','saved-empty',savedTab==='favorites'?'Belum ada favorit. Buka CP lalu tekan ☆ Tambah favorit.':'Belum ada riwayat pembacaan CP di perangkat ini.'));return}
+  for(const e of entries.slice(0,12)){
+   const r=resolveSaved(e),item=tag('div','saved-item'),info=tag('div','saved-item-info');
+   info.append(tag('strong','',r?subjectName(r,e.grade):'CP lama tidak lagi aktif'),tag('small','',e.grade+' · Fase '+(r?.phase||'?')));item.append(info);
+   const b=tag('button','saved-open',r?'Buka →':'Tak tersedia');b.type='button';b.disabled=!r;
+   if(r)b.addEventListener('click',()=>setSearch(e.grade,subjectName(r,e.grade),r.phase));item.append(b);list.append(item)
+  }
+  if(savedTab==='history'){const c=tag('button','saved-clear','Hapus riwayat perangkat');c.type='button';c.addEventListener('click',()=>{if(confirm('Hapus seluruh riwayat pembacaan CP di perangkat ini?')){library.clearHistory();renderSaved()}});list.append(c)}
+ }
+ function initSaved(){$('tab-favorites').addEventListener('click',()=>{savedTab='favorites';renderSaved()});$('tab-history').addEventListener('click',()=>{savedTab='history';renderSaved()})}
+ function openReport(r,grade){reportRow={r,grade};$('report-context').textContent=subjectName(r,grade)+' · Fase '+r.phase+' · '+grade+' · Halaman '+r.pageStart+'–'+r.pageEnd;$('report-detail').value='';$('report-status').textContent='';$('report-dialog').showModal();$('report-detail').focus()}
+ function makeReport(){if(!reportRow)return '';const {r,grade}=reportRow;return window.CPExtras.reportText({id:r.id,grade,subject:subjectName(r,grade),phase:r.phase,annex:r.annex,pageStart:r.pageStart,pageEnd:r.pageEnd,source:r.source,sourceUrl:linkFor(r),detail:$('report-detail').value})}
+ function initReport(){
+  $('report-close').addEventListener('click',()=>$('report-dialog').close());
+  $('report-copy').addEventListener('click',async()=>{if(!$('report-detail').reportValidity())return;try{await navigator.clipboard.writeText(makeReport());$('report-status').textContent='✓ Laporan tersalin. Anda dapat mengirimkannya kepada pengelola.'}catch(e){$('report-status').textContent='Penyalinan gagal pada browser ini.'}});
+  $('report-github').addEventListener('click',()=>{if(!$('report-detail').reportValidity()||!reportRow)return;const {r,grade}=reportRow;
+   const title='[Koreksi CP] '+subjectName(r,grade)+' Fase '+r.phase+' ('+grade+')';
+   const url='https://github.com/iwaka91/KumpulanCP/issues/new?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(makeReport());
+   window.open(url,'_blank','noopener,noreferrer');$('report-status').textContent='Form laporan GitHub dibuka. Silakan masuk akun GitHub dan kirim Issue.'
+  })
+ }
+
+ function setSearch(grade,subject,phase,keyword=''){controls.grade.value=grade;updateGrade();selectSubject(subject);controls.phase.value=phase;runSearch(keyword);}
  function highlightTerms(container,query){
   const words=window.CPSearch.tokens(query).filter(x=>x.length>=2);
   if(!words.length)return;
@@ -120,10 +195,10 @@
  }
  function runSearch(keyword=''){result.replaceChildren();if(!db)return;const grade=controls.grade.value,subject=controls.subject.value,phase=controls.phase.value;if(!grade||!subject||!phase)return;
  const matches=available(grade).filter(r=>r.phase===phase&&canon(subjectName(r,grade))===canon(subject));
- if(matches.length){for(const r of matches)showRecord(r,grade,keyword)}else recommend(grade,subject,phase);
+ if(matches.length){for(const r of matches){showRecord(r,grade,keyword);library.opened({id:r.id,grade})}renderSaved()}else recommend(grade,subject,phase);
  result.scrollIntoView({block:'start',behavior:'smooth'});
  }
- async function init(){try{const response=await fetch('data/cp.json',{cache:'no-cache'});if(!response.ok)throw new Error(`HTTP ${response.status}`);db=await response.json();if(!Array.isArray(db.records)||!db.records.length)throw new Error('Data kosong');$('data-count').textContent=`${db.records.length} entri fase`;initQuick();options(controls.grade,GRADES.map(x=>({value:x,label:x})),'Pilih jenjang','SMA/MA');updateGrade();controls.subject.value='Sejarah';controls.phase.value='E';}
+ async function init(){try{const response=await fetch('data/cp.json',{cache:'no-cache'});if(!response.ok)throw new Error(`HTTP ${response.status}`);db=await response.json();if(!Array.isArray(db.records)||!db.records.length)throw new Error('Data kosong');$('data-count').textContent=`${db.records.length} entri fase`;initQuick();initSubjectInput();initSaved();initReport();options(controls.grade,GRADES.map(x=>({value:x,label:x})),'Pilih jenjang','SMA/MA');updateGrade();selectSubject('Sejarah');controls.phase.value='E';renderSaved();}
  catch(err){$('data-count').textContent='Database tidak terbaca';result.append(tag('p','message-card error','Data CP belum tersedia. Jika membuka dari repositori GitHub, pastikan workflow pembentukan database selesai. Untuk versi unduhan lokal, gunakan server HTTP agar data JSON dapat dimuat. '+err.message))}}
  $('search-form').addEventListener('submit',e=>{e.preventDefault();runSearch()});controls.grade.addEventListener('change',()=>updateGrade());
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').hidden=false});$('install').addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('install').hidden=true});

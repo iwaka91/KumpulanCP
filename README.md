@@ -93,3 +93,11 @@ Saran IPS/IPA Fase E dalam `cp-relations.js` dibatasi untuk 046-2025. Pada perub
 - Hasil menampilkan cuplikan dan sumber, dapat membuka CP lengkap dengan penanda kata yang dicari. Tombol salin tetap menggunakan teks asli.
 - Tidak ada server atau layanan pencarian eksternal. Berfungsi offline setelah seluruh sumber daya tersimpan di cache PWA.
 - Tes: `node tests/search.test.cjs`.
+
+## v10 — Autocomplete Mapel, Salin per Bagian, Favorit/Riwayat dan Koreksi
+
+- Input Mata Pelajaran berupa combobox yang dapat diketik; contoh `sej` → `Sejarah`. Mendukung tombol panah, Enter, Escape dan ketuk layar.
+- Tombol **Salin bagian/elemen** ditambahkan pada bagian CP; penyalinan mempertahankan isi teks sumber.
+- **Favorit** dan **Riwayat** disimpan lokal dalam `localStorage`, tanpa akun, dan dapat digunakan offline. CP lama yang sudah tidak aktif ditandai tidak tersedia.
+- **Laporkan kesalahan** menyertakan identitas, fase, halaman, PDF primer dan catatan. Laporan bisa disalin atau dibuat sebagai GitHub Issue (akun GitHub diperlukan).
+- Tidak ada perubahan pada 577 entri CP. Unit test: `node tests/extras.test.cjs`.
