@@ -52,7 +52,7 @@
  const verified=verifyStatus==='passed'||verifyStatus==='passed_visual';
  const verifyLabel=verifyStatus==='passed'?'✓ Cocok dengan teks digital PDF sumber':verifyStatus==='passed_visual'?'✓ Ditelaah visual terhadap pindaian sumber':'Tabel CP dipulihkan dari PDF pindaian · Pemeriksaan redaksi akhir belum selesai';
  const state=tag('div',verified?'verification verified':'verification scan',verifyLabel);card.append(state);if(r.sourceWarning)card.append(tag('div','warning',r.sourceWarning));
- const body=tag('div','cp-content',r.text);card.append(body);
+ const body=tag('div','cp-content');window.CPFormatter.render(body,r.text);card.append(body);
  const actions=tag('div','actions');const copy=tag('button','outline','⧉ Salin teks CP');copy.type='button';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(r.text);copy.textContent='✓ Tersalin'}catch(_){copy.textContent='Salin tidak tersedia; seleksi teks secara manual'}setTimeout(()=>copy.textContent='⧉ Salin teks CP',2000)});actions.append(copy);
  const source=tag('a','outline','Lihat PDF asli ↗');source.href=linkFor(r);source.target='_blank';source.rel='noopener noreferrer';actions.append(source);card.append(actions);card.append(tag('p','source',`ID data: ${r.id} · Status: ${verifyStatus==='passed'?'cocok teks PDF digital':verifyStatus==='passed_visual'?'ditelaah visual dari gambar PDF':'tabel ditata ulang, verifikasi redaksi masih diperlukan'} · Sumber: ${r.source}`));result.append(card);
  }

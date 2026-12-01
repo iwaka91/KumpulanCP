@@ -45,3 +45,8 @@ File `data/cp-2026-visual-overrides.json` menyimpan salinan 72 transkripsi visua
 ## Status keterbatasan
 
 Sumber 020/2026 berupa pindaian: seluruh 72 entri sudah ditelaah dari gambar asli, namun audit visual tidak berarti jaminan kesempurnaan karakter. Periksa PDF primer saat mengutip untuk penggunaan formal. CP Pendidikan Kepercayaan 021/2026 belum diimpor.
+
+
+## Tampilan CP v6
+
+Teks CP di `data/cp.json` tidak diubah. `cp-formatter.js` memisahkan judul fase, elemen, pengantar, paragraf, butir, serta tabel menjadi bagian responsif. Tombol salin tetap menggunakan teks asli. Uji: `node tests/formatting.test.cjs`.
