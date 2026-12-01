@@ -1,4 +1,4 @@
-name: Bangun database CP
+name: Audit sumber CP (aman untuk transkripsi)
 on:
   workflow_dispatch:
 permissions:
@@ -19,17 +19,16 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y tesseract-ocr tesseract-ocr-ind tesseract-ocr-chi-sim
           python -m pip install --quiet PyMuPDF
-      - name: Download government source PDFs
+      - name: Download government source PDFs (required only for audit; can fail if government site blocks GitHub Actions)
         run: |
           mkdir -p /tmp/cp
           curl --fail --location --retry 4 --retry-delay 8 --connect-timeout 30 --max-time 600 \
             -o /tmp/cp/2025.pdf 'https://kurikulum.kemendikdasmen.go.id/file/1753929861_manage_file.pdf'
           curl --fail --location --retry 4 --retry-delay 8 --connect-timeout 30 --max-time 600 \
             -o /tmp/cp/2026.pdf 'https://kurikulum.kemendikdasmen.go.id/file/Salinan%20Kepka%20BKPDM%20No.%20020%20Tahun%202026%20tentang%20Perubahan%20atas%20Keputusan%20Kepala%20BSKAP%20Kemendikdasmen%20No.%20046_H_KR_2025.pdf'
-      - name: Generate database JSON
-        run: OMP_THREAD_LIMIT=1 python scripts/rebuild_v2.py --cache-dir /tmp/cp/cache --pdf2025 /tmp/cp/2025.pdf --pdf2026 /tmp/cp/2026.pdf --out data/cp.json
-      - name: Verify digital CP text against official PDF
-        run: python scripts/verify_source_text.py --pdf2025 /tmp/cp/2025.pdf --pdf2026 /tmp/cp/2026.pdf --data data/cp.json
+      - name: Verify committed 2025 CP against the original government PDF (read-only)
+        run: python scripts/verify_source_text.py --readonly --pdf2025 /tmp/cp/2025.pdf --pdf2026 /tmp/cp/2026.pdf --data data/cp.json
+      # No regeneration here. Blind OCR rebuilds would overwrite visually verified 2026 CP.
       - name: Generate PWA icons
         run: |
           python -m pip install --quiet cairosvg
@@ -42,12 +41,3 @@ jobs:
         run: |
           python tests/check_data.py
           python tests/audit_db.py
-      - name: Commit generated data
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/cp.json data/index_audit.json icons/icon-192.png icons/icon-512.png
-          if ! git diff --cached --quiet; then
-            git commit -m 'data: generate CP database from source regulations'
-            git push
-          fi

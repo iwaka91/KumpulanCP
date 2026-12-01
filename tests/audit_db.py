@@ -22,10 +22,20 @@ for r in rec:
  if re.search(r'(?im)^\s*(?:D\.\s*Capaian Pembelajaran|A\.\s*Rasional|KEPALA,?|TTD\.|LAMPIRAN\s+[IVX]+)\s*$',r['text']):bad.append((r['id'],'non-CP content'))
  if re.search(r'(?im)^\s*[IVXLCDM]+(?:\.\d+)?\.?\s+CAPAIAN\s+PEMBELAJARAN\b',r['text']):bad.append((r['id'],'next title leaked'))
  if r['source']=='046-2025' and re.search(r'(?i)(Agama (Islam|Kristen|Katolik|Hindu|Buddha|Khonghucu)|Kepercayaan)',r['subject']) and 'Seni' not in r['subject']:bad.append((r['id'],'replaced 2025 religious still active'))
- assert r['reviewed'] is False
- if r['source']=='046-2025':assert r.get('verification',{}).get('status')=='passed'
- if r['source']=='020-2026':assert r.get('verification',{}).get('status')=='not_verified'
+ if r['source']=='046-2025':
+  assert r['reviewed'] is False
+  assert r.get('verification',{}).get('status')=='passed'
+ if r['source']=='020-2026':
+  v=r.get('verification',{}).get('status')
+  assert v in ('passed_visual','table_review_pending'),(r['id'],v)
+  assert r['reviewed'] == (v=='passed_visual')
 assert not bad,bad[:25]
+assert sum(r.get('verification',{}).get('status')=='passed_visual' for r in rec)==54
+assert sum(r.get('verification',{}).get('status')=='table_review_pending' for r in rec)==18
+assert all('[Isi tabel perlu ditinjau pada PDF asli]' not in r['text'] for r in rec)
+for r in rec:
+ if r.get('verification',{}).get('status')=='table_review_pending':
+  assert r['text'].count('Elemen:') in (4,10), r['id']
 
 # Verify all named 2025 sections are represented or intentionally inactive.
 missing=[]

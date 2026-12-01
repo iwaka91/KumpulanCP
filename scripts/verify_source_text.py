@@ -52,10 +52,13 @@ def main():
     ap.add_argument('--pdf2025',required=True)
     ap.add_argument('--pdf2026')
     ap.add_argument('--data',default='data/cp.json')
+    ap.add_argument('--readonly',action='store_true',help='verify in memory; do not overwrite manual OCR corrections')
     args=ap.parse_args()
     p=Path(args.data)
     data=json.loads(p.read_text('utf8'))
+    before_statuses=[r.get('verification',{}).get('status') for r in data['records'] if r['source']=='020-2026']
     data=verify(data,args.pdf2025,args.pdf2026)
-    p.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')),encoding='utf8')
-    print('VERIFIED:',data['meta']['verification']['digitalMatched'],'digital exact matches; OCR pending:',data['meta']['verification']['ocrNotProven'])
+    if not args.readonly:
+        p.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')),encoding='utf8')
+    print('VERIFIED:',data['meta']['verification']['digitalMatched'],'digital exact matches; 2026 OCR statuses in committed database:', {s:before_statuses.count(s) for s in sorted(set(before_statuses))})
 if __name__=='__main__':main()
