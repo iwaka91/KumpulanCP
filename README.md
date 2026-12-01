@@ -101,3 +101,9 @@ Saran IPS/IPA Fase E dalam `cp-relations.js` dibatasi untuk 046-2025. Pada perub
 - **Favorit** dan **Riwayat** disimpan lokal dalam `localStorage`, tanpa akun, dan dapat digunakan offline. CP lama yang sudah tidak aktif ditandai tidak tersedia.
 - **Laporkan kesalahan** menyertakan identitas, fase, halaman, PDF primer dan catatan. Laporan bisa disalin atau dibuat sebagai GitHub Issue (akun GitHub diperlukan).
 - Tidak ada perubahan pada 577 entri CP. Unit test: `node tests/extras.test.cjs`.
+
+
+## Kecepatan dan offline (bundle 2)
+- `data/cp.json` tetap hasil kompilasi utama. `python scripts/build_shards.py` membuat turunan `data/shards/*.json` (per kelompok) dan `manifest.json`; jalankan lagi setiap `cp.json` berubah (`--check` dipakai CI). Aplikasi memuat shard `umum` dahulu, sisanya di latar belakang, dan memakai `cp.json` bila shard gagal.
+- Normalisasi teks untuk pencarian berjalan di Web Worker (`cp-worker.js`).
+- Service worker: berkas aplikasi dari cache versi yang konsisten; data (`/data/`) ambil jaringan lebih dulu (batas 5 detik) lalu cadangan cache. Versi baru **tidak** langsung aktif: muncul tombol "Perbarui sekarang". **Naikkan `CACHE` di `sw.js` setiap berkas aplikasi berubah.**

@@ -10,13 +10,13 @@
  };
  const slug=text=>normalize(text).replace(/\s/g,'');
  const containsWord=(haystack,word)=>word.length<=3?(' '+haystack+' ').includes(' '+word+' '):haystack.includes(word);
- function createIndex(records, grades, relevant, displayName){
+ function createIndex(records, grades, relevant, displayName, bodies){
   return records.map(row=>{
    const allowed=grades.filter(grade=>relevant(row,grade));
    if(!allowed.length)return null;
    const subject=displayName(row,allowed[0]);
    const short=aliases[slug(subject)]||'';
-   return {row,grades:allowed,subject,short,subjectSearch:normalize(subject+' '+short),bodySearch:normalize(row.text)};
+   return {row,grades:allowed,subject,short,subjectSearch:normalize(subject+' '+short),bodySearch:(bodies&&typeof bodies[row.id]==='string')?bodies[row.id]:normalize(row.text)};
   }).filter(Boolean);
  }
  function search(index,query,{grade='',phase='',limit=12,offset=0}={}){

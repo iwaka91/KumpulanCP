@@ -4,7 +4,7 @@
  const controls={grade:$('jenjang'),subject:$('mapel'),subjectInput:$('mapel-input'),suggestions:$('mapel-suggestions'),phase:$('fase')};
  const result=$('result');
  const quick={input:$('keyword'),form:$('keyword-form'),grade:$('keyword-grade'),phase:$('keyword-phase'),results:$('keyword-results')};
- let db,installPrompt,searchIndex=[],searchTimer=null,shown=0,subjectNames=[],suggestItems=[],activeSuggestion=-1,savedTab='favorites',reportRow=null;
+ let db,installPrompt,searchIndex=[],searchTimer=null,shown=0,subjectNames=[],suggestItems=[],activeSuggestion=-1,savedTab='favorites',reportRow=null,fullLoaded=false,fullReady=Promise.resolve(),indexReady=Promise.resolve();
  const library=window.CPExtras.createLibrary(window.localStorage);
  const GRADES=['PAUD','SD/MI','SMP/MTs','SMA/MA','SMK/MAK','Paket A','Paket B','Paket C','Pendidikan Khusus'];
  const PHASES={'PAUD':['Fondasi'],'SD/MI':['A','B','C'],'SMP/MTs':['D'],'SMA/MA':['E','F'],'SMK/MAK':['E','F'],'Paket A':['A','B','C'],'Paket B':['D'],'Paket C':['E','F'],'Pendidikan Khusus':['Fondasi','A','B','C','D','E','F']};
@@ -154,6 +154,7 @@
  }
  function renderQuick(){if(!db)return;const query=quick.input.value.trim();quick.results.replaceChildren();shown=0;
   if(!query)return;
+  if(!fullLoaded||!searchIndex.length){quick.results.append(tag('p','quick-empty','Menyiapkan pencarian…'));indexReady.then(()=>{if(quick.input.value.trim()===query)renderQuick()});return;}
   if(window.CPSearch.normalize(query).length<2){quick.results.append(tag('p','quick-empty','Masukkan setidaknya dua karakter.'));return;}
   const filters={grade:quick.grade.value,phase:quick.phase.value};const found=window.CPSearch.search(searchIndex,query,{...filters,limit:12});shown=found.results.length;
   const summary=tag('p','quick-count',found.total?found.total+' hasil cocok · menampilkan '+shown+' pertama':'Belum ada CP yang cocok');quick.results.append(summary);
@@ -166,7 +167,7 @@
   for(const match of found.results)renderItem(match);
   if(found.total>shown){const more=tag('button','more-results','Tampilkan 12 lagi ('+(found.total-shown)+' tersisa)');more.type='button';quick.results.append(more);more.addEventListener('click',()=>{const next=window.CPSearch.search(searchIndex,query,{...filters,limit:12,offset:shown});next.results.forEach(renderItem);shown+=next.results.length;summary.textContent=found.total+' hasil cocok · menampilkan '+shown;if(shown>=found.total)more.remove();else more.textContent='Tampilkan 12 lagi ('+(found.total-shown)+' tersisa)';});}
  }
- function initQuick(){options(quick.grade,GRADES.map(x=>({value:x,label:x})),'Semua jenjang','');quick.grade.value='';setQuickPhase();searchIndex=window.CPSearch.createIndex(db.records,GRADES,relevant,subjectName);
+ function initQuick(){options(quick.grade,GRADES.map(x=>({value:x,label:x})),'Semua jenjang','');quick.grade.value='';setQuickPhase();
   quick.form.addEventListener('submit',e=>{e.preventDefault();if(searchTimer)clearTimeout(searchTimer);renderQuick();});
   quick.input.addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(renderQuick,180);});
   quick.grade.addEventListener('change',()=>{setQuickPhase();renderQuick();});quick.phase.addEventListener('change',renderQuick);
@@ -208,10 +209,50 @@
   $('fs-down').addEventListener('click',()=>{if(i>0){i--;apply()}});$('fs-up').addEventListener('click',()=>{if(i<steps.length-1){i++;apply()}});apply();
  }
  function handleHash(){const h=location.hash;if(h==='#favorit'||h==='#riwayat'){savedTab=h==='#favorit'?'favorites':'history';renderSaved();document.querySelector('.saved-panel').scrollIntoView({behavior:'smooth'})}else if(h==='#cari'){quick.input.focus()}}
- async function init(){try{const response=await fetch('data/cp.json',{cache:'no-cache'});if(!response.ok)throw new Error(`HTTP ${response.status}`);db=await response.json();if(!Array.isArray(db.records)||!db.records.length)throw new Error('Data kosong');$('data-count').textContent=`${db.records.length} entri fase`;initQuick();initSubjectInput();initSaved();initReport();initChrome();handleHash();options(controls.grade,GRADES.map(x=>({value:x,label:x})),'Pilih jenjang','SMA/MA');updateGrade();selectSubject('Sejarah');controls.phase.value='E';renderSaved();}
+ const getJSON=async(url,opt)=>{const res=await fetch(url,opt);if(!res.ok)throw new Error(`HTTP ${res.status} (${url})`);return res.json()};
+ function bodiesFor(records){return new Promise(resolve=>{
+  if(!window.Worker)return resolve(null);
+  try{const w=new Worker('cp-worker.js'),t=setTimeout(()=>{w.terminate();resolve(null)},20000);
+   w.onmessage=e=>{clearTimeout(t);w.terminate();resolve(e.data&&e.data.bodies||null)};
+   w.onerror=()=>{clearTimeout(t);w.terminate();resolve(null)};
+   w.postMessage(records.map(r=>({id:r.id,text:r.text})))}catch(_){resolve(null)}
+ })}
+ async function buildIndex(){const bodies=await bodiesFor(db.records);searchIndex=window.CPSearch.createIndex(db.records,GRADES,relevant,subjectName,bodies)}
+ // Muat shard 'umum' dulu (SD/SMP/SMA) agar layar cepat terisi; sisanya menyusul di latar belakang. Cadangan: data/cp.json.
+ async function loadData(){
+  try{
+   const manifest=await getJSON('data/shards/manifest.json',{cache:'no-cache'});
+   const shards=manifest.shards;if(!Array.isArray(shards)||!shards.length)throw new Error('Manifest kosong');
+   const load=async sh=>{const d=await getJSON('data/shards/'+sh.file+'?v='+sh.hash);if(!Array.isArray(d.records)||d.records.length!==sh.count)throw new Error('Shard tidak lengkap: '+sh.name);return d.records};
+   const first=await load(shards[0]);
+   db={...manifest,records:first};delete db.shards;
+   const rest=Promise.all(shards.slice(1).map(load)).then(parts=>{db.records=first.concat(...parts);if(db.records.length!==manifest.total)throw new Error('Jumlah entri tidak cocok')}).catch(async err=>{console.warn('Shard sisa gagal, memakai data/cp.json:',err);db=await getJSON('data/cp.json',{cache:'no-cache'})});
+   return {rest};
+  }catch(err){
+   console.warn('Shard gagal, memakai data/cp.json:',err);
+   db=await getJSON('data/cp.json',{cache:'no-cache'});if(!Array.isArray(db.records)||!db.records.length)throw new Error('Data kosong');
+   return {rest:Promise.resolve()};
+  }
+ }
+ async function init(){try{const {rest}=await loadData();
+  $('data-count').textContent=fullLoaded?`${db.records.length} entri fase`:'Memuat data…';
+  initQuick();initSubjectInput();initSaved();initReport();initChrome();
+  options(controls.grade,GRADES.map(x=>({value:x,label:x})),'Pilih jenjang','SMA/MA');updateGrade();selectSubject('Sejarah');controls.phase.value='E';
+  fullReady=rest.then(async()=>{fullLoaded=true;$('data-count').textContent=`${db.records.length} entri fase`;
+   const g=controls.grade.value;if(g)subjectNames=[...new Set(available(g).map(r=>subjectName(r,g)))].sort((x,y)=>x.localeCompare(y,'id'));
+   indexReady=buildIndex();await indexReady;renderSaved();handleHash();if(quick.input.value.trim())renderQuick()});
+  await fullReady;
+ }
  catch(err){$('data-count').textContent='Database tidak terbaca';result.append(tag('p','message-card error','Data CP belum tersedia. Jika membuka dari repositori GitHub, pastikan workflow pembentukan database selesai. Untuk versi unduhan lokal, gunakan server HTTP agar data JSON dapat dimuat. '+err.message))}}
- $('search-form').addEventListener('submit',e=>{e.preventDefault();runSearch()});controls.grade.addEventListener('change',()=>updateGrade());
+ $('search-form').addEventListener('submit',e=>{e.preventDefault();runSearch()});controls.grade.addEventListener('change',async()=>{if(!fullLoaded){$('submit').disabled=true;await fullReady}updateGrade()});
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').hidden=false});$('install').addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('install').hidden=true});
- if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.warn));
+ if('serviceWorker' in navigator)window.addEventListener('load',async()=>{
+  try{const hadController=!!navigator.serviceWorker.controller;const reg=await navigator.serviceWorker.register('./sw.js');
+   const banner=$('update-banner');let reloading=false;
+   const offer=worker=>{banner.hidden=false;$('update-now').onclick=()=>{$('update-now').disabled=true;worker.postMessage('SKIP_WAITING')};$('update-later').onclick=()=>{banner.hidden=true}};
+   if(reg.waiting&&navigator.serviceWorker.controller)offer(reg.waiting);
+   reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)offer(w)})});
+   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading||!hadController)return;reloading=true;location.reload()});
+  }catch(e){console.warn(e)}});
  init();
 })();

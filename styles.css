@@ -92,3 +92,6 @@ footer a{color:inherit;font-weight:700}
 .saved-note,.field-hint,.quick-help,.quick-meta,.saved-item-info small,.source{font-size:max(12px,.75rem)}
 @media(max-width:600px){.top-actions{gap:6px}.topbar{height:auto;min-height:84px;padding:10px 0;gap:8px;flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* Bundle 2 — pemberitahuan versi baru */
+.update-banner{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 24px);background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:11px 14px;box-shadow:0 12px 36px rgba(0,0,0,.22);font-size:13px}.update-banner[hidden]{display:none}.update-banner .primary,.update-banner .ghost{padding:8px 14px;font-size:12px;width:auto;grid-column:auto}
