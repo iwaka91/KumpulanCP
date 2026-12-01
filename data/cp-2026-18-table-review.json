@@ -1,0 +1,186 @@
+{
+  "count": 18,
+  "scannedSourcePDF": "BKPDM 020 Tahun 2026",
+  "records": [
+    {
+      "id": "020-2026-I-1.2-A",
+      "subject": "Pendidikan Agama Kristen Dan Budi Pekerti",
+      "phase": "A",
+      "pageStart": 12,
+      "pageEnd": 12,
+      "oldChars": 2285,
+      "newChars": 2283,
+      "changed": true
+    },
+    {
+      "id": "020-2026-I-1.2-B",
+      "subject": "Pendidikan Agama Kristen Dan Budi Pekerti",
+      "phase": "B",
+      "pageStart": 13,
+      "pageEnd": 14,
+      "oldChars": 2572,
+      "newChars": 2572,
+      "changed": false
+    },
+    {
+      "id": "020-2026-I-1.2-C",
+      "subject": "Pendidikan Agama Kristen Dan Budi Pekerti",
+      "phase": "C",
+      "pageStart": 14,
+      "pageEnd": 14,
+      "oldChars": 2473,
+      "newChars": 2473,
+      "changed": false
+    },
+    {
+      "id": "020-2026-I-1.2-D",
+      "subject": "Pendidikan Agama Kristen Dan Budi Pekerti",
+      "phase": "D",
+      "pageStart": 14,
+      "pageEnd": 16,
+      "oldChars": 3400,
+      "newChars": 3400,
+      "changed": false
+    },
+    {
+      "id": "020-2026-I-1.2-E",
+      "subject": "Pendidikan Agama Kristen Dan Budi Pekerti",
+      "phase": "E",
+      "pageStart": 16,
+      "pageEnd": 17,
+      "oldChars": 2980,
+      "newChars": 2980,
+      "changed": false
+    },
+    {
+      "id": "020-2026-I-1.2-F",
+      "subject": "Pendidikan Agama Kristen Dan Budi Pekerti",
+      "phase": "F",
+      "pageStart": 17,
+      "pageEnd": 18,
+      "oldChars": 3372,
+      "newChars": 3372,
+      "changed": false
+    },
+    {
+      "id": "020-2026-I-1.3-A",
+      "subject": "Pendidikan Agama Katolik Dan Budi Pekerti",
+      "phase": "A",
+      "pageStart": 20,
+      "pageEnd": 21,
+      "oldChars": 1680,
+      "newChars": 1681,
+      "changed": true
+    },
+    {
+      "id": "020-2026-I-1.3-B",
+      "subject": "Pendidikan Agama Katolik Dan Budi Pekerti",
+      "phase": "B",
+      "pageStart": 21,
+      "pageEnd": 22,
+      "oldChars": 2963,
+      "newChars": 1792,
+      "changed": true
+    },
+    {
+      "id": "020-2026-I-1.3-C",
+      "subject": "Pendidikan Agama Katolik Dan Budi Pekerti",
+      "phase": "C",
+      "pageStart": 22,
+      "pageEnd": 23,
+      "oldChars": 2146,
+      "newChars": 2148,
+      "changed": true
+    },
+    {
+      "id": "020-2026-I-1.3-D",
+      "subject": "Pendidikan Agama Katolik Dan Budi Pekerti",
+      "phase": "D",
+      "pageStart": 23,
+      "pageEnd": 24,
+      "oldChars": 4154,
+      "newChars": 2486,
+      "changed": true
+    },
+    {
+      "id": "020-2026-I-1.3-E",
+      "subject": "Pendidikan Agama Katolik Dan Budi Pekerti",
+      "phase": "E",
+      "pageStart": 24,
+      "pageEnd": 25,
+      "oldChars": 1698,
+      "newChars": 1695,
+      "changed": true
+    },
+    {
+      "id": "020-2026-I-1.3-F",
+      "subject": "Pendidikan Agama Katolik Dan Budi Pekerti",
+      "phase": "F",
+      "pageStart": 25,
+      "pageEnd": 25,
+      "oldChars": 2227,
+      "newChars": 1536,
+      "changed": true
+    },
+    {
+      "id": "020-2026-II-2.2-A",
+      "subject": "Pendidikan Khusus Agama Kristen Dan Budi Pekerti",
+      "phase": "A",
+      "pageStart": 52,
+      "pageEnd": 53,
+      "oldChars": 2294,
+      "newChars": 2294,
+      "changed": false
+    },
+    {
+      "id": "020-2026-II-2.2-B",
+      "subject": "Pendidikan Khusus Agama Kristen Dan Budi Pekerti",
+      "phase": "B",
+      "pageStart": 53,
+      "pageEnd": 54,
+      "oldChars": 2403,
+      "newChars": 2432,
+      "changed": true
+    },
+    {
+      "id": "020-2026-II-2.2-C",
+      "subject": "Pendidikan Khusus Agama Kristen Dan Budi Pekerti",
+      "phase": "C",
+      "pageStart": 54,
+      "pageEnd": 55,
+      "oldChars": 2566,
+      "newChars": 2599,
+      "changed": true
+    },
+    {
+      "id": "020-2026-II-2.2-D",
+      "subject": "Pendidikan Khusus Agama Kristen Dan Budi Pekerti",
+      "phase": "D",
+      "pageStart": 55,
+      "pageEnd": 56,
+      "oldChars": 2939,
+      "newChars": 2965,
+      "changed": true
+    },
+    {
+      "id": "020-2026-II-2.2-E",
+      "subject": "Pendidikan Khusus Agama Kristen Dan Budi Pekerti",
+      "phase": "E",
+      "pageStart": 56,
+      "pageEnd": 57,
+      "oldChars": 3235,
+      "newChars": 3181,
+      "changed": true
+    },
+    {
+      "id": "020-2026-II-2.2-F",
+      "subject": "Pendidikan Khusus Agama Kristen Dan Budi Pekerti",
+      "phase": "F",
+      "pageStart": 58,
+      "pageEnd": 59,
+      "oldChars": 2696,
+      "newChars": 2696,
+      "changed": true
+    }
+  ]
+}

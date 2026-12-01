@@ -1,4 +1,4 @@
-"""Regression audit for rebuilt database; structural integrity, NOT human proofreading."""
+"""Regression audit: reconstructed CP structure and recorded visual review of 2026 scan."""
 import json,re,unicodedata,collections,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
@@ -27,15 +27,30 @@ for r in rec:
   assert r.get('verification',{}).get('status')=='passed'
  if r['source']=='020-2026':
   v=r.get('verification',{}).get('status')
-  assert v in ('passed_visual','table_review_pending'),(r['id'],v)
+  assert v=='passed_visual',(r['id'],v)
   assert r['reviewed'] == (v=='passed_visual')
 assert not bad,bad[:25]
-assert sum(r.get('verification',{}).get('status')=='passed_visual' for r in rec)==54
-assert sum(r.get('verification',{}).get('status')=='table_review_pending' for r in rec)==18
+assert sum(r.get('verification',{}).get('status')=='passed_visual' for r in rec)==72
+assert sum(r.get('verification',{}).get('status')=='table_review_pending' for r in rec)==0
 assert all('[Isi tabel perlu ditinjau pada PDF asli]' not in r['text'] for r in rec)
+# All original 2026 scan tables have 10 Christian subelements or 4 Catholic elements.
 for r in rec:
- if r.get('verification',{}).get('status')=='table_review_pending':
-  assert r['text'].count('Elemen:') in (4,10), r['id']
+ if r['id'].startswith(('020-2026-I-1.2-','020-2026-I-1.3-','020-2026-II-2.2-')):
+  assert r['verification']['status']=='passed_visual'
+  assert r['text'].count('Elemen:')==(4 if '-1.3-' in r['id'] else 10),r['id']
+
+R={r['id']:r for r in rec}
+assert 'pribadi yang bertumbuh dan berkembang' in R['020-2026-I-1.2-A']['text']
+assert 'Murid memahami hidup berpola pada pribadi Yesus Kristus' in R['020-2026-I-1.3-E']['text']
+assert 'me-nubuat-kan' in R['020-2026-I-1.3-C']['text']  # preserve source's odd spelling
+assert 'sakramen-sakramen inisiasi yaitu aptis' in R['020-2026-I-1.3-D']['text'] # printed PDF typo, don't silently alter
+assert 'Subelemen: Allah Pembaru\nCapaian Pembelajaran: –' in R['020-2026-II-2.2-B']['text']
+assert 'Mensyukuri keberagaman agama, suku, budaya sebagai anugerah Allah.' in R['020-2026-II-2.2-B']['text']
+assert 'ketergantungan hidup pada kedaulatan dan pemeliharaan Allah.' in R['020-2026-II-2.2-C']['text']
+assert 'Mengidentifikasi talenta dirinya serta memanfaatkan bagi sesama.' in R['020-2026-II-2.2-D']['text']
+assert 'Memaknai karya ciptaan Allah di keluarga, sekolah dan masyarakat.' in R['020-2026-II-2.2-D']['text']
+assert R['020-2026-II-2.2-E']['pageEnd']==57
+assert 'Menerapkan sikap ugahari dalam menjaga lingkungan hidup mengacu kepada teks Alkitab.' in R['020-2026-II-2.2-F']['text']
 
 # Verify all named 2025 sections are represented or intentionally inactive.
 missing=[]

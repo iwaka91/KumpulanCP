@@ -1,3 +1,5 @@
+> **Arsip audit versi v3, bukan status terbaru.** Hasil audit terbaru ada pada [`AUDIT_2026_V5.md`](AUDIT_2026_V5.md). Semua 72 entri OCR 2026 telah ditelaah visual pada versi v5.
+
 # Catatan audit database Kumpulan CP — 1 Desember 2026 (pembaruan v3)
 
 
