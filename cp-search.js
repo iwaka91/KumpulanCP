@@ -40,7 +40,47 @@
   matches.sort((a,b)=>b.score-a.score||a.item.subject.localeCompare(b.item.subject,'id')||String(a.item.row.phase).localeCompare(String(b.item.row.phase))||a.item.row.id.localeCompare(b.item.row.id));
   return {total:matches.length,results:matches.slice(offset,offset+limit)};
  }
- const api=Object.freeze({normalize,tokens,createIndex,search});
+ // Toleransi salah ketik: jarak edit Damerau-Levenshtein terbatas terhadap kosakata mapel dan isi CP.
+ function distance(a,b,max){
+  if(Math.abs(a.length-b.length)>max)return max+1;
+  const prev2=[],prev=[],cur=[];
+  for(let j=0;j<=b.length;j++)prev[j]=j;
+  for(let i=1;i<=a.length;i++){
+   cur[0]=i;let low=cur[0];
+   for(let j=1;j<=b.length;j++){
+    const cost=a[i-1]===b[j-1]?0:1;
+    let v=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+cost);
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,prev2[j-2]+1);
+    cur[j]=v;if(v<low)low=v;
+   }
+   if(low>max)return max+1;
+   for(let j=0;j<=b.length;j++){prev2[j]=prev[j];prev[j]=cur[j]}
+  }
+  return prev[b.length];
+ }
+ const vocabCache=new WeakMap();
+ function vocabulary(index){
+  let v=vocabCache.get(index);if(v)return v;
+  v=new Map();
+  for(const item of index)for(const w of (item.subjectSearch+' '+item.bodySearch).split(' '))if(w.length>=3)v.set(w,(v.get(w)||0)+1);
+  vocabCache.set(index,v);return v;
+ }
+ function correct(index,query){
+  const parts=normalize(query).split(' ').filter(Boolean),vocab=vocabulary(index);let changed=false;
+  const fixed=parts.map(word=>{
+   if(word.length<4||vocab.has(word))return word;
+   for(const w of vocab.keys())if(w.startsWith(word))return word; // awalan kata yang sah
+   const max=word.length<=5?1:2;let best=null,bestD=max+1,bestN=0;
+   for(const [w,n] of vocab){
+    const d=distance(word,w,max);
+    if(d<bestD||(d===bestD&&n>bestN)){best=w;bestD=d;bestN=n}
+   }
+   if(best&&bestD<=max){changed=true;return best}
+   return word;
+  });
+  return {query:fixed.join(' '),changed};
+ }
+ const api=Object.freeze({normalize,tokens,createIndex,search,correct,distance});
  root.CPSearch=api;
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

@@ -33,4 +33,14 @@ assert.equal(search(index,'   ').total,0);
 for(const grade of grades){let x=search(index,'pembelajaran',{grade,limit:10});assert.ok(x.total>=0);assert.ok(x.results.length<=10);}
 assert.equal(index.find(x=>x.row.subject==='Sejarah').row.text,db.records.find(x=>x.subject==='Sejarah').text);
 const a=search(index,'sejarah',{limit:8}),b=search(index,'sejarah',{limit:8});assert.deepEqual(a.results.map(x=>x.item.row.id),b.results.map(x=>x.item.row.id));
+
+// Toleransi salah ketik
+const {correct}=require('../cp-search.js');
+assert.equal(correct(index,'sejrah').query,'sejarah');
+assert.equal(correct(index,'sejarah').changed,false);
+assert.equal(correct(index,'perubahn iklim').query,'perubahan iklim');
+assert.ok(search(index,correct(index,'litersi').query).total>0);
+const extras=require('../cp-extras.js');
+assert.deepEqual(extras.suggest(['Sejarah','Matematika'],'sejrah'),['Sejarah']);
+assert.deepEqual(extras.suggest(['Sejarah','Matematika'],'zzzz'),[]);
 console.log('PASS: pencarian nama mapel dan isi CP, batas hasil, filter jenjang/fase, sumber utuh');

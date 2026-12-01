@@ -3,7 +3,11 @@
 'use strict';
 const norm=s=>String(s||'').toLocaleLowerCase('id').normalize('NFKD').replace(/\p{M}/gu,'').replace(/[^a-z0-9]+/g,' ').trim();
 const flat=s=>norm(s).replace(/\s/g,'');
-function suggest(names,query,limit=9){const q=norm(query),c=flat(query);return [...new Set(names)].filter(Boolean).map(name=>{const n=norm(name),v=flat(name);let score=!q?0:n===q||v===c?1000:n.startsWith(q)||v.startsWith(c)?800:n.split(' ').some(x=>x.startsWith(q))?600:n.includes(q)||v.includes(c)?300:-1;return{name,score}}).filter(x=>x.score>=0).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name,'id')).slice(0,limit).map(x=>x.name)}
+function suggestStrict(names,query,limit=9){const q=norm(query),c=flat(query);return [...new Set(names)].filter(Boolean).map(name=>{const n=norm(name),v=flat(name);let score=!q?0:n===q||v===c?1000:n.startsWith(q)||v.startsWith(c)?800:n.split(' ').some(x=>x.startsWith(q))?600:n.includes(q)||v.includes(c)?300:-1;return{name,score}}).filter(x=>x.score>=0).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name,'id')).slice(0,limit).map(x=>x.name)||[]}
+function suggest(names,query,limit=9){const r=suggestStrict(names,query,limit);return r.length||!norm(query)?r:fuzzy(names,query,limit)}
+function lev(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;let p2=null,prev=[],cur=[];for(let j=0;j<=b.length;j++)prev[j]=j;for(let i=1;i<=a.length;i++){cur=[i];for(let j=1;j<=b.length;j++){let v=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));if(p2&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])v=Math.min(v,p2[j-2]+1);cur[j]=v}p2=prev;prev=cur}return prev[b.length]}
+function fuzzy(names,query,limit){const q=norm(query);if(q.length<3)return[];const max=q.length<=4?1:2;
+ return [...new Set(names)].filter(Boolean).map(name=>{let best=max+1;for(const w of norm(name).split(' ')){const d=Math.min(lev(q,w.slice(0,q.length),max),lev(q,w,max));if(d<best)best=d}return{name,best}}).filter(x=>x.best<=max).sort((a,b)=>a.best-b.best||a.name.localeCompare(b.name,'id')).slice(0,limit).map(x=>x.name)}
 function exact(names,query){return names.find(s=>flat(s)===flat(query))||''}
 function createLibrary(storage){
  const key='kumpulan-cp-library-v1';let v={favorites:[],history:[]},working=true;

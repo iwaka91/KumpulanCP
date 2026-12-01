@@ -1,4 +1,4 @@
-const CACHE='kumpulan-cp-v11.1.0-bundle3';
+const CACHE='kumpulan-cp-v11.2.0-bundle4';
 // Naikkan nomor CACHE setiap kali berkas aplikasi (html/js/css) berubah, agar pengguna ditawari pembaruan.
 const ASSETS=['./','./index.html','./styles.css','./app.js','./cp-search.js','./cp-worker.js','./cp-extras.js','./cp-relations.js','./cp-formatter.js','./manifest.webmanifest','./icons/app.svg','./icons/icon-192.png','./icons/icon-512.png','./data/shards/manifest.json','./data/shards/umum.json','./data/shards/khusus.json','./data/shards/paket.json','./data/shards/paud.json','./data/shards/smk.json'];
 self.addEventListener('install',event=>{
