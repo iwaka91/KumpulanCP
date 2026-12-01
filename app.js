@@ -60,10 +60,14 @@
  function alternate(label,grade,subject,phase,why){const b=tag('button','alternative');b.type='button';b.append(tag('strong','',label),tag('small','',why));b.addEventListener('click',()=>{setSearch(grade,subject,phase);window.scrollTo({top:500,behavior:'smooth'})});return b}
  function recommend(grade,subject,phase){const card=tag('section','message-card');card.append(tag('h2','empty-title','CP tidak ditemukan untuk pilihan tersebut'),tag('p','empty-detail',`${subject} — Fase ${phase} (${grade}). Beberapa mata pelajaran memiliki CP induk atau hanya tersedia pada fase/jenjang tertentu.`));const alts=tag('div','alt-grid');let n=0;const seen=new Set();
  const add=(label,g,s,p,why)=>{const key=[g,s,p].join('|');if(seen.has(key)||n>=5)return;seen.add(key);alts.append(alternate(label,g,s,p,why));n++};
+ // Relasi CP induk berasal dari BSKAP 046/H/KR/2025; tidak menyarankan data yang tidak tersedia.
+ const relation=window.CPRelations?.parentFor(grade,subject,phase);
+ if(relation && available(grade).some(r=>r.phase===phase&&canon(subjectName(r,grade))===canon(relation.parent))){
+  add(`Tampilkan CP ${relation.code} · Fase ${phase}`,grade,relation.parent,phase,`Dalam CP ${relation.code} Fase ${phase} ${grade}, materi ${subject} termasuk dalam cakupan mata pelajaran induk.`);
+ }
  if(grade==='SMA/MA'&&canon(subject)==='sejarah'&&phase==='E'){
-  add('Tampilkan IPS · Fase E','SMA/MA','Ilmu Pengetahuan Sosial','E','Di SMA/MA, materi Sejarah Fase E tercakup dalam CP IPS.');
-  add('Lihat Sejarah · Fase F','SMA/MA','Sejarah','F','CP Sejarah tersendiri di SMA/MA ada pada Fase F.');
-  add('Lihat Sejarah · Fase E (SMK)','SMK/MAK','Sejarah','E','Untuk SMK/MAK tersedia mata pelajaran Sejarah Fase E.');
+  if(available('SMK/MAK').some(r=>r.phase==='E'&&canon(subjectName(r,'SMK/MAK'))==='sejarah'))
+   add('Lihat Sejarah · Fase E (SMK)','SMK/MAK','Sejarah','E','Untuk SMK/MAK tersedia CP Sejarah Fase E tersendiri.');
  }
  const related=available(grade).filter(r=>canon(subjectName(r,grade))===canon(subject));
  for(const r of related){if(r.phase===phase)continue;add(`${subjectName(r,grade)} · Fase ${r.phase}`,grade,subjectName(r,grade),r.phase,'Mata pelajaran yang sama pada fase lain.');}

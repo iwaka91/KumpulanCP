@@ -50,3 +50,12 @@ Sumber 020/2026 berupa pindaian: seluruh 72 entri sudah ditelaah dari gambar asl
 ## Tampilan CP v6
 
 Teks CP di `data/cp.json` tidak diubah. `cp-formatter.js` memisahkan judul fase, elemen, pengantar, paragraf, butir, serta tabel menjadi bagian responsif. Tombol salin tetap menggunakan teks asli. Uji: `node tests/formatting.test.cjs`.
+
+## Saran CP induk (v7)
+
+Relasi pada `cp-relations.js` dibatasi untuk **SMA/MA dan Paket C Fase E**:
+
+- Sejarah, Geografi, Ekonomi, Sosiologi, Antropologi → Ilmu Pengetahuan Sosial (IPS).
+- Fisika, Kimia, Biologi → Ilmu Pengetahuan Alam (IPA).
+
+Saran hanya tampil jika CP induk tersedia di `data/cp.json`. Fase F dan SMK/MAK tidak dialihkan otomatis. Uji: `node tests/relations.test.cjs`. Acuan BSKAP 046/H/KR/2025 Lampiran II.
