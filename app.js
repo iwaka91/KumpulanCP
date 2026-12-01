@@ -82,19 +82,19 @@
  }
  const tag=(name,cls,text)=>{const e=document.createElement(name);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
  function linkFor(r){const base=db.sources[r.source];return `${base}#page=${r.pageStart}`;}
- function showRecord(r,grade,keyword=''){const card=tag('article','result-card');const heading=tag('div','card-heading');const info=tag('div','');info.append(tag('span','overline',`Fase ${r.phase} · ${grade}`),tag('h2','',subjectName(r,grade)),tag('div','subline',`Lampiran ${r.annex} · Halaman ${r.pageStart}–${r.pageEnd} · ${r.source==='020-2026'?'BKPDM 020/2026':r.source==='046-2025'?'BSKAP 046/H/KR/2025':r.source}`));heading.append(info,tag('span','tag','Sumber regulasi'));card.append(heading);
+ function showRecord(r,grade,keyword=''){const card=tag('article','result-card');const heading=tag('div','card-heading');const info=tag('div','');info.append(tag('span','overline',`Fase ${r.phase} · ${grade}`),tag('h2','',subjectName(r,grade)),tag('div','subline',`Lampiran ${r.annex} · Halaman ${r.pageStart}–${r.pageEnd} · ${r.source==='020-2026'?'BKPDM 020/2026':r.source==='046-2025'?'BSKAP 046/H/KR/2025':r.source}`));heading.append(info);card.append(heading);
  const entry={id:r.id,grade},fav=tag('button','card-favorite');fav.type='button';
- const updateFav=()=>{const yes=library.has(entry);fav.textContent=yes?'★ Tersimpan':'☆ Tambah favorit';fav.setAttribute('aria-pressed',String(yes))};
- updateFav();fav.addEventListener('click',()=>{library.toggle(entry);updateFav();renderSaved()});card.append(fav);
+ const updateFav=()=>{const yes=library.has(entry);fav.textContent=yes?'★ Favorit':'☆ Favorit';fav.setAttribute('aria-label',yes?'Hapus dari favorit':'Tambah ke favorit');fav.setAttribute('aria-pressed',String(yes))};
+ updateFav();fav.addEventListener('click',()=>{library.toggle(entry);updateFav();renderSaved()});heading.append(fav);
  const verifyStatus=r.verification?.status;
  const verified=verifyStatus==='passed'||verifyStatus==='passed_visual';
  const verifyLabel=verifyStatus==='passed'?'✓ Cocok dengan teks digital PDF sumber':verifyStatus==='passed_visual'?'✓ Ditelaah visual terhadap pindaian sumber':'Belum diverifikasi terhadap keputusan sumber';
- const state=tag('div',verified?'verification verified':'verification scan',verifyLabel);card.append(state);if(r.sourceWarning)card.append(tag('div','warning',r.sourceWarning));
+ const state=tag('div',verified?'verification verified':'verification scan',verifyLabel);info.append(state);if(r.sourceWarning)card.append(tag('div','warning',r.sourceWarning));
  const body=tag('div','cp-content');window.CPFormatter.render(body,r.text);if(keyword)highlightTerms(body,keyword);card.append(body);
  addCopyParts(body,r.text);
- const actions=tag('div','actions');const copy=tag('button','outline','⧉ Salin teks CP');copy.type='button';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(r.text);copy.textContent='✓ Tersalin'}catch(_){copy.textContent='Salin tidak tersedia; seleksi teks secara manual'}setTimeout(()=>copy.textContent='⧉ Salin teks CP',2000)});actions.append(copy);
- const report=tag('button','outline','⚑ Laporkan kesalahan');report.type='button';report.addEventListener('click',()=>openReport(r,grade));actions.append(report);
- const source=tag('a','outline','Lihat PDF asli ↗');source.href=linkFor(r);source.target='_blank';source.rel='noopener noreferrer';actions.append(source);card.append(actions);card.append(tag('p','source',`ID data: ${r.id} · Status: ${verifyStatus==='passed'?'cocok teks PDF digital':verifyStatus==='passed_visual'?'ditelaah visual dari gambar PDF':'belum diverifikasi'} · Sumber: ${r.source}`));result.append(card);
+ const actions=tag('div','actions');const copy=tag('button','outline','⧉ Salin CP');copy.type='button';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(r.text);copy.textContent='✓ Tersalin'}catch(_){copy.textContent='Salin tidak tersedia; seleksi teks secara manual'}setTimeout(()=>copy.textContent='⧉ Salin CP',2000)});actions.append(copy);
+ const report=tag('button','outline','⚑ Lapor');report.type='button';report.addEventListener('click',()=>openReport(r,grade));actions.append(report);
+ const source=tag('a','outline','PDF asli ↗');source.href=linkFor(r);source.target='_blank';source.rel='noopener noreferrer';actions.append(source);card.append(actions);card.append(tag('p','source',`ID data: ${r.id} · Status: ${verifyStatus==='passed'?'cocok teks PDF digital':verifyStatus==='passed_visual'?'ditelaah visual dari gambar PDF':'belum diverifikasi'} · Sumber: ${r.source}`));result.append(card);
  }
 
  function addCopyParts(body,source){
@@ -133,7 +133,7 @@
   })
  }
 
- function setSearch(grade,subject,phase,keyword=''){controls.grade.value=grade;updateGrade();selectSubject(subject);controls.phase.value=phase;runSearch(keyword);}
+ function setSearch(grade,subject,phase,keyword=''){showMode('telusur',false);controls.grade.value=grade;updateGrade();selectSubject(subject);controls.phase.value=phase;runSearch(keyword);}
  function highlightTerms(container,query){
   const words=window.CPSearch.tokens(query).filter(x=>x.length>=2);
   if(!words.length)return;
@@ -174,7 +174,7 @@
  }
 
  function alternate(label,grade,subject,phase,why){const b=tag('button','alternative');b.type='button';b.append(tag('strong','',label),tag('small','',why));b.addEventListener('click',()=>{setSearch(grade,subject,phase);window.scrollTo({top:500,behavior:'smooth'})});return b}
- function recommend(grade,subject,phase){const card=tag('section','message-card');card.append(tag('h2','empty-title','CP tidak ditemukan untuk pilihan tersebut'),tag('p','empty-detail',`${subject} — Fase ${phase} (${grade}). Beberapa mata pelajaran memiliki CP induk atau hanya tersedia pada fase/jenjang tertentu.`));const alts=tag('div','alt-grid');let n=0;const seen=new Set();
+ function recommend(grade,subject,phase){const card=tag('section','message-card');card.append(tag('h2','empty-title','🔍 CP tidak ditemukan untuk pilihan ini'),tag('p','empty-detail',`${subject} — Fase ${phase} (${grade}). Beberapa mata pelajaran memiliki CP induk atau hanya tersedia pada fase/jenjang tertentu.`));const alts=tag('div','alt-grid');let n=0;const seen=new Set();
  const add=(label,g,s,p,why)=>{const key=[g,s,p].join('|');if(seen.has(key)||n>=5)return;seen.add(key);alts.append(alternate(label,g,s,p,why));n++};
  // Relasi CP induk berasal dari BSKAP 046/H/KR/2025; tidak menyarankan data yang tidak tersedia.
  const relation=window.CPRelations?.parentFor(grade,subject,phase);
@@ -192,7 +192,7 @@
   const same=canon(subjectName(r,grade))===canon(subject);if(!same||relevant(r,grade))continue;
   const g=r.group==='SMK'?'SMK/MAK':r.group==='Khusus'?'Pendidikan Khusus':r.group==='Paket'?'Paket C':'SMA/MA';if(available(g).some(x=>x.id===r.id))add(`${subjectName(r,g)} · ${g} · Fase ${r.phase}`,g,subjectName(r,g),r.phase,'Mata pelajaran dan fase sama pada satuan pendidikan berbeda.');
  }
- if(n){card.append(tag('p','source','Pilihan yang mungkin relevan:'),alts)}else card.append(tag('p','source','Tidak tersedia alternatif yang dapat dipastikan dari database saat ini. Periksa PDF resmi.'));
+ if(n){card.append(tag('p','alt-title','Coba pilihan terdekat ini:'),alts)}else card.append(tag('p','source','Tidak tersedia alternatif yang dapat dipastikan dari database saat ini. Periksa PDF resmi.'));
  result.append(card);
  }
  function runSearch(keyword=''){result.replaceChildren();if(!db)return;const grade=controls.grade.value,subject=controls.subject.value,phase=controls.phase.value;if(!grade||!subject||!phase)return;
@@ -200,7 +200,26 @@
  if(matches.length){for(const r of matches){showRecord(r,grade,keyword);library.opened({id:r.id,grade})}renderSaved()}else recommend(grade,subject,phase);
  result.scrollIntoView({block:'start',behavior:'smooth'});
  }
+ function showMode(mode,focus){const cari=mode==='cari';
+  $('quick-panel').hidden=!cari;$('search-panel').hidden=cari;
+  for(const [id,on] of [['mode-cari',cari],['mode-telusur',!cari]]){const b=$(id);b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1}
+  try{localStorage.setItem('kumpulan-cp-mode',mode)}catch(_){}
+  if(focus)(cari?quick.input:controls.subjectInput).focus({preventScroll:true});
+ }
+ function initTheme(){
+  const KEY='kumpulan-cp-theme',order=['auto','light','dark'],names={auto:'otomatis',light:'terang',dark:'gelap'};let cur='auto';
+  try{const t=localStorage.getItem(KEY);if(order.includes(t))cur=t}catch(_){}
+  const apply=()=>{if(cur==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=cur;
+   const b=$('theme-toggle');b.setAttribute('aria-label','Tema: '+names[cur]);b.title='Tema: '+names[cur]+' (ketuk untuk ganti)';b.textContent='Tema: '+(cur==='light'?'Terang':cur==='dark'?'Gelap':'Auto');
+   try{if(cur==='auto')localStorage.removeItem(KEY);else localStorage.setItem(KEY,cur)}catch(_){}};
+  $('theme-toggle').addEventListener('click',()=>{cur=order[(order.indexOf(cur)+1)%order.length];apply()});apply();
+ }
  function initChrome(){
+  initTheme();
+  let mode='cari';try{if(localStorage.getItem('kumpulan-cp-mode')==='telusur')mode='telusur'}catch(_){}
+  showMode(mode,false);
+  $('mode-cari').addEventListener('click',()=>showMode('cari',true));$('mode-telusur').addEventListener('click',()=>showMode('telusur',true));
+  for(const id of ['mode-cari','mode-telusur'])$(id).addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const next=id==='mode-cari'?'telusur':'cari';showMode(next,false);$('mode-'+next).focus()}});
   const about=$('about-dialog');$('about-open').addEventListener('click',()=>about.showModal());$('about-close').addEventListener('click',()=>about.close());
   about.addEventListener('click',e=>{if(e.target===about)about.close()});
   const KEY='kumpulan-cp-fs',steps=[0.9,1,1.15,1.3,1.5];let i=1;
@@ -208,7 +227,7 @@
   const apply=()=>{document.documentElement.style.setProperty('--fs',steps[i]);$('fs-down').disabled=i===0;$('fs-up').disabled=i===steps.length-1;try{localStorage.setItem(KEY,String(steps[i]))}catch(_){}};
   $('fs-down').addEventListener('click',()=>{if(i>0){i--;apply()}});$('fs-up').addEventListener('click',()=>{if(i<steps.length-1){i++;apply()}});apply();
  }
- function handleHash(){const h=location.hash;if(h==='#favorit'||h==='#riwayat'){savedTab=h==='#favorit'?'favorites':'history';renderSaved();document.querySelector('.saved-panel').scrollIntoView({behavior:'smooth'})}else if(h==='#cari'){quick.input.focus()}}
+ function handleHash(){const h=location.hash;if(h==='#favorit'||h==='#riwayat'){savedTab=h==='#favorit'?'favorites':'history';renderSaved();document.querySelector('.saved-panel').scrollIntoView({behavior:'smooth'})}else if(h==='#cari'){showMode('cari',true)}}
  const getJSON=async(url,opt)=>{const res=await fetch(url,opt);if(!res.ok)throw new Error(`HTTP ${res.status} (${url})`);return res.json()};
  function bodiesFor(records){return new Promise(resolve=>{
   if(!window.Worker)return resolve(null);
