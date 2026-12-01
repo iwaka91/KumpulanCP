@@ -27,8 +27,12 @@ jobs:
       - name: Download government source PDFs
         run: |
           mkdir -p /tmp/cp
-          curl --fail --location --retry 4 --retry-delay 8 --connect-timeout 30 --max-time 600 \
-            -o /tmp/cp/2025.pdf 'https://kurikulum.kemendikdasmen.go.id/file/1753929861_manage_file.pdf'
+          (curl --fail --location --retry 2 --retry-delay 3 --connect-timeout 15 --max-time 120 \
+            -o /tmp/cp/2025.pdf 'https://kurikulum.kemendikdasmen.go.id/file/1753929861_manage_file.pdf' \
+          || curl --fail --location --retry 2 --retry-delay 3 --connect-timeout 15 --max-time 120 \
+            -o /tmp/cp/2025.pdf 'https://kurikulum.kemdikbud.go.id/file/1753929861_manage_file.pdf' \
+          || curl --fail --location --retry 2 --retry-delay 3 --connect-timeout 15 --max-time 120 \
+            -o /tmp/cp/2025.pdf 'https://drive.paud.id/wp-content/uploads/kurikulum-merdeka/regulasi/2025_046_H_KR_BSKAP_Capaian_Pembelajaran_PAUD_Dasmen.pdf')
           curl --fail --location --retry 4 --retry-delay 8 --connect-timeout 30 --max-time 600 \
             -o /tmp/cp/2026.pdf 'https://kurikulum.kemendikdasmen.go.id/file/Salinan%20Kepka%20BKPDM%20No.%20020%20Tahun%202026%20tentang%20Perubahan%20atas%20Keputusan%20Kepala%20BSKAP%20Kemendikdasmen%20No.%20046_H_KR_2025.pdf'
       - name: Generate database JSON
