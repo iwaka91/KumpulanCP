@@ -47,14 +47,14 @@
  }
  const tag=(name,cls,text)=>{const e=document.createElement(name);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
  function linkFor(r){const base=db.sources[r.source];return `${base}#page=${r.pageStart}`;}
- function showRecord(r,grade){const card=tag('article','result-card');const heading=tag('div','card-heading');const info=tag('div','');info.append(tag('span','overline',`Fase ${r.phase} · ${grade}`),tag('h2','',subjectName(r,grade)),tag('div','subline',`Lampiran ${r.annex} · Halaman ${r.pageStart}–${r.pageEnd} · ${r.source==='020-2026'?'BKPDM 020/2026':'BSKAP 046/H/KR/2025'}`));heading.append(info,tag('span','tag','Sumber regulasi'));card.append(heading);
+ function showRecord(r,grade){const card=tag('article','result-card');const heading=tag('div','card-heading');const info=tag('div','');info.append(tag('span','overline',`Fase ${r.phase} · ${grade}`),tag('h2','',subjectName(r,grade)),tag('div','subline',`Lampiran ${r.annex} · Halaman ${r.pageStart}–${r.pageEnd} · ${r.source==='020-2026'?'BKPDM 020/2026':r.source==='046-2025'?'BSKAP 046/H/KR/2025':r.source}`));heading.append(info,tag('span','tag','Sumber regulasi'));card.append(heading);
  const verifyStatus=r.verification?.status;
  const verified=verifyStatus==='passed'||verifyStatus==='passed_visual';
- const verifyLabel=verifyStatus==='passed'?'✓ Cocok dengan teks digital PDF sumber':verifyStatus==='passed_visual'?'✓ Ditelaah visual terhadap pindaian sumber':'Tabel CP dipulihkan dari PDF pindaian · Pemeriksaan redaksi akhir belum selesai';
+ const verifyLabel=verifyStatus==='passed'?'✓ Cocok dengan teks digital PDF sumber':verifyStatus==='passed_visual'?'✓ Ditelaah visual terhadap pindaian sumber':'Belum diverifikasi terhadap keputusan sumber';
  const state=tag('div',verified?'verification verified':'verification scan',verifyLabel);card.append(state);if(r.sourceWarning)card.append(tag('div','warning',r.sourceWarning));
  const body=tag('div','cp-content');window.CPFormatter.render(body,r.text);card.append(body);
  const actions=tag('div','actions');const copy=tag('button','outline','⧉ Salin teks CP');copy.type='button';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(r.text);copy.textContent='✓ Tersalin'}catch(_){copy.textContent='Salin tidak tersedia; seleksi teks secara manual'}setTimeout(()=>copy.textContent='⧉ Salin teks CP',2000)});actions.append(copy);
- const source=tag('a','outline','Lihat PDF asli ↗');source.href=linkFor(r);source.target='_blank';source.rel='noopener noreferrer';actions.append(source);card.append(actions);card.append(tag('p','source',`ID data: ${r.id} · Status: ${verifyStatus==='passed'?'cocok teks PDF digital':verifyStatus==='passed_visual'?'ditelaah visual dari gambar PDF':'tabel ditata ulang, verifikasi redaksi masih diperlukan'} · Sumber: ${r.source}`));result.append(card);
+ const source=tag('a','outline','Lihat PDF asli ↗');source.href=linkFor(r);source.target='_blank';source.rel='noopener noreferrer';actions.append(source);card.append(actions);card.append(tag('p','source',`ID data: ${r.id} · Status: ${verifyStatus==='passed'?'cocok teks PDF digital':verifyStatus==='passed_visual'?'ditelaah visual dari gambar PDF':'belum diverifikasi'} · Sumber: ${r.source}`));result.append(card);
  }
  function setSearch(grade,subject,phase){controls.grade.value=grade;updateGrade();controls.subject.value=subject;controls.phase.value=phase;runSearch();}
  function alternate(label,grade,subject,phase,why){const b=tag('button','alternative');b.type='button';b.append(tag('strong','',label),tag('small','',why));b.addEventListener('click',()=>{setSearch(grade,subject,phase);window.scrollTo({top:500,behavior:'smooth'})});return b}
@@ -62,7 +62,7 @@
  const add=(label,g,s,p,why)=>{const key=[g,s,p].join('|');if(seen.has(key)||n>=5)return;seen.add(key);alts.append(alternate(label,g,s,p,why));n++};
  // Relasi CP induk berasal dari BSKAP 046/H/KR/2025; tidak menyarankan data yang tidak tersedia.
  const relation=window.CPRelations?.parentFor(grade,subject,phase);
- if(relation && available(grade).some(r=>r.phase===phase&&canon(subjectName(r,grade))===canon(relation.parent))){
+ if(relation && available(grade).some(r=>r.phase===phase&&r.source===relation.source&&canon(subjectName(r,grade))===canon(relation.parent))){
   add(`Tampilkan CP ${relation.code} · Fase ${phase}`,grade,relation.parent,phase,`Dalam CP ${relation.code} Fase ${phase} ${grade}, materi ${subject} termasuk dalam cakupan mata pelajaran induk.`);
  }
  if(grade==='SMA/MA'&&canon(subject)==='sejarah'&&phase==='E'){

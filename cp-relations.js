@@ -2,8 +2,8 @@
 (function(root){
  'use strict';
  const RULES=Object.freeze([
-  {grades:['SMA/MA','Paket C'],phase:'E',code:'IPS',parent:'Ilmu Pengetahuan Sosial',children:['Sejarah','Geografi','Ekonomi','Sosiologi','Antropologi']},
-  {grades:['SMA/MA','Paket C'],phase:'E',code:'IPA',parent:'Ilmu Pengetahuan Alam (IPA)',children:['Fisika','Kimia','Biologi']}
+  {grades:['SMA/MA','Paket C'],phase:'E',code:'IPS',source:'046-2025',parent:'Ilmu Pengetahuan Sosial',children:['Sejarah','Geografi','Ekonomi','Sosiologi','Antropologi']},
+  {grades:['SMA/MA','Paket C'],phase:'E',code:'IPA',source:'046-2025',parent:'Ilmu Pengetahuan Alam (IPA)',children:['Fisika','Kimia','Biologi']}
  ]);
  const canon=s=>String(s||'').toLocaleLowerCase('id').normalize('NFKD').replace(/\p{M}/gu,'').replace(/[^a-z0-9]/g,'');
  function parentFor(grade,subject,phase){

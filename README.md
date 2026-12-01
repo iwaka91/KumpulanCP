@@ -59,3 +59,28 @@ Relasi pada `cp-relations.js` dibatasi untuk **SMA/MA dan Paket C Fase E**:
 - Fisika, Kimia, Biologi → Ilmu Pengetahuan Alam (IPA).
 
 Saran hanya tampil jika CP induk tersedia di `data/cp.json`. Fase F dan SMK/MAK tidak dialihkan otomatis. Uji: `node tests/relations.test.cjs`. Acuan BSKAP 046/H/KR/2025 Lampiran II.
+
+
+## Modularisasi sumber CP / manajemen versi aktif (v8)
+
+Database telah dipisahkan tanpa mengubah redaksi seluruh 577 CP:
+- \`data/regulasi/046-2025.json\` = **505 entri 2025 yang masih aktif**; arsip terstruktur, bukan salinan seluruh PDF 2025.
+- \`data/regulasi/020-2026.json\` = 72 entri CP Agama 2026 yang telah ditelaah visual.
+- \`data/active.json\` = konfigurasi sumber aktif dan pengecualian.
+- \`data/build-metadata.json\` = provenance dan metadata audit versi dasar.
+- \`data/cp.json\` = **hasil kompilasi** untuk aplikasi; tidak disunting manual.
+
+Periksa sinkronisasi dan uji pergantian keputusan dari root repo:
+
+\`\`\`bash
+python scripts/compile_active_db.py --check
+python tests/test_regulation_switch.py
+\`\`\`
+
+Jika nanti CP umum 2026 benar-benar menggantikan CP 2025:
+1. Ekstrak dan verifikasi PDF baru, lalu simpan entri dalam \`data/regulasi/umum-2026.json\` dengan \`schemaVersion:1\`, \`id\`, \`sourceUrl\`, \`records\` dan \`record.source\` sesuai id.
+2. Nonaktifkan 046-2025 di \`data/active.json\`, aktifkan sumber baru; **jangan nonaktifkan 020-2026** bila CP Agama masih berlaku.
+3. Jalankan \`python scripts/compile_active_db.py\`, lalu \`--check\`. Jika revisi hanya sebagian, gunakan selector \`exclude\` dengan \`group\`, \`subject\` atau \`phase\` pada regulasi lama.
+4. Audit hasil dan cek relasi IPS/IPA, fase dan jenjang berdasarkan keputusan yang baru. Compiler menolak konflik duplikasi dan selector yang salah; audit lama **tidak diwariskan otomatis** pada komposisi baru.
+
+Saran IPS/IPA Fase E dalam \`cp-relations.js\` dibatasi untuk 046-2025. Pada perubahan regulasi, perbarui relasi secara eksplisit. Tampilan PWA dan penggunaan offline tetap menggunakan \`data/cp.json\`.

@@ -1,0 +1,43 @@
+name: Verify modular CP database
+on:
+  push:
+    paths:
+      - 'data/active.json'
+      - 'data/regulasi/**'
+      - 'data/build-metadata.json'
+      - 'data/cp.json'
+      - 'scripts/compile_active_db.py'
+      - 'tests/test_regulation_switch.py'
+      - '.github/workflows/verify-modular-db.yml'
+  pull_request:
+    paths:
+      - 'data/**'
+      - 'scripts/compile_active_db.py'
+      - 'tests/test_regulation_switch.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check compiled database matches active regulations
+        run: python scripts/compile_active_db.py --check
+      - name: Test full and partial replacements
+        run: python tests/test_regulation_switch.py
+      - name: Run original regression audits if baseline sources are active
+        run: |
+          python - <<'PY'
+          import json,subprocess
+          d=json.load(open('data/cp.json',encoding='utf-8'))
+          counts={k:sum(r['source']==k for r in d['records']) for k in d['sources']}
+          if counts=={'046-2025':505,'020-2026':72}:
+              subprocess.run(['python','tests/check_data.py'],check=True)
+              subprocess.run(['python','tests/audit_db.py'],check=True)
+          else:
+              print('Susunan regulasi berubah: audit khusus untuk regulasi baru tetap wajib.')
+          PY

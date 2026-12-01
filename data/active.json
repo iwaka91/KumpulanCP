@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "description": "Konfigurasi regulasi aktif untuk Kumpulan CP. Sumber lama tetap tersimpan ketika dinonaktifkan.",
+  "active": [
+    {
+      "id": "046-2025",
+      "file": "regulasi/046-2025.json",
+      "enabled": true,
+      "exclude": []
+    },
+    {
+      "id": "020-2026",
+      "file": "regulasi/020-2026.json",
+      "enabled": true,
+      "exclude": []
+    }
+  ],
+  "notes": [
+    "Setiap berkas regulasi merupakan arsip CP per keputusan; data/cp.json dihasilkan oleh skrip, bukan diedit langsung.",
+    "Untuk mengganti total CP umum 2025: nonaktifkan 046-2025, tambahkan sumber umum baru dan biarkan 020-2026 aktif jika masih berlaku.",
+    "Untuk pergantian parsial, pilih exclude pada sumber lama berdasarkan group, subject dan/atau phase; kombinasi ganda akan ditolak."
+  ]
+}
