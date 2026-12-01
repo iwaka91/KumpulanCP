@@ -125,7 +125,8 @@
  function initReport(){
   $('report-close').addEventListener('click',()=>$('report-dialog').close());
   $('report-copy').addEventListener('click',async()=>{if(!$('report-detail').reportValidity())return;try{await navigator.clipboard.writeText(makeReport());$('report-status').textContent='✓ Laporan tersalin. Anda dapat mengirimkannya kepada pengelola.'}catch(e){$('report-status').textContent='Penyalinan gagal pada browser ini.'}});
-  $('report-github').addEventListener('click',()=>{if(!$('report-detail').reportValidity()||!reportRow)return;const {r,grade}=reportRow;
+  $('report-mail').addEventListener('click',()=>{if(!$('report-detail').reportValidity()||!reportRow)return;const {r,grade}=reportRow;const subj='[Koreksi CP] '+subjectName(r,grade)+' Fase '+r.phase+' ('+grade+')';window.location.href='mailto:totogutomo92@gmail.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(makeReport());$('report-status').textContent='Aplikasi surel dibuka. Silakan kirim laporan.'});
+ $('report-github').addEventListener('click',()=>{if(!$('report-detail').reportValidity()||!reportRow)return;const {r,grade}=reportRow;
    const title='[Koreksi CP] '+subjectName(r,grade)+' Fase '+r.phase+' ('+grade+')';
    const url='https://github.com/iwaka91/KumpulanCP/issues/new?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(makeReport());
    window.open(url,'_blank','noopener,noreferrer');$('report-status').textContent='Form laporan GitHub dibuka. Silakan masuk akun GitHub dan kirim Issue.'
@@ -198,7 +199,16 @@
  if(matches.length){for(const r of matches){showRecord(r,grade,keyword);library.opened({id:r.id,grade})}renderSaved()}else recommend(grade,subject,phase);
  result.scrollIntoView({block:'start',behavior:'smooth'});
  }
- async function init(){try{const response=await fetch('data/cp.json',{cache:'no-cache'});if(!response.ok)throw new Error(`HTTP ${response.status}`);db=await response.json();if(!Array.isArray(db.records)||!db.records.length)throw new Error('Data kosong');$('data-count').textContent=`${db.records.length} entri fase`;initQuick();initSubjectInput();initSaved();initReport();options(controls.grade,GRADES.map(x=>({value:x,label:x})),'Pilih jenjang','SMA/MA');updateGrade();selectSubject('Sejarah');controls.phase.value='E';renderSaved();}
+ function initChrome(){
+  const about=$('about-dialog');$('about-open').addEventListener('click',()=>about.showModal());$('about-close').addEventListener('click',()=>about.close());
+  about.addEventListener('click',e=>{if(e.target===about)about.close()});
+  const KEY='kumpulan-cp-fs',steps=[0.9,1,1.15,1.3,1.5];let i=1;
+  try{const v=parseFloat(localStorage.getItem(KEY));const k=steps.indexOf(v);if(k>=0)i=k}catch(_){}
+  const apply=()=>{document.documentElement.style.setProperty('--fs',steps[i]);$('fs-down').disabled=i===0;$('fs-up').disabled=i===steps.length-1;try{localStorage.setItem(KEY,String(steps[i]))}catch(_){}};
+  $('fs-down').addEventListener('click',()=>{if(i>0){i--;apply()}});$('fs-up').addEventListener('click',()=>{if(i<steps.length-1){i++;apply()}});apply();
+ }
+ function handleHash(){const h=location.hash;if(h==='#favorit'||h==='#riwayat'){savedTab=h==='#favorit'?'favorites':'history';renderSaved();document.querySelector('.saved-panel').scrollIntoView({behavior:'smooth'})}else if(h==='#cari'){quick.input.focus()}}
+ async function init(){try{const response=await fetch('data/cp.json',{cache:'no-cache'});if(!response.ok)throw new Error(`HTTP ${response.status}`);db=await response.json();if(!Array.isArray(db.records)||!db.records.length)throw new Error('Data kosong');$('data-count').textContent=`${db.records.length} entri fase`;initQuick();initSubjectInput();initSaved();initReport();initChrome();handleHash();options(controls.grade,GRADES.map(x=>({value:x,label:x})),'Pilih jenjang','SMA/MA');updateGrade();selectSubject('Sejarah');controls.phase.value='E';renderSaved();}
  catch(err){$('data-count').textContent='Database tidak terbaca';result.append(tag('p','message-card error','Data CP belum tersedia. Jika membuka dari repositori GitHub, pastikan workflow pembentukan database selesai. Untuk versi unduhan lokal, gunakan server HTTP agar data JSON dapat dimuat. '+err.message))}}
  $('search-form').addEventListener('submit',e=>{e.preventDefault();runSearch()});controls.grade.addEventListener('change',()=>updateGrade());
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').hidden=false});$('install').addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('install').hidden=true});

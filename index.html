@@ -11,10 +11,11 @@
 <title>Kumpulan CP — Capaian Pembelajaran</title>
 </head>
 <body>
+<a class="skip-link" href="#keyword">Lewati ke pencarian</a>
 <div class="shell">
   <header class="topbar">
     <div class="brand"><span class="brand-mark" aria-hidden="true">▤</span><span><strong>Kumpulan CP</strong><small>Capaian Pembelajaran Nasional</small></span></div>
-    <button id="install" class="ghost install" hidden>＋ Instal Aplikasi</button>
+    <div class="top-actions"><div class="fs-control" role="group" aria-label="Ukuran teks hasil CP"><button type="button" id="fs-down" class="ghost fs-btn" aria-label="Perkecil teks CP">A−</button><button type="button" id="fs-up" class="ghost fs-btn" aria-label="Perbesar teks CP">A+</button></div><button type="button" id="about-open" class="ghost">Tentang</button><button id="install" class="ghost install" hidden>＋ Instal Aplikasi</button></div>
   </header>
   <main>
     <div class="hero"><span class="eyebrow">PERPUSTAKAAN KURIKULUM</span><h1>Temukan CP.<br><span>Tepat dan cepat.</span></h1><p>Pilih jenjang, mata pelajaran, dan fase. Dapatkan teks CP beserta rujukan keputusan dan halaman sumber.</p></div>
@@ -50,15 +51,20 @@
 <div class="saved-tabs"><button type="button" class="saved-tab active" id="tab-favorites" aria-pressed="true">☆ Favorit <span id="favorite-count">0</span></button><button type="button" class="saved-tab" id="tab-history" aria-pressed="false">◷ Riwayat <span id="history-count">0</span></button></div><div id="saved-list" class="saved-list" aria-live="polite"></div></section>
     <section id="result" class="results" aria-live="polite" aria-label="Hasil pencarian"></section>
   </main>
-  <footer><span>BSKAP 046/H/KR/2025 & BKPDM 020/2026 · Teks digital diuji; OCR pindaian masih diaudit.</span><span>Pengembangan bertahap · Tanpa akun</span></footer>
+  <footer><span>BSKAP 046/H/KR/2025 &amp; BKPDM 020/2026 · Teks digital diuji; OCR pindaian masih diaudit.</span><span>Kumpulan CP ©2026 | <a href="https://totogutomo.com" target="_blank" rel="noopener noreferrer">totogutomo.com</a></span></footer>
 </div>
 <dialog id="report-dialog" class="report-dialog" aria-labelledby="report-title"><form id="report-form" method="dialog">
 <div class="report-top"><h2 id="report-title">Laporkan kesalahan CP</h2><button type="button" id="report-close" aria-label="Tutup" class="report-close">×</button></div>
 <p id="report-context" class="report-context"></p>
 <label for="report-detail">Bagian yang perlu diperiksa</label><textarea id="report-detail" rows="5" required minlength="8" placeholder="Tuliskan kutipan yang diduga salah dan perbaikan yang diusulkan…"></textarea>
-<p class="report-help">Laporan menyertakan ID CP, jenjang, fase, serta tautan dan halaman PDF. Untuk mengirim melalui GitHub diperlukan akun GitHub.</p>
-<div class="report-actions"><button type="button" class="outline" id="report-copy">Salin laporan</button><button type="button" class="primary" id="report-github">Kirim lewat GitHub</button></div>
+<p class="report-help">Laporan menyertakan ID CP, jenjang, fase, serta tautan dan halaman PDF. Tanpa akun GitHub? Gunakan tombol surel.</p>
+<div class="report-actions"><button type="button" class="outline" id="report-copy">Salin laporan</button><button type="button" class="outline" id="report-mail">Kirim lewat surel</button><button type="button" class="primary" id="report-github">Kirim lewat GitHub</button></div>
 <p id="report-status" class="report-status" aria-live="polite"></p></form></dialog>
+<dialog id="about-dialog" class="report-dialog" aria-labelledby="about-title"><div class="report-top"><h2 id="about-title">Tentang Kumpulan CP</h2><button type="button" id="about-close" aria-label="Tutup" class="report-close">×</button></div>
+<p class="about-text">Aplikasi pencari Capaian Pembelajaran (CP) berdasarkan jenjang, mata pelajaran, dan fase. Berjalan di perangkat, tanpa akun, dan dapat dipakai offline.</p>
+<p class="about-maker"><strong>Toto Gutomo, S.Pd., Gr., M.Pd.</strong><br><span>Guru SMA Negeri 3 Maliku</span></p>
+<p class="about-text"><a href="https://totogutomo.com" target="_blank" rel="noopener noreferrer">totogutomo.com</a> · Belajar | Berkarya | Berinovasi</p>
+<p class="about-text">Kumpulan CP ©2026 | totogutomo.com</p></dialog>
 <script src="cp-extras.js" defer></script>
 <script src="cp-formatter.js" defer></script>
 <script src="cp-relations.js" defer></script>
