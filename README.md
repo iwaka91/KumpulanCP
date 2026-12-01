@@ -84,3 +84,12 @@ Jika nanti CP umum 2026 benar-benar menggantikan CP 2025:
 4. Audit hasil dan cek relasi IPS/IPA, fase dan jenjang berdasarkan keputusan yang baru. Compiler menolak konflik duplikasi dan selector yang salah; audit lama **tidak diwariskan otomatis** pada komposisi baru.
 
 Saran IPS/IPA Fase E dalam `cp-relations.js` dibatasi untuk 046-2025. Pada perubahan regulasi, perbarui relasi secara eksplisit. Tampilan PWA dan penggunaan offline tetap menggunakan `data/cp.json`.
+
+## Pencarian cepat (v9)
+
+- Cari nama mapel atau kata/frasa dalam teks 577 CP secara lokal, termasuk alias IPS/IPA/PJOK.
+- Filter opsional Jenjang dan Fase (independen dari pemilih CP lama).
+- Urutan hasil memprioritaskan nama mapel, lalu relevansi isi; hasil ditampilkan 12 per halaman.
+- Hasil menampilkan cuplikan dan sumber, dapat membuka CP lengkap dengan penanda kata yang dicari. Tombol salin tetap menggunakan teks asli.
+- Tidak ada server atau layanan pencarian eksternal. Berfungsi offline setelah seluruh sumber daya tersimpan di cache PWA.
+- Tes: `node tests/search.test.cjs`.

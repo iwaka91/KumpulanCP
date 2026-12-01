@@ -18,6 +18,20 @@
   </header>
   <main>
     <div class="hero"><span class="eyebrow">PERPUSTAKAAN KURIKULUM</span><h1>Temukan CP.<br><span>Tepat dan cepat.</span></h1><p>Pilih jenjang, mata pelajaran, dan fase. Dapatkan teks CP beserta rujukan keputusan dan halaman sumber.</p></div>
+    <section class="quick-panel" aria-labelledby="quick-title">
+      <div class="section-head quick-head"><div><span class="eyebrow">PENCARIAN CEPAT</span><h2 id="quick-title">Cari mata pelajaran atau isi CP</h2></div></div>
+      <form id="keyword-form" role="search">
+        <label class="keyword-label" for="keyword">Kata kunci</label>
+        <div class="keyword-row"><input type="search" id="keyword" placeholder="Contoh: Sejarah, literasi, perubahan iklim…" autocomplete="off" spellcheck="false" minlength="2" aria-describedby="keyword-help"><button class="primary keyword-submit" type="submit">Cari</button></div>
+        <div class="keyword-filters">
+          <div class="field"><label for="keyword-grade">Jenjang (opsional)</label><select id="keyword-grade"><option value="">Semua jenjang</option></select></div>
+          <div class="field"><label for="keyword-phase">Fase (opsional)</label><select id="keyword-phase"><option value="">Semua fase</option></select></div>
+        </div>
+        <p id="keyword-help" class="quick-help">Temukan kata dalam nama mata pelajaran atau teks CP resmi. Pencarian berlangsung di perangkat, juga saat offline.</p>
+      </form>
+      <div id="keyword-results" class="keyword-results" aria-live="polite" aria-atomic="false"></div>
+    </section>
+    <div class="browse-label"><span>ATAU</span></div>
     <section class="search-panel" aria-labelledby="search-title">
       <div class="section-head"><h2 id="search-title">Cari Capaian Pembelajaran</h2><span id="data-count" class="count">Memuat data…</span></div>
       <form id="search-form">
@@ -33,6 +47,7 @@
 </div>
 <script src="cp-formatter.js" defer></script>
 <script src="cp-relations.js" defer></script>
+<script src="cp-search.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>
