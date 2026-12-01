@@ -19,7 +19,13 @@ function createLibrary(storage){
  return {get available(){return working},get favorites(){return v.favorites.slice()},get history(){return v.history.slice()},has:e=>v.favorites.some(x=>k(x)===k(e)),
  toggle(e){if(!valid(e))return false;const i=v.favorites.findIndex(x=>k(x)===k(e));if(i>=0)v.favorites.splice(i,1);else v.favorites.unshift({...e,at:Date.now()});v.favorites=v.favorites.slice(0,100);persist();return i<0},
  opened(e){if(!valid(e))return;v.history=[{...e,at:Date.now()},...v.history.filter(x=>k(x)!==k(e))].slice(0,40);persist()},
- clearHistory(){v.history=[];persist()}}
+ clearHistory(){v.history=[];persist()},
+ get folders(){return [...new Set(v.favorites.map(x=>x.folder).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'id'))},
+ getFavorite(e){return v.favorites.find(x=>k(x)===k(e))||null},
+ update(e,patch){const f=v.favorites.find(x=>k(x)===k(e));if(!f||!patch)return false;
+  if('folder' in patch){const t=String(patch.folder||'').trim().slice(0,40);if(t)f.folder=t;else delete f.folder}
+  if('note' in patch){const t=String(patch.note||'').trim().slice(0,600);if(t)f.note=t;else delete f.note}
+  persist();return true}}
 }
 const heading=/^(\d+(?:\.\d+)*\.)\s+(.+)$/;
 function isHeading(s){const m=s.match(heading);return !!(m&&!/^(?:\d+\.\s*)?Fase\s+/i.test(s)&&m[2].trim().length<=105&&!/[.!?;:]$/.test(m[2].trim()))}

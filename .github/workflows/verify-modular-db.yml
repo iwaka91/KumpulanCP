@@ -18,6 +18,9 @@ on:
       - 'data/shards/**'
       - 'scripts/build_shards.py'
       - 'cp-worker.js'
+      - 'cp-export.js'
+      - 'cp-extras.js'
+      - 'tests/extras.test.cjs'
       - 'sw.js'
       - 'scripts/compile_active_db.py'
       - 'tests/test_regulation_switch.py'
@@ -51,10 +54,13 @@ jobs:
           node --check app.js
           node --check cp-search.js
           node --check cp-worker.js
+          node --check cp-export.js
+          node --check cp-extras.js
           node --check sw.js
           node tests/search.test.cjs
           node tests/formatting.test.cjs
           node tests/relations.test.cjs
+          node tests/extras.test.cjs
       - name: Check compiled database matches active regulations
         run: python scripts/compile_active_db.py --check
       - name: Check shards match compiled database

@@ -4,7 +4,7 @@
  const controls={grade:$('jenjang'),subject:$('mapel'),subjectInput:$('mapel-input'),suggestions:$('mapel-suggestions'),phase:$('fase')};
  const result=$('result');
  const quick={input:$('keyword'),form:$('keyword-form'),grade:$('keyword-grade'),phase:$('keyword-phase'),results:$('keyword-results')};
- let db,installPrompt,searchIndex=[],searchTimer=null,shown=0,subjectNames=[],suggestItems=[],activeSuggestion=-1,savedTab='favorites',reportRow=null,fullLoaded=false,fullReady=Promise.resolve(),indexReady=Promise.resolve();
+ let db,installPrompt,searchIndex=[],searchTimer=null,shown=0,subjectNames=[],suggestItems=[],activeSuggestion=-1,savedTab='favorites',reportRow=null,savedFolder='*',fullLoaded=false,fullReady=Promise.resolve(),indexReady=Promise.resolve();
  const library=window.CPExtras.createLibrary(window.localStorage);
  const GRADES=['PAUD','SD/MI','SMP/MTs','SMA/MA','SMK/MAK','Paket A','Paket B','Paket C','Pendidikan Khusus'];
  const PHASES={'PAUD':['Fondasi'],'SD/MI':['A','B','C'],'SMP/MTs':['D'],'SMA/MA':['E','F'],'SMK/MAK':['E','F'],'Paket A':['A','B','C'],'Paket B':['D'],'Paket C':['E','F'],'Pendidikan Khusus':['Fondasi','A','B','C','D','E','F']};
@@ -88,7 +88,7 @@
  function showRecord(r,grade,keyword=''){const card=tag('article','result-card');const heading=tag('div','card-heading');const info=tag('div','');info.append(tag('span','overline',`Fase ${r.phase} · ${grade}`),tag('h2','',subjectName(r,grade)),tag('div','subline',`Lampiran ${r.annex} · Halaman ${r.pageStart}–${r.pageEnd} · ${r.source==='020-2026'?'BKPDM 020/2026':r.source==='046-2025'?'BSKAP 046/H/KR/2025':r.source}`));heading.append(info);card.append(heading);
  const entry={id:r.id,grade},fav=tag('button','card-favorite');fav.type='button';
  const updateFav=()=>{const yes=library.has(entry);fav.textContent=yes?'★ Favorit':'☆ Favorit';fav.setAttribute('aria-label',yes?'Hapus dari favorit':'Tambah ke favorit');fav.setAttribute('aria-pressed',String(yes))};
- updateFav();fav.addEventListener('click',()=>{library.toggle(entry);updateFav();renderSaved()});heading.append(fav);
+ updateFav();fav.addEventListener('click',()=>{const cur=library.getFavorite(entry);if(cur&&cur.note&&!confirm('Menghapus dari favorit juga menghapus catatan Anda. Lanjutkan?'))return;library.toggle(entry);updateFav();renderSaved();const box=fav.closest('.result-card')?.querySelector('.fav-extra');if(box)box.refresh&&box.refresh()});heading.append(fav);
  const verifyStatus=r.verification?.status;
  const verified=verifyStatus==='passed'||verifyStatus==='passed_visual';
  const verifyLabel=verifyStatus==='passed'?'✓ Cocok dengan teks digital PDF sumber':verifyStatus==='passed_visual'?'✓ Ditelaah visual terhadap pindaian sumber':'Belum diverifikasi terhadap keputusan sumber';
@@ -98,10 +98,68 @@
  const actions=tag('div','actions');const copy=tag('button','outline','⧉ Salin CP');copy.type='button';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(r.text);copy.textContent='✓ Tersalin'}catch(_){copy.textContent='Salin tidak tersedia; seleksi teks secara manual'}setTimeout(()=>copy.textContent='⧉ Salin CP',2000)});actions.append(copy);
  const cite=tag('button','outline','⧉ Salin + sumber');cite.type='button';cite.addEventListener('click',()=>copyText(cite,citation(r,grade),'⧉ Salin + sumber'));actions.append(cite);
  const share=tag('button','outline','🔗 Bagikan');share.type='button';share.addEventListener('click',async()=>{const url=shareUrl(r,grade),title=subjectName(r,grade)+' · Fase '+r.phase+' ('+grade+')';if(navigator.share){try{await navigator.share({title:'CP '+title,text:'Capaian Pembelajaran '+title,url});return}catch(e){if(e&&e.name==='AbortError')return}}copyText(share,url,'🔗 Bagikan','✓ Tautan tersalin')});actions.append(share);
- const report=tag('button','outline','⚑ Lapor');report.type='button';report.addEventListener('click',()=>openReport(r,grade));actions.append(report);
- const source=tag('a','outline','PDF asli ↗');source.href=linkFor(r);source.target='_blank';source.rel='noopener noreferrer';actions.append(source);card.append(actions);card.append(tag('p','source',`ID data: ${r.id} · Status: ${verifyStatus==='passed'?'cocok teks PDF digital':verifyStatus==='passed_visual'?'ditelaah visual dari gambar PDF':'belum diverifikasi'} · Sumber: ${r.source}`));result.append(card);
+ const more=tag('details','more-actions'),moreSum=tag('summary','outline','⋯ Lainnya'),moreBox=tag('div','more-box');more.append(moreSum,moreBox);
+ const mk=(label,fn)=>{const b=tag('button','outline',label);b.type='button';b.addEventListener('click',fn);moreBox.append(b);return b};
+ const phasesFor=availablePhases(grade,subjectName(r,grade));
+ if(phasesFor.length>1)mk('⇄ Bandingkan fase',()=>openCompare(r,grade));
+ mk('⇩ Word',()=>exportWord([{r,grade,fav:library.getFavorite({id:r.id,grade})}]));
+ mk('⇩ PDF / Cetak',()=>printSheet([{r,grade,fav:library.getFavorite({id:r.id,grade})}]));
+ mk('⚑ Lapor kesalahan',()=>openReport(r,grade));
+ const source=tag('a','outline','PDF asli ↗');source.href=linkFor(r);source.target='_blank';source.rel='noopener noreferrer';moreBox.append(source);
+ actions.append(more);card.append(actions);
+ card.append(favExtra(entry,()=>updateFav()));card.append(tag('p','source',`ID data: ${r.id} · Status: ${verifyStatus==='passed'?'cocok teks PDF digital':verifyStatus==='passed_visual'?'ditelaah visual dari gambar PDF':'belum diverifikasi'} · Sumber: ${r.source}`));result.append(card);
  }
 
+ function availablePhases(grade,subject){const order=PHASES[grade]||[];return [...new Set(available(grade).filter(r=>canon(subjectName(r,grade))===canon(subject)).map(r=>r.phase))].sort((a,b)=>order.indexOf(a)-order.indexOf(b))}
+ function recordFor(grade,subject,phase){return available(grade).find(r=>r.phase===phase&&canon(subjectName(r,grade))===canon(subject))}
+ // ---- Folder & catatan favorit ----
+ function favExtra(entry){
+  const box=tag('div','fav-extra');
+  const label=tag('label','','📁 Folder');const sel=document.createElement('select');sel.setAttribute('aria-label','Folder favorit');label.append(sel);
+  const noteLabel=tag('label','','📝 Catatan saya');const ta=document.createElement('textarea');ta.rows=3;ta.maxLength=600;ta.placeholder='Catatan pribadi untuk CP ini (tersimpan di perangkat)…';noteLabel.append(ta);
+  const status=tag('span','fav-status','');
+  const fillFolders=cur=>{sel.replaceChildren();const add=(v,t)=>{const o=document.createElement('option');o.value=v;o.textContent=t;sel.append(o)};add('','Tanpa folder');for(const f of library.folders)add(f,f);if(cur&&!library.folders.includes(cur))add(cur,cur);add('\u0000new','＋ Folder baru…');sel.value=cur||''};
+  box.refresh=()=>{const f=library.getFavorite(entry);box.hidden=!f;if(f){fillFolders(f.folder||'');ta.value=f.note||''}};
+  sel.addEventListener('change',()=>{let v=sel.value;if(v==='\u0000new'){v=(prompt('Nama folder baru (contoh: Kelas X)')||'').trim();if(!v){box.refresh();return}}
+   library.update(entry,{folder:v});box.refresh();renderSaved();status.textContent='✓ Folder tersimpan'});
+  ta.addEventListener('blur',()=>{const f=library.getFavorite(entry);if(!f||(f.note||'')===ta.value.trim())return;library.update(entry,{note:ta.value});renderSaved();status.textContent='✓ Catatan tersimpan'});
+  box.append(label,noteLabel,status);box.refresh();return box;
+ }
+ // ---- Ekspor Word / PDF ----
+ function renderHtml(text){const d=document.createElement('div');window.CPFormatter.render(d,text);return d.innerHTML}
+ const regName=r=>r.source==='020-2026'?'BKPDM 020/2026':r.source==='046-2025'?'BSKAP 046/H/KR/2025':r.source;
+ function exportWord(list){
+  if(!list.length)return;
+  const items=list.map(({r,grade,fav})=>({heading:`${subjectName(r,grade)} — Fase ${r.phase} (${grade})`,sub:`${regName(r)}, Lampiran ${r.annex}, hlm. ${r.pageStart}–${r.pageEnd}`,html:renderHtml(r.text),note:fav&&fav.note,folder:fav&&fav.folder}));
+  const first=list[0],single=list.length===1;
+  const name=window.CPExport.fileName('CP',single?subjectName(first.r,first.grade):'Favorit',single?'Fase-'+first.r.phase:'')+'.doc';
+  window.CPExport.download(name,window.CPExport.wordDocument(items,{title:single?'Capaian Pembelajaran — '+items[0].heading:'Capaian Pembelajaran — Favorit Saya',date:new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}));
+ }
+ function printSheet(list){
+  if(!list.length)return;const sheet=$('print-sheet');sheet.replaceChildren();
+  sheet.append(tag('h1','','Kumpulan CP'),tag('p','print-date',new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})));
+  for(const {r,grade,fav} of list){
+   const sec=tag('article','print-item');sec.append(tag('h2','',`${subjectName(r,grade)} — Fase ${r.phase} (${grade})`),tag('p','print-sub',`${regName(r)}, Lampiran ${r.annex}, hlm. ${r.pageStart}–${r.pageEnd}${fav&&fav.folder?' · Folder: '+fav.folder:''}`));
+   const body=tag('div','cp-content');window.CPFormatter.render(body,r.text);sec.append(body);
+   if(fav&&fav.note)sec.append(tag('p','print-note','Catatan saya: '+fav.note));sheet.append(sec)}
+  sheet.append(tag('p','print-foot','Kumpulan CP ©2026 | totogutomo.com'));
+  document.body.classList.add('printing-sheet');
+  const done=()=>{document.body.classList.remove('printing-sheet');window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);
+  setTimeout(()=>window.print(),60);
+ }
+ // ---- Bandingkan fase ----
+ function openCompare(r,grade){
+  const subject=subjectName(r,grade),phases=availablePhases(grade,subject);if(phases.length<2)return;
+  $('compare-context').textContent=`${subject} · ${grade}`;
+  const fill=(sel,val)=>{sel.replaceChildren();for(const p of phases){const o=document.createElement('option');o.value=p;o.textContent=p==='Fondasi'?'Fase Fondasi':'Fase '+p;sel.append(o)}sel.value=val};
+  const other=phases.find(p=>p!==r.phase)||phases[0];
+  fill($('cmp-left'),r.phase);fill($('cmp-right'),other);
+  const paint=(side)=>{const phase=$('cmp-'+side).value,rec=recordFor(grade,subject,phase),body=$('cmp-'+side+'-body');body.replaceChildren();
+   $('cmp-'+side+'-title').textContent=(phase==='Fondasi'?'Fase Fondasi':'Fase '+phase);
+   if(rec)window.CPFormatter.render(body,rec.text);else body.append(tag('p','saved-empty','CP tidak tersedia.'))};
+  $('cmp-left').onchange=()=>paint('left');$('cmp-right').onchange=()=>paint('right');paint('left');paint('right');
+  $('compare-dialog').showModal();
+ }
  function shareUrl(r,grade){return location.origin+location.pathname+'#cp='+encodeURIComponent(r.id)+'&j='+encodeURIComponent(grade)}
  function citation(r,grade){const reg=r.source==='020-2026'?'BKPDM 020/2026':r.source==='046-2025'?'BSKAP 046/H/KR/2025':r.source;
   return `${r.text}\n\n— Sumber: ${reg}, Lampiran ${r.annex}, hlm. ${r.pageStart}–${r.pageEnd}. ${subjectName(r,grade)}, Fase ${r.phase} (${grade}).\n${linkFor(r)}`}
@@ -119,14 +177,27 @@
   $('favorite-count').textContent=library.favorites.length;$('history-count').textContent=library.history.length;
   for(const [id,active] of [['tab-favorites',savedTab==='favorites'],['tab-history',savedTab==='history']]){$(id).classList.toggle('active',active);$(id).setAttribute('aria-pressed',String(active))}
   renderResume();
-  const list=$('saved-list');list.replaceChildren();const entries=savedTab==='favorites'?library.favorites:library.history;
+  const list=$('saved-list');list.replaceChildren();let entries=savedTab==='favorites'?library.favorites:library.history;
+  if(savedTab==='favorites'){
+   const folders=library.folders;if(savedFolder!=='*'&&savedFolder!==''&&!folders.includes(savedFolder))savedFolder='*';
+   if(folders.length){const chips=tag('div','folder-chips');
+    const chip=(val,text)=>{const c=tag('button','folder-chip'+(savedFolder===val?' active':''),text);c.type='button';c.setAttribute('aria-pressed',String(savedFolder===val));c.addEventListener('click',()=>{savedFolder=val;renderSaved()});chips.append(c)};
+    chip('*','Semua');for(const f of folders)chip(f,'📁 '+f);if(library.favorites.some(x=>!x.folder))chip('','Tanpa folder');list.append(chips)}
+   if(savedFolder!=='*')entries=entries.filter(x=>(x.folder||'')===savedFolder);
+  }
   if(!entries.length){list.append(tag('p','saved-empty',savedTab==='favorites'?'Belum ada favorit. Buka CP lalu tekan ☆ Tambah favorit.':'Belum ada riwayat pembacaan CP di perangkat ini.'));return}
-  for(const e of entries.slice(0,12)){
+  const shownEntries=entries.slice(0,savedTab==='favorites'?100:12);
+  for(const e of shownEntries){
    const r=resolveSaved(e),item=tag('div','saved-item'),info=tag('div','saved-item-info');
-   info.append(tag('strong','',r?subjectName(r,e.grade):'CP lama tidak lagi aktif'),tag('small','',e.grade+' · Fase '+(r?.phase||'?')));item.append(info);
+   info.append(tag('strong','',r?subjectName(r,e.grade):'CP lama tidak lagi aktif'),tag('small','',e.grade+' · Fase '+(r?.phase||'?')+(e.folder?' · 📁 '+e.folder:'')));if(e.note)info.append(tag('small','saved-note-line','📝 '+(e.note.length>90?e.note.slice(0,90)+'…':e.note)));item.append(info);
    const b=tag('button','saved-open',r?'Buka →':'Tak tersedia');b.type='button';b.disabled=!r;
    if(r)b.addEventListener('click',()=>setSearch(e.grade,subjectName(r,e.grade),r.phase,'',true));item.append(b);list.append(item)
   }
+  if(savedTab==='favorites'&&shownEntries.length){
+   const pack=shownEntries.map(e=>({e,r:resolveSaved(e)})).filter(x=>x.r).map(x=>({r:x.r,grade:x.e.grade,fav:x.e}));
+   if(pack.length){const row=tag('div','export-row');row.append(tag('span','export-label','Ekspor '+pack.length+' favorit:'));
+    const w=tag('button','outline','⇩ Word');w.type='button';w.addEventListener('click',()=>exportWord(pack));
+    const p=tag('button','outline','⇩ PDF / Cetak');p.type='button';p.addEventListener('click',()=>printSheet(pack));row.append(w,p);list.append(row)}}
   if(savedTab==='history'){const c=tag('button','saved-clear','Hapus riwayat perangkat');c.type='button';c.addEventListener('click',()=>{if(confirm('Hapus seluruh riwayat pembacaan CP di perangkat ini?')){library.clearHistory();renderSaved()}});list.append(c)}
  }
  function renderResume(){
@@ -245,6 +316,7 @@
  }
  function initChrome(){
   initTheme();
+  const cmp=$('compare-dialog');$('compare-close').addEventListener('click',()=>cmp.close());cmp.addEventListener('click',e=>{if(e.target===cmp)cmp.close()});
   let mode='cari';try{if(localStorage.getItem('kumpulan-cp-mode')==='telusur')mode='telusur'}catch(_){}
   showMode(mode,false);
   $('mode-cari').addEventListener('click',()=>showMode('cari',true));$('mode-telusur').addEventListener('click',()=>showMode('telusur',true));

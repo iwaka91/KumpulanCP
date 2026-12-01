@@ -65,12 +65,18 @@
 <p id="report-status" class="report-status" aria-live="polite"></p></form></dialog>
 <button type="button" id="jump-chip" class="jump-chip" hidden>↓ Lihat CP lengkap</button>
 <div id="update-banner" class="update-banner" role="status" hidden><span>Versi baru Kumpulan CP tersedia.</span><button type="button" id="update-now" class="primary">Perbarui sekarang</button><button type="button" id="update-later" class="ghost">Nanti</button></div>
+<dialog id="compare-dialog" class="report-dialog compare-dialog" aria-labelledby="compare-title"><div class="report-top"><h2 id="compare-title">Bandingkan fase</h2><button type="button" id="compare-close" aria-label="Tutup" class="report-close">×</button></div>
+<p id="compare-context" class="report-context"></p>
+<div class="cmp-pickers"><div class="field"><label for="cmp-left">Kiri</label><select id="cmp-left"></select></div><div class="field"><label for="cmp-right">Kanan</label><select id="cmp-right"></select></div></div>
+<div class="cmp-grid"><section class="cmp-col" aria-live="polite"><h3 id="cmp-left-title"></h3><div id="cmp-left-body" class="cp-content"></div></section><section class="cmp-col"><h3 id="cmp-right-title"></h3><div id="cmp-right-body" class="cp-content"></div></section></div></dialog>
+<div id="print-sheet" class="print-sheet" aria-hidden="true"></div>
 <dialog id="about-dialog" class="report-dialog" aria-labelledby="about-title"><div class="report-top"><h2 id="about-title">Tentang Kumpulan CP</h2><button type="button" id="about-close" aria-label="Tutup" class="report-close">×</button></div>
 <p class="about-text">Aplikasi pencari Capaian Pembelajaran (CP) berdasarkan jenjang, mata pelajaran, dan fase. Berjalan di perangkat, tanpa akun, dan dapat dipakai offline.</p>
 <p class="about-maker"><strong>Toto Gutomo, S.Pd., Gr., M.Pd.</strong><br><span>Guru SMA Negeri 3 Maliku</span></p>
 <p class="about-text"><a href="https://totogutomo.com" target="_blank" rel="noopener noreferrer">totogutomo.com</a> · Belajar | Berkarya | Berinovasi</p>
 <p class="about-text">Kumpulan CP ©2026 | totogutomo.com</p></dialog>
 <script src="cp-extras.js" defer></script>
+<script src="cp-export.js" defer></script>
 <script src="cp-formatter.js" defer></script>
 <script src="cp-relations.js" defer></script>
 <script src="cp-search.js" defer></script>

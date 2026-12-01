@@ -12,3 +12,12 @@ assert.equal(d.records.length,577);
 let sections=0;for(const r of d.records)sections+=copySegments(r.text).length;assert.ok(sections>100);
 const txt=reportText({id:'id-1',grade:'SMA/MA',subject:'Sejarah',phase:'F',annex:'II',pageStart:200,pageEnd:210,source:'046-2025',sourceUrl:'https://example.org',detail:'Salah eja'});
 assert.ok(txt.includes('Salah eja')&&txt.includes('Fase: F'));console.log('PASS v10',sections,'copy sections; autocomplete, favorites/history, error reports, database intact');
+
+// Folder dan catatan favorit (bundle 5)
+{const mem={};const st={getItem:k=>mem[k]??null,setItem:(k,v)=>{mem[k]=v}};
+ const lib=createLibrary(st);const e={id:'x-1',grade:'SMA/MA'};
+ assert.equal(lib.update(e,{folder:'Kelas X'}),false);
+ lib.toggle(e);assert.ok(lib.update(e,{folder:'  Kelas X  ',note:' catatan '}));
+ assert.deepEqual(lib.folders,['Kelas X']);assert.equal(lib.getFavorite(e).note,'catatan');
+ const lib2=createLibrary(st);assert.equal(lib2.getFavorite(e).folder,'Kelas X');
+ lib2.update(e,{folder:'',note:''});assert.deepEqual(lib2.folders,[]);assert.equal(lib2.getFavorite(e).note,undefined);}

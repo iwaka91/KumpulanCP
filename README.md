@@ -107,3 +107,8 @@ Saran IPS/IPA Fase E dalam `cp-relations.js` dibatasi untuk 046-2025. Pada perub
 - `data/cp.json` tetap hasil kompilasi utama. `python scripts/build_shards.py` membuat turunan `data/shards/*.json` (per kelompok) dan `manifest.json`; jalankan lagi setiap `cp.json` berubah (`--check` dipakai CI). Aplikasi memuat shard `umum` dahulu, sisanya di latar belakang, dan memakai `cp.json` bila shard gagal.
 - Normalisasi teks untuk pencarian berjalan di Web Worker (`cp-worker.js`).
 - Service worker: berkas aplikasi dari cache versi yang konsisten; data (`/data/`) ambil jaringan lebih dulu (batas 5 detik) lalu cadangan cache. Versi baru **tidak** langsung aktif: muncul tombol "Perbarui sekarang". **Naikkan `CACHE` di `sw.js` setiap berkas aplikasi berubah.**
+
+## Bundle 3–5: tampilan, UX, dan fitur lanjutan
+- **Tampilan:** tab "Cari kata kunci"/"Telusuri bertahap", kartu hasil ringkas, aksen emas, tema Auto/Terang/Gelap manual, tampilan cetak.
+- **UX:** kartu "Lanjutkan membaca", pilihan terakhir diingat, "Salin + sumber", toleransi salah ketik (`CPSearch.correct`, saran mapel), tautan langsung `#cp=<id>&j=<jenjang>`, tombol "↓ Lihat CP lengkap".
+- **Fitur:** Bandingkan fase, ekspor **Word** (`cp-export.js`, .doc berbasis HTML, tanpa pustaka luar), ekspor **PDF** lewat dialog cetak peramban, folder dan catatan pada favorit (disimpan lokal di `localStorage`, ikut kunci `kumpulan-cp-library-v1`).
