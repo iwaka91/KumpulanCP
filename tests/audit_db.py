@@ -78,3 +78,6 @@ for r in rec:
 conflicts={k:v for k,v in keys.items() if len(v)>1}
 assert not conflicts,list(conflicts.items())[:10]
 print('AUDIT PASS: records',len(rec),'headings',len(idx),'2026 OCR phase records',sum(r['source']=='020-2026' for r in rec),'unique grade-subject-phase',len(keys))
+
+# Wording discrepancy is in the primary PDF: preserve quote but mark UI note.
+assert {r["id"] for r in rec if r.get("sourceWarning")}=={"046-2025-II-XI-F", "046-2025-II-XXVIII-F"}

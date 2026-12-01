@@ -35,3 +35,7 @@
 - Pengujian kompatibilitas PWA pada semua model telepon belum dilakukan.
 
 **Kesimpulan:** audit struktur terotomasi lulus; audit transkripsi resmi belum lulus dan tidak boleh dinyatakan selesai.
+
+## Ketidaksesuaian fase yang ditemukan pada sumber 2025
+
+Pada **Informatika Fase F** (halaman PDF 184) dan **Koding dan Kecerdasan Artifisial Fase F** (halaman PDF 345), judul fase menunjukkan F tetapi kalimat pembuka tertulis "Pada akhir Fase E". Database **tidak mengubah redaksi PDF**; aplikasi menampilkan catatan sumber dan memilih fase sesuai judul bagian bernomor.
