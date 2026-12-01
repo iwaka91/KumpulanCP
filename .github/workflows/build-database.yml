@@ -28,6 +28,8 @@ jobs:
             -o /tmp/cp/2026.pdf 'https://kurikulum.kemendikdasmen.go.id/file/Salinan%20Kepka%20BKPDM%20No.%20020%20Tahun%202026%20tentang%20Perubahan%20atas%20Keputusan%20Kepala%20BSKAP%20Kemendikdasmen%20No.%20046_H_KR_2025.pdf'
       - name: Generate database JSON
         run: OMP_THREAD_LIMIT=1 python scripts/rebuild_v2.py --cache-dir /tmp/cp/cache --pdf2025 /tmp/cp/2025.pdf --pdf2026 /tmp/cp/2026.pdf --out data/cp.json
+      - name: Verify digital CP text against official PDF
+        run: python scripts/verify_source_text.py --pdf2025 /tmp/cp/2025.pdf --pdf2026 /tmp/cp/2026.pdf --data data/cp.json
       - name: Generate PWA icons
         run: |
           python -m pip install --quiet cairosvg

@@ -1,0 +1,40 @@
+﻿id,mapel,fase,indikator,potongan_ocr,halaman_mulai,halaman_akhir
+020-2026-I-1.1-A,Pendidikan Agama Islam Dan Budi Pekerti,A,potensi_keliru_Al-Quran,Al-Ouran,6,7
+020-2026-I-1.1-A,Pendidikan Agama Islam Dan Budi Pekerti,A,potensi_keliru_Al-Quran,"Al-Our'an,",6,7
+020-2026-I-1.1-B,Pendidikan Agama Islam Dan Budi Pekerti,B,potensi_keliru_Al-Quran,Al-Our'an,7,7
+020-2026-I-1.1-C,Pendidikan Agama Islam Dan Budi Pekerti,C,potensi_keliru_Al-Quran,Al-Ouran,7,8
+020-2026-I-1.1-D,Pendidikan Agama Islam Dan Budi Pekerti,D,potensi_keliru_Al-Quran,Al-Our'an,8,8
+020-2026-I-1.1-F,Pendidikan Agama Islam Dan Budi Pekerti,F,potensi_keliru_Al-Quran,Al-Our'an,8,9
+020-2026-II-2.1-A,Pendidikan Khusus Agama Islam Dan Budi Pekerti,A,potensi_keliru_Al-Quran,Al-Our'an,47,47
+020-2026-II-2.1-A,Pendidikan Khusus Agama Islam Dan Budi Pekerti,A,potensi_keliru_Al-Quran,Al-Our'an,47,47
+020-2026-II-2.1-A,Pendidikan Khusus Agama Islam Dan Budi Pekerti,A,simbol_usia_mental_terbaca_salah,Usia Mental «,47,47
+020-2026-II-2.1-B,Pendidikan Khusus Agama Islam Dan Budi Pekerti,B,potensi_keliru_Al-Quran,Al-Our'an,47,48
+020-2026-II-2.1-B,Pendidikan Khusus Agama Islam Dan Budi Pekerti,B,potensi_keliru_Al-Quran,Al-Ouran,47,48
+020-2026-II-2.1-B,Pendidikan Khusus Agama Islam Dan Budi Pekerti,B,simbol_usia_mental_terbaca_salah,Usia Mental &,47,48
+020-2026-II-2.1-C,Pendidikan Khusus Agama Islam Dan Budi Pekerti,C,potensi_keliru_Al-Quran,Al-Our'an,48,48
+020-2026-II-2.1-C,Pendidikan Khusus Agama Islam Dan Budi Pekerti,C,simbol_usia_mental_terbaca_salah,Usia Mental &,48,48
+020-2026-II-2.1-D,Pendidikan Khusus Agama Islam Dan Budi Pekerti,D,potensi_keliru_Al-Quran,Al-Our'an,48,49
+020-2026-II-2.1-D,Pendidikan Khusus Agama Islam Dan Budi Pekerti,D,simbol_usia_mental_terbaca_salah,Usia Mental #,48,49
+020-2026-II-2.1-E,Pendidikan Khusus Agama Islam Dan Budi Pekerti,E,potensi_keliru_Al-Quran,Al-Our'an,49,49
+020-2026-II-2.1-E,Pendidikan Khusus Agama Islam Dan Budi Pekerti,E,simbol_usia_mental_terbaca_salah,Usia Mental &,49,49
+020-2026-II-2.1-F,Pendidikan Khusus Agama Islam Dan Budi Pekerti,F,simbol_usia_mental_terbaca_salah,Usia Mental #,49,50
+020-2026-II-2.2-A,Pendidikan Khusus Agama Kristen Dan Budi Pekerti,A,simbol_usia_mental_terbaca_salah,Usia Mental «,52,53
+020-2026-II-2.2-A,Pendidikan Khusus Agama Kristen Dan Budi Pekerti,A,simbol_usia_mental_terbaca_salah,Usia Mental &,52,53
+020-2026-II-2.2-F,Pendidikan Khusus Agama Kristen Dan Budi Pekerti,F,simbol_usia_mental_terbaca_salah,Usia Mental #,58,59
+020-2026-II-2.3-A,Pendidikan Khusus Agama Katolik Dan Budi Pekerti,A,simbol_usia_mental_terbaca_salah,Usia Mental «,61,61
+020-2026-II-2.3-C,Pendidikan Khusus Agama Katolik Dan Budi Pekerti,C,simbol_usia_mental_terbaca_salah,Usia Mental #,62,62
+020-2026-II-2.3-F,Pendidikan Khusus Agama Katolik Dan Budi Pekerti,F,simbol_usia_mental_terbaca_salah,Usia Mental #,63,63
+020-2026-II-2.4-A,Pendidikan Khusus Agama Hindu Dan Budi Pekerti,A,simbol_usia_mental_terbaca_salah,Usia Mental «,66,67
+020-2026-II-2.4-A,Pendidikan Khusus Agama Hindu Dan Budi Pekerti,A,simbol_usia_mental_terbaca_salah,Usia Mental #,66,67
+020-2026-II-2.4-B,Pendidikan Khusus Agama Hindu Dan Budi Pekerti,B,simbol_usia_mental_terbaca_salah,Usia Mental &,67,67
+020-2026-II-2.4-F,Pendidikan Khusus Agama Hindu Dan Budi Pekerti,F,simbol_usia_mental_terbaca_salah,Usia Mental #,68,68
+020-2026-II-2.5-A,Pendidikan Khusus Agama Buddha Dan Budi Pekerti,A,simbol_usia_mental_terbaca_salah,Usia Mental «,72,73
+020-2026-II-2.5-A,Pendidikan Khusus Agama Buddha Dan Budi Pekerti,A,simbol_usia_mental_terbaca_salah,Usia Mental #,72,73
+020-2026-II-2.5-D,Pendidikan Khusus Agama Buddha Dan Budi Pekerti,D,simbol_usia_mental_terbaca_salah,Usia Mental &,74,74
+020-2026-II-2.5-F,Pendidikan Khusus Agama Buddha Dan Budi Pekerti,F,simbol_usia_mental_terbaca_salah,Usia Mental #,74,75
+020-2026-II-2.6-A,Pendidikan Khusus Agama Khonghucu Dan Budi Pekerti,A,simbol_usia_mental_terbaca_salah,Usia Mental «,77,77
+020-2026-II-2.6-B,Pendidikan Khusus Agama Khonghucu Dan Budi Pekerti,B,simbol_usia_mental_terbaca_salah,Usia Mental +,77,78
+020-2026-II-2.6-C,Pendidikan Khusus Agama Khonghucu Dan Budi Pekerti,C,simbol_usia_mental_terbaca_salah,Usia Mental +,78,78
+020-2026-II-2.6-D,Pendidikan Khusus Agama Khonghucu Dan Budi Pekerti,D,simbol_usia_mental_terbaca_salah,Usia Mental +,78,78
+020-2026-II-2.6-E,Pendidikan Khusus Agama Khonghucu Dan Budi Pekerti,E,simbol_usia_mental_terbaca_salah,Usia Mental +,78,79
+020-2026-II-2.6-F,Pendidikan Khusus Agama Khonghucu Dan Budi Pekerti,F,simbol_usia_mental_terbaca_salah,Usia Mental +,79,79

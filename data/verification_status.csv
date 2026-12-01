@@ -1,0 +1,578 @@
+﻿id,jenjang_kelompok,mata_pelajaran,fase,sumber,halaman_awal,halaman_akhir,status_verifikasi,metode_verifikasi
+046-2025-I-I-Fondasi,PAUD,PAUD,Fondasi,046-2025,20,22,passed,unicode_text_whitespace_normalized
+046-2025-II-II-A,Umum,Pendidikan Pancasila,A,046-2025,82,83,passed,unicode_text_whitespace_normalized
+046-2025-II-II-B,Umum,Pendidikan Pancasila,B,046-2025,83,84,passed,unicode_text_whitespace_normalized
+046-2025-II-II-C,Umum,Pendidikan Pancasila,C,046-2025,84,85,passed,unicode_text_whitespace_normalized
+046-2025-II-II-D,Umum,Pendidikan Pancasila,D,046-2025,85,86,passed,unicode_text_whitespace_normalized
+046-2025-II-II-E,Umum,Pendidikan Pancasila,E,046-2025,86,87,passed,unicode_text_whitespace_normalized
+046-2025-II-II-F,Umum,Pendidikan Pancasila,F,046-2025,87,88,passed,unicode_text_whitespace_normalized
+046-2025-II-III.1-A,Umum,Bahasa Indonesia,A,046-2025,94,95,passed,unicode_text_whitespace_normalized
+046-2025-II-III.1-B,Umum,Bahasa Indonesia,B,046-2025,95,95,passed,unicode_text_whitespace_normalized
+046-2025-II-III.1-C,Umum,Bahasa Indonesia,C,046-2025,95,96,passed,unicode_text_whitespace_normalized
+046-2025-II-III.1-D,Umum,Bahasa Indonesia,D,046-2025,96,97,passed,unicode_text_whitespace_normalized
+046-2025-II-III.1-E,Umum,Bahasa Indonesia,E,046-2025,97,99,passed,unicode_text_whitespace_normalized
+046-2025-II-III.1-F,Umum,Bahasa Indonesia,F,046-2025,99,100,passed,unicode_text_whitespace_normalized
+046-2025-II-III.2-F,Umum,Bahasa Indonesia Tingkat Lanjut,F,046-2025,106,106,passed,unicode_text_whitespace_normalized
+046-2025-II-IV.1-A,Umum,Matematika,A,046-2025,111,112,passed,unicode_text_whitespace_normalized
+046-2025-II-IV.1-B,Umum,Matematika,B,046-2025,112,114,passed,unicode_text_whitespace_normalized
+046-2025-II-IV.1-C,Umum,Matematika,C,046-2025,114,116,passed,unicode_text_whitespace_normalized
+046-2025-II-IV.1-D,Umum,Matematika,D,046-2025,116,118,passed,unicode_text_whitespace_normalized
+046-2025-II-IV.1-E,Umum,Matematika,E,046-2025,118,119,passed,unicode_text_whitespace_normalized
+046-2025-II-IV.1-F,Umum,Matematika,F,046-2025,119,120,passed,unicode_text_whitespace_normalized
+046-2025-II-IV.2-F,Umum,Matematika Tingkat Lanjut,F,046-2025,125,126,passed,unicode_text_whitespace_normalized
+046-2025-II-V.1-B,Umum,Bahasa Inggris,B,046-2025,133,134,passed,unicode_text_whitespace_normalized
+046-2025-II-V.1-C,Umum,Bahasa Inggris,C,046-2025,134,135,passed,unicode_text_whitespace_normalized
+046-2025-II-V.1-D,Umum,Bahasa Inggris,D,046-2025,135,136,passed,unicode_text_whitespace_normalized
+046-2025-II-V.1-E,Umum,Bahasa Inggris,E,046-2025,136,138,passed,unicode_text_whitespace_normalized
+046-2025-II-V.1-F,Umum,Bahasa Inggris,F,046-2025,138,139,passed,unicode_text_whitespace_normalized
+046-2025-II-V.2-F,Umum,Bahasa Inggris Tingkat Lanjut,F,046-2025,145,146,passed,unicode_text_whitespace_normalized
+046-2025-II-VI-B,Umum,Ilmu Pengetahuan Alam Dan Sosial (IPAS),B,046-2025,149,151,passed,unicode_text_whitespace_normalized
+046-2025-II-VI-C,Umum,Ilmu Pengetahuan Alam Dan Sosial (IPAS),C,046-2025,151,153,passed,unicode_text_whitespace_normalized
+046-2025-II-VII-D,Umum,Ilmu Pengetahuan Alam (IPA),D,046-2025,157,159,passed,unicode_text_whitespace_normalized
+046-2025-II-VII-E,Umum,Ilmu Pengetahuan Alam (IPA),E,046-2025,159,160,passed,unicode_text_whitespace_normalized
+046-2025-II-VIII-F,Umum,Fisika,F,046-2025,164,166,passed,unicode_text_whitespace_normalized
+046-2025-II-IX-F,Umum,Kimia,F,046-2025,170,172,passed,unicode_text_whitespace_normalized
+046-2025-II-X-F,Umum,Biologi,F,046-2025,175,176,passed,unicode_text_whitespace_normalized
+046-2025-II-XI-D,Umum,Informatika,D,046-2025,182,183,passed,unicode_text_whitespace_normalized
+046-2025-II-XI-E,Umum,Informatika,E,046-2025,183,184,passed,unicode_text_whitespace_normalized
+046-2025-II-XI-F,Umum,Informatika,F,046-2025,184,186,passed,unicode_text_whitespace_normalized
+046-2025-II-XII-D,Umum,Ilmu Pengetahuan Sosial,D,046-2025,192,194,passed,unicode_text_whitespace_normalized
+046-2025-II-XII-E,Umum,Ilmu Pengetahuan Sosial,E,046-2025,194,195,passed,unicode_text_whitespace_normalized
+046-2025-II-XIII.1-F,Umum,Sejarah,F,046-2025,199,200,passed,unicode_text_whitespace_normalized
+046-2025-II-XIII.2-F,Umum,Sejarah Tingkat Lanjut,F,046-2025,206,207,passed,unicode_text_whitespace_normalized
+046-2025-II-XIV-F,Umum,Geografi,F,046-2025,213,214,passed,unicode_text_whitespace_normalized
+046-2025-II-XV-F,Umum,Ekonomi,F,046-2025,219,220,passed,unicode_text_whitespace_normalized
+046-2025-II-XVI-F,Umum,Sosiologi,F,046-2025,226,227,passed,unicode_text_whitespace_normalized
+046-2025-II-XVII-F,Umum,Antropologi,F,046-2025,232,234,passed,unicode_text_whitespace_normalized
+046-2025-II-XVIII.1-A,Umum,Seni Musik,A,046-2025,238,239,passed,unicode_text_whitespace_normalized
+046-2025-II-XVIII.1-B,Umum,Seni Musik,B,046-2025,239,240,passed,unicode_text_whitespace_normalized
+046-2025-II-XVIII.1-C,Umum,Seni Musik,C,046-2025,240,241,passed,unicode_text_whitespace_normalized
+046-2025-II-XVIII.1-D,Umum,Seni Musik,D,046-2025,241,241,passed,unicode_text_whitespace_normalized
+046-2025-II-XVIII.1-E,Umum,Seni Musik,E,046-2025,241,242,passed,unicode_text_whitespace_normalized
+046-2025-II-XVIII.1-F,Umum,Seni Musik,F,046-2025,242,243,passed,unicode_text_whitespace_normalized
+046-2025-II-XVIII.2-A,Umum,Seni Rupa,A,046-2025,246,247,passed,unicode_text_whitespace_normalized
+046-2025-II-XVIII.2-B,Umum,Seni Rupa,B,046-2025,247,247,passed,unicode_text_whitespace_normalized
+046-2025-II-XVIII.2-C,Umum,Seni Rupa,C,046-2025,247,248,passed,unicode_text_whitespace_normalized
+046-2025-II-XVIII.2-D,Umum,Seni Rupa,D,046-2025,248,249,passed,unicode_text_whitespace_normalized
+046-2025-II-XVIII.2-E,Umum,Seni Rupa,E,046-2025,249,250,passed,unicode_text_whitespace_normalized
+046-2025-II-XVIII.2-F,Umum,Seni Rupa,F,046-2025,250,250,passed,unicode_text_whitespace_normalized
+046-2025-II-XVIII.3-A,Umum,Seni Tari,A,046-2025,256,257,passed,unicode_text_whitespace_normalized
+046-2025-II-XVIII.3-B,Umum,Seni Tari,B,046-2025,257,258,passed,unicode_text_whitespace_normalized
+046-2025-II-XVIII.3-C,Umum,Seni Tari,C,046-2025,258,258,passed,unicode_text_whitespace_normalized
+046-2025-II-XVIII.3-D,Umum,Seni Tari,D,046-2025,258,259,passed,unicode_text_whitespace_normalized
+046-2025-II-XVIII.3-E,Umum,Seni Tari,E,046-2025,259,259,passed,unicode_text_whitespace_normalized
+046-2025-II-XVIII.3-F,Umum,Seni Tari,F,046-2025,259,260,passed,unicode_text_whitespace_normalized
+046-2025-II-XVIII.4-A,Umum,Seni Teater,A,046-2025,264,264,passed,unicode_text_whitespace_normalized
+046-2025-II-XVIII.4-B,Umum,Seni Teater,B,046-2025,264,265,passed,unicode_text_whitespace_normalized
+046-2025-II-XVIII.4-C,Umum,Seni Teater,C,046-2025,265,266,passed,unicode_text_whitespace_normalized
+046-2025-II-XVIII.4-D,Umum,Seni Teater,D,046-2025,266,267,passed,unicode_text_whitespace_normalized
+046-2025-II-XVIII.4-E,Umum,Seni Teater,E,046-2025,267,267,passed,unicode_text_whitespace_normalized
+046-2025-II-XVIII.4-F,Umum,Seni Teater,F,046-2025,267,268,passed,unicode_text_whitespace_normalized
+046-2025-II-XIX.1-D,Umum,Prakarya Budi Daya,D,046-2025,272,272,passed,unicode_text_whitespace_normalized
+046-2025-II-XIX.1-E,Umum,Prakarya Budi Daya,E,046-2025,272,273,passed,unicode_text_whitespace_normalized
+046-2025-II-XIX.2-D,Umum,Prakarya Kerajinan,D,046-2025,277,277,passed,unicode_text_whitespace_normalized
+046-2025-II-XIX.2-E,Umum,Prakarya Kerajinan,E,046-2025,277,278,passed,unicode_text_whitespace_normalized
+046-2025-II-XIX.3-D,Umum,Prakarya Pengolahan,D,046-2025,281,281,passed,unicode_text_whitespace_normalized
+046-2025-II-XIX.3-E,Umum,Prakarya Pengolahan,E,046-2025,281,282,passed,unicode_text_whitespace_normalized
+046-2025-II-XIX.4-D,Umum,Prakarya Rekayasa,D,046-2025,285,286,passed,unicode_text_whitespace_normalized
+046-2025-II-XIX.4-E,Umum,Prakarya Rekayasa,E,046-2025,286,287,passed,unicode_text_whitespace_normalized
+046-2025-II-XX.1-F,Umum,Prakarya Dan Kewirausahaan Budi Daya,F,046-2025,290,290,passed,unicode_text_whitespace_normalized
+046-2025-II-XX.2-F,Umum,Prakarya Dan Kewirausahaan Kerajinan,F,046-2025,294,295,passed,unicode_text_whitespace_normalized
+046-2025-II-XX.3-F,Umum,Prakarya Dan Kewirausahaan Pengolahan,F,046-2025,297,298,passed,unicode_text_whitespace_normalized
+046-2025-II-XX.4-F,Umum,Prakarya Dan Kewirausahaan Rekayasa,F,046-2025,301,302,passed,unicode_text_whitespace_normalized
+046-2025-II-XXI-A,Umum,"Pendidikan Jasmani, Olahraga, Dan Kesehatan",A,046-2025,310,311,passed,unicode_text_whitespace_normalized
+046-2025-II-XXI-B,Umum,"Pendidikan Jasmani, Olahraga, Dan Kesehatan",B,046-2025,311,312,passed,unicode_text_whitespace_normalized
+046-2025-II-XXI-C,Umum,"Pendidikan Jasmani, Olahraga, Dan Kesehatan",C,046-2025,312,313,passed,unicode_text_whitespace_normalized
+046-2025-II-XXI-D,Umum,"Pendidikan Jasmani, Olahraga, Dan Kesehatan",D,046-2025,313,314,passed,unicode_text_whitespace_normalized
+046-2025-II-XXI-E,Umum,"Pendidikan Jasmani, Olahraga, Dan Kesehatan",E,046-2025,314,315,passed,unicode_text_whitespace_normalized
+046-2025-II-XXI-F,Umum,"Pendidikan Jasmani, Olahraga, Dan Kesehatan",F,046-2025,315,316,passed,unicode_text_whitespace_normalized
+046-2025-II-XXII-F,Umum,Bahasa Arab,F,046-2025,318,319,passed,unicode_text_whitespace_normalized
+046-2025-II-XXIII-F,Umum,Bahasa Jepang,F,046-2025,322,322,passed,unicode_text_whitespace_normalized
+046-2025-II-XXIV-F,Umum,Bahasa Jerman,F,046-2025,326,326,passed,unicode_text_whitespace_normalized
+046-2025-II-XXV-F,Umum,Bahasa Korea,F,046-2025,330,330,passed,unicode_text_whitespace_normalized
+046-2025-II-XXVI-F,Umum,Bahasa Mandarin,F,046-2025,333,334,passed,unicode_text_whitespace_normalized
+046-2025-II-XXVII-F,Umum,Bahasa Prancis,F,046-2025,338,338,passed,unicode_text_whitespace_normalized
+046-2025-II-XXVIII-C,Umum,Koding Dan Kecerdasan Artifisial,C,046-2025,343,344,passed,unicode_text_whitespace_normalized
+046-2025-II-XXVIII-D,Umum,Koding Dan Kecerdasan Artifisial,D,046-2025,344,344,passed,unicode_text_whitespace_normalized
+046-2025-II-XXVIII-E,Umum,Koding Dan Kecerdasan Artifisial,E,046-2025,344,345,passed,unicode_text_whitespace_normalized
+046-2025-II-XXVIII-F,Umum,Koding Dan Kecerdasan Artifisial,F,046-2025,345,347,passed,unicode_text_whitespace_normalized
+046-2025-III-II-E,SMK,Sejarah SMK/MAK,E,046-2025,352,354,passed,unicode_text_whitespace_normalized
+046-2025-III-II-F,SMK,Sejarah SMK/MAK,F,046-2025,354,356,passed,unicode_text_whitespace_normalized
+046-2025-III-III-E,SMK,Projek Ilmu Pengetahuan Alam Dan Sosial,E,046-2025,360,361,passed,unicode_text_whitespace_normalized
+046-2025-III-IV-E,SMK,Koding Dan Kecerdasan Artifisial,E,046-2025,365,366,passed,unicode_text_whitespace_normalized
+046-2025-III-IV-F,SMK,Koding Dan Kecerdasan Artifisial,F,046-2025,366,367,passed,unicode_text_whitespace_normalized
+046-2025-III-V.1-E,SMK,Dasar-Dasar Teknik Perawatan Gedung,E,046-2025,370,371,passed,unicode_text_whitespace_normalized
+046-2025-III-V.2-E,SMK,Dasar-Dasar Konstruksi Dan Perawatan Bangunan Sipil,E,046-2025,374,374,passed,unicode_text_whitespace_normalized
+046-2025-III-V.3-E,SMK,Dasar-Dasar Teknik Konstruksi Dan Perumahan,E,046-2025,378,379,passed,unicode_text_whitespace_normalized
+046-2025-III-V.4-E,SMK,Dasar-Dasar Desain Pemodelan Dan Informasi Bangunan,E,046-2025,382,383,passed,unicode_text_whitespace_normalized
+046-2025-III-V.5-E,SMK,Dasar-Dasar Teknik Furnitur,E,046-2025,387,387,passed,unicode_text_whitespace_normalized
+046-2025-III-V.6-E,SMK,Dasar-Dasar Teknik Mesin,E,046-2025,391,391,passed,unicode_text_whitespace_normalized
+046-2025-III-V.7-E,SMK,Dasar-Dasar Teknik Otomotif,E,046-2025,396,397,passed,unicode_text_whitespace_normalized
+046-2025-III-V.8-E,SMK,Dasar-Dasar Teknik Pengelasan Dan Fabrikasi Logam,E,046-2025,401,401,passed,unicode_text_whitespace_normalized
+046-2025-III-V.9-E,SMK,Dasar-Dasar Teknik Logistik,E,046-2025,405,406,passed,unicode_text_whitespace_normalized
+046-2025-III-V.10-E,SMK,Dasar-Dasar Teknik Elektronika,E,046-2025,412,414,passed,unicode_text_whitespace_normalized
+046-2025-III-V.11-E,SMK,Dasar-Dasar Teknik Pesawat Udara,E,046-2025,418,419,passed,unicode_text_whitespace_normalized
+046-2025-III-V.12-E,SMK,Dasar-Dasar Teknik Konstruksi Kapal,E,046-2025,422,422,passed,unicode_text_whitespace_normalized
+046-2025-III-V.13-E,SMK,Dasar-Dasar Kimia Analisis,E,046-2025,425,426,passed,unicode_text_whitespace_normalized
+046-2025-III-V.14-E,SMK,Dasar-Dasar Teknik Kimia Industri,E,046-2025,429,430,passed,unicode_text_whitespace_normalized
+046-2025-III-V.15-E,SMK,Dasar-Dasar Teknik Tekstil,E,046-2025,432,433,passed,unicode_text_whitespace_normalized
+046-2025-III-V.16-E,SMK,Dasar-Dasar Teknik Ketenagalistrikan,E,046-2025,436,437,passed,unicode_text_whitespace_normalized
+046-2025-III-V.17-E,SMK,Dasar-Dasar Teknik Energi Terbarukan,E,046-2025,440,441,passed,unicode_text_whitespace_normalized
+046-2025-III-V.18-E,SMK,Dasar-Dasar Teknik Geospasial,E,046-2025,443,443,passed,unicode_text_whitespace_normalized
+046-2025-III-V.19-E,SMK,Dasar-Dasar Teknik Geologi Pertambangan,E,046-2025,447,448,passed,unicode_text_whitespace_normalized
+046-2025-III-V.20-E,SMK,Dasar-Dasar Teknik Perminyakan,E,046-2025,451,452,passed,unicode_text_whitespace_normalized
+046-2025-III-V.21-E,SMK,Dasar-Dasar Pengembangan Perangkat Lunak Dan Gim,E,046-2025,456,457,passed,unicode_text_whitespace_normalized
+046-2025-III-V.22-E,SMK,Dasar-Dasar Teknik Jaringan Komputer Dan Telekomunikasi,E,046-2025,461,462,passed,unicode_text_whitespace_normalized
+046-2025-III-V.23-E,SMK,Dasar-Dasar Layanan Kesehatan,E,046-2025,466,467,passed,unicode_text_whitespace_normalized
+046-2025-III-V.24-E,SMK,Dasar-Dasar Teknik Laboratorium Medik,E,046-2025,470,471,passed,unicode_text_whitespace_normalized
+046-2025-III-V.25-E,SMK,Dasar-Dasar Teknologi Farmasi,E,046-2025,474,474,passed,unicode_text_whitespace_normalized
+046-2025-III-V.26-E,SMK,Dasar-Dasar Pekerjaan Sosial,E,046-2025,477,478,passed,unicode_text_whitespace_normalized
+046-2025-III-V.27-E,SMK,Dasar-Dasar Agribisnis Tanaman,E,046-2025,480,481,passed,unicode_text_whitespace_normalized
+046-2025-III-V.28-E,SMK,Dasar-Dasar Agribisnis Ternak,E,046-2025,484,485,passed,unicode_text_whitespace_normalized
+046-2025-III-V.29-E,SMK,Dasar-Dasar Agribisnis Perikanan,E,046-2025,491,492,passed,unicode_text_whitespace_normalized
+046-2025-III-V.30-E,SMK,Dasar-Dasar Usaha Pertanian Terpadu,E,046-2025,497,497,passed,unicode_text_whitespace_normalized
+046-2025-III-V.31-E,SMK,Dasar-Dasar Agriteknologi Pengolahan Hasil Pertanian,E,046-2025,502,503,passed,unicode_text_whitespace_normalized
+046-2025-III-V.32-E,SMK,Dasar-Dasar Kehutanan,E,046-2025,508,509,passed,unicode_text_whitespace_normalized
+046-2025-III-V.33-E,SMK,Dasar-Dasar Teknika Kapal Penangkap Ikan,E,046-2025,513,514,passed,unicode_text_whitespace_normalized
+046-2025-III-V.34-E,SMK,Dasar-Dasar Nautika Kapal Penangkap Ikan,E,046-2025,517,518,passed,unicode_text_whitespace_normalized
+046-2025-III-V.35-E,SMK,Dasar-Dasar Teknika Kapal Niaga,E,046-2025,522,523,passed,unicode_text_whitespace_normalized
+046-2025-III-V.36-E,SMK,Dasar-Dasar Nautika Kapal Niaga,E,046-2025,527,528,passed,unicode_text_whitespace_normalized
+046-2025-III-V.37-E,SMK,Dasar-Dasar Pemasaran,E,046-2025,532,533,passed,unicode_text_whitespace_normalized
+046-2025-III-V.38-E,SMK,Dasar-Dasar Manajemen Perkantoran Dan Layanan Bisnis,E,046-2025,535,536,passed,unicode_text_whitespace_normalized
+046-2025-III-V.39-E,SMK,Dasar-Dasar Akuntansi Dan Keuangan Lembaga,E,046-2025,539,540,passed,unicode_text_whitespace_normalized
+046-2025-III-V.40-E,SMK,Dasar-Dasar Usaha Layanan Wisata,E,046-2025,543,544,passed,unicode_text_whitespace_normalized
+046-2025-III-V.41-E,SMK,Dasar-Dasar Perhotelan,E,046-2025,546,546,passed,unicode_text_whitespace_normalized
+046-2025-III-V.42-E,SMK,Dasar-Dasar Kuliner,E,046-2025,550,550,passed,unicode_text_whitespace_normalized
+046-2025-III-V.43-E,SMK,Dasar-Dasar Kecantikan Dan Spa,E,046-2025,553,553,passed,unicode_text_whitespace_normalized
+046-2025-III-V.44-E,SMK,Dasar-Dasar Seni Rupa,E,046-2025,556,558,passed,unicode_text_whitespace_normalized
+046-2025-III-V.45-E,SMK,Dasar-Dasar Desain Komunikasi Visual,E,046-2025,561,562,passed,unicode_text_whitespace_normalized
+046-2025-III-V.46-E,SMK,Dasar-Dasar Desain Dan Produksi Kriya,E,046-2025,565,566,passed,unicode_text_whitespace_normalized
+046-2025-III-V.47-E,SMK,Dasar-Dasar Seni Pertunjukan,E,046-2025,569,570,passed,unicode_text_whitespace_normalized
+046-2025-III-V.48-E,SMK,Dasar-Dasar Broadcasting Dan Perfilman,E,046-2025,573,574,passed,unicode_text_whitespace_normalized
+046-2025-III-V.49-E,SMK,Dasar-Dasar Animasi,E,046-2025,578,582,passed,unicode_text_whitespace_normalized
+046-2025-III-V.50-E,SMK,Dasar-Dasar Busana,E,046-2025,586,587,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.1-F,SMK,Teknik Perawatan Gedung,F,046-2025,590,591,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.2-F,SMK,"Konstruksi Jalan, Irigasi, Dan Jembatan",F,046-2025,596,596,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.3-F,SMK,Konstruksi Jalan Dan Jembatan,F,046-2025,600,601,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.4-F,SMK,Teknik Konstruksi Dan Perumahan,F,046-2025,604,604,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.5-F,SMK,Konstruksi Gedung Dan Sanitasi,F,046-2025,607,607,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.6-F,SMK,Desain Pemodelan Dan Informasi Bangunan,F,046-2025,611,611,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.7-F,SMK,Desain Interior Dan Teknik Furnitur,F,046-2025,615,616,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.8-F,SMK,Desain Dan Teknik Furnitur,F,046-2025,618,619,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.9-F,SMK,Teknik Pemesinan,F,046-2025,622,623,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.10-F,SMK,Teknik Mekanik Industri,F,046-2025,627,627,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.11-F,SMK,Teknik Pengecoran Logam,F,046-2025,631,631,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.12-F,SMK,Desain Gambar Mesin,F,046-2025,634,635,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.13-F,SMK,Teknik Pemesinan Pesawat Udara,F,046-2025,639,640,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.14-F,SMK,Teknik Konstruksi Rangka Pesawat Udara,F,046-2025,642,643,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.15-F,SMK,Teknik Pemesinan Kapal,F,046-2025,646,647,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.16-F,SMK,Teknik Kendaraan Ringan,F,046-2025,651,652,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.17-F,SMK,Teknik Sepeda Motor,F,046-2025,655,656,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.18-F,SMK,Teknik Alat Berat,F,046-2025,659,660,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.19-F,SMK,Teknik Ototronik,F,046-2025,664,665,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.20-F,SMK,Teknik Bodi Kendaraan Ringan,F,046-2025,668,668,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.21-F,SMK,Teknik Pengelasan,F,046-2025,672,673,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.22-F,SMK,Teknik Pengelasan Kapal,F,046-2025,676,677,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.23-F,SMK,Teknik Konstruksi Badan Pesawat Udara (Aircraft Sheet Metal Forming),F,046-2025,682,683,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.24-F,SMK,Teknik Fabrikasi Logam Dan Manufaktur,F,046-2025,688,689,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.25-F,SMK,Teknik Pengendalian Produksi,F,046-2025,692,693,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.26-F,SMK,Teknik Logistik,F,046-2025,695,696,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.27-F,SMK,Teknik Audio Video,F,046-2025,700,700,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.28-F,SMK,Teknik Mekatronika,F,046-2025,704,705,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.29-F,SMK,Teknik Elektronika Industri,F,046-2025,707,708,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.30-F,SMK,Teknik Otomasi Industri,F,046-2025,711,711,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.31-F,SMK,Teknik Elektronika Komunikasi,F,046-2025,716,717,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.32-F,SMK,Teknik Instrumentasi Medik,F,046-2025,722,723,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.33-F,SMK,Teknik Elektronika Pesawat Udara,F,046-2025,726,727,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.34-F,SMK,Instrumentasi Dan Otomatisasi Proses,F,046-2025,731,732,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.35-F,SMK,Airframe Powerplant,F,046-2025,738,740,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.36-F,SMK,Electrical Avionic,F,046-2025,744,745,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.37-F,SMK,Desain Rancang Bangun Kapal,F,046-2025,748,748,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.38-F,SMK,Konstruksi Kapal Baja,F,046-2025,752,754,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.39-F,SMK,Konstruksi Kapal Non Baja,F,046-2025,757,757,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.40-F,SMK,Interior Kapal,F,046-2025,761,763,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.41-F,SMK,Kimia Analisis,F,046-2025,765,766,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.42-F,SMK,Analisis Pengujian Laboratorium,F,046-2025,769,770,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.43-F,SMK,Teknik Kimia Industri,F,046-2025,774,775,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.44-F,SMK,Kimia Tekstil,F,046-2025,778,779,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.45-F,SMK,Teknik Pembuatan Serat Filamen,F,046-2025,782,783,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.46-F,SMK,Teknik Pembuatan Benang Stapel,F,046-2025,786,787,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.47-F,SMK,Teknik Pembuatan Kain,F,046-2025,790,790,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.48-F,SMK,Teknik Penyempurnaan Tekstil,F,046-2025,794,794,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.49-F,SMK,Teknik Instalasi Tenaga Listrik,F,046-2025,798,799,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.50-F,SMK,Teknik Pembangkit Tenaga Listrik,F,046-2025,803,804,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.51-F,SMK,Teknik Jaringan Tenaga Listrik,F,046-2025,809,809,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.52-F,SMK,"Teknik Pemanasan, Tata Udara, Dan Pendinginan",F,046-2025,812,813,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.53-F,SMK,Teknik Kelistrikan Pesawat Udara,F,046-2025,816,817,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.54-F,SMK,Teknik Kelistrikan Kapal,F,046-2025,821,822,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.55-F,SMK,Teknik Energi Surya Hidro Dan Angin,F,046-2025,825,825,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.56-F,SMK,Teknik Energi Biomassa,F,046-2025,829,829,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.57-F,SMK,Teknik Geomatika,F,046-2025,832,833,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.58-F,SMK,Informasi Geospasial,F,046-2025,836,837,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.59-F,SMK,Geologi Pertambangan,F,046-2025,841,842,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.60-F,SMK,Teknik Produksi Minyak Dan Gas,F,046-2025,845,846,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.61-F,SMK,Teknik Pemboran Minyak Dan Gas,F,046-2025,849,850,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.62-F,SMK,"Teknik Pengolahan Minyak, Gas, Dan Petrokimia",F,046-2025,855,855,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.63-F,SMK,Rekayasa Perangkat Lunak,F,046-2025,858,858,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.64-F,SMK,Pengembangan Gim,F,046-2025,862,863,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.65-F,SMK,"Sistem Informasi, Jaringan, Dan Aplikasi",F,046-2025,868,869,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.66-F,SMK,Teknik Komputer Dan Jaringan,F,046-2025,874,875,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.67-F,SMK,Teknik Jaringan Akses Telekomunikasi,F,046-2025,878,879,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.68-F,SMK,Teknik Transmisi Telekomunikasi,F,046-2025,882,882,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.69-F,SMK,Layanan Penunjang Keperawatan Dan Caregiving,F,046-2025,886,887,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.70-F,SMK,Layanan Penunjang Dental Care,F,046-2025,890,891,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.71-F,SMK,Layanan Penunjang Laboratorium Medik,F,046-2025,894,895,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.72-F,SMK,Layanan Penunjang Kefarmasian Klinis Dan Komunitas,F,046-2025,898,898,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.73-F,SMK,Farmasi Industri,F,046-2025,901,901,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.74-F,SMK,Pekerjaan Sosial,F,046-2025,906,908,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.75-F,SMK,Agribisnis Tanaman Perkebunan,F,046-2025,913,914,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.76-F,SMK,Agribisnis Tanaman Pangan Dan Hortikultura,F,046-2025,918,919,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.77-F,SMK,Agribisnis Perbenihan Tanaman,F,046-2025,922,923,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.78-F,SMK,Agribisnis Lanskap Dan Pertamanan,F,046-2025,926,927,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.79-F,SMK,Agribisnis Ternak Ruminansia,F,046-2025,931,932,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.80-F,SMK,Agribisnis Ternak Unggas,F,046-2025,935,936,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.81-F,SMK,Kesehatan Hewan,F,046-2025,939,940,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.82-F,SMK,Agribisnis Ikan Hias,F,046-2025,944,945,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.83-F,SMK,Agribisnis Perikanan Payau Dan Laut,F,046-2025,953,954,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.84-F,SMK,Agribisnis Perikanan Air Tawar,F,046-2025,960,961,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.85-F,SMK,Agribisnis Rumput Laut,F,046-2025,967,969,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.86-F,SMK,Usaha Pertanian Terpadu,F,046-2025,973,974,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.87-F,SMK,Mekanisasi Pertanian,F,046-2025,977,978,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.88-F,SMK,Agribisnis Pengolahan Hasil Pertanian,F,046-2025,981,982,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.89-F,SMK,Agribisnis Pengolahan Hasil Perikanan,F,046-2025,986,987,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.90-F,SMK,Pengawasan Mutu Hasil Pertanian,F,046-2025,991,992,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.91-F,SMK,Kehutanan,F,046-2025,996,998,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.92-F,SMK,Teknika Kapal Penangkap Ikan,F,046-2025,1002,1003,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.93-F,SMK,Nautika Kapal Penangkap Ikan,F,046-2025,1007,1009,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.94-F,SMK,Teknika Kapal Niaga,F,046-2025,1014,1016,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.95-F,SMK,Nautika Kapal Niaga,F,046-2025,1022,1024,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.96-F,SMK,Bisnis Digital,F,046-2025,1027,1028,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.97-F,SMK,Bisnis Ritel,F,046-2025,1032,1033,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.98-F,SMK,Manajemen Perkantoran,F,046-2025,1037,1037,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.99-F,SMK,Manajemen Logistik,F,046-2025,1042,1043,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.100-F,SMK,Layanan Perbankan,F,046-2025,1048,1048,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.101-F,SMK,Layanan Perbankan Syariah,F,046-2025,1053,1054,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.102-F,SMK,Akuntansi,F,046-2025,1058,1059,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.103-F,SMK,Usaha Layanan Wisata,F,046-2025,1063,1064,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.104-F,SMK,Ekowisata,F,046-2025,1069,1070,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.105-F,SMK,Perhotelan,F,046-2025,1072,1072,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.106-F,SMK,Kuliner,F,046-2025,1077,1078,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.107-F,SMK,Tata Kecantikan Kulit Dan Rambut,F,046-2025,1084,1086,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.108-F,SMK,Spa Dan Beauty Therapy,F,046-2025,1090,1090,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.109-F,SMK,Seni Lukis,F,046-2025,1095,1096,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.110-F,SMK,Seni Patung,F,046-2025,1101,1101,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.111-F,SMK,Desain Komunikasi Visual,F,046-2025,1106,1107,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.112-F,SMK,Teknik Grafika,F,046-2025,1110,1112,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.113-F,SMK,Kriya Kreatif Batik Dan Tekstil,F,046-2025,1117,1119,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.114-F,SMK,Kriya Kreatif Kulit Dan Imitasi,F,046-2025,1123,1123,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.115-F,SMK,Kriya Keramik,F,046-2025,1127,1128,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.116-F,SMK,Kriya Kreatif Logam Dan Perhiasan,F,046-2025,1132,1133,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.117-F,SMK,Kriya Kreatif Kayu Dan Rotan,F,046-2025,1136,1137,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.118-F,SMK,Seni Musik,F,046-2025,1141,1141,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.119-F,SMK,Seni Tari,F,046-2025,1145,1145,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.120-F,SMK,Seni Karawitan,F,046-2025,1150,1150,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.121-F,SMK,Seni Pedalangan,F,046-2025,1153,1154,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.122-F,SMK,Seni Teater,F,046-2025,1156,1156,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.123-F,SMK,Tata Artistik Teater,F,046-2025,1160,1160,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.124-F,SMK,Produksi Dan Siaran Program Radio,F,046-2025,1163,1165,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.125-F,SMK,Produksi Dan Siaran Program Televisi,F,046-2025,1169,1170,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.126-F,SMK,Produksi Film,F,046-2025,1173,1174,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.127-F,SMK,Animasi,F,046-2025,1177,1178,passed,unicode_text_whitespace_normalized
+046-2025-III-VI.128-F,SMK,Desain Dan Produksi Busana,F,046-2025,1182,1182,passed,unicode_text_whitespace_normalized
+046-2025-III-VII-F,SMK,"Kreativitas, Inovasi, Dan Kewirausahaan",F,046-2025,1185,1186,passed,unicode_text_whitespace_normalized
+046-2025-III-IX-F,SMK,Praktik Kerja Lapangan,F,046-2025,1189,1190,passed,unicode_text_whitespace_normalized
+046-2025-IV-I-A,Paket,Muatan Pemberdayaan,A,046-2025,1198,1198,passed,unicode_text_whitespace_normalized
+046-2025-IV-I-B,Paket,Muatan Pemberdayaan,B,046-2025,1198,1199,passed,unicode_text_whitespace_normalized
+046-2025-IV-I-C,Paket,Muatan Pemberdayaan,C,046-2025,1199,1200,passed,unicode_text_whitespace_normalized
+046-2025-IV-I-D,Paket,Muatan Pemberdayaan,D,046-2025,1200,1201,passed,unicode_text_whitespace_normalized
+046-2025-IV-I-E,Paket,Muatan Pemberdayaan,E,046-2025,1201,1202,passed,unicode_text_whitespace_normalized
+046-2025-IV-I-F,Paket,Muatan Pemberdayaan,F,046-2025,1202,1203,passed,unicode_text_whitespace_normalized
+046-2025-IV-II-A,Paket,Muatan Keterampilan Robotika,A,046-2025,1207,1207,passed,unicode_text_whitespace_normalized
+046-2025-IV-II-B,Paket,Muatan Keterampilan Robotika,B,046-2025,1207,1208,passed,unicode_text_whitespace_normalized
+046-2025-IV-II-C,Paket,Muatan Keterampilan Robotika,C,046-2025,1208,1209,passed,unicode_text_whitespace_normalized
+046-2025-IV-II-D,Paket,Muatan Keterampilan Robotika,D,046-2025,1209,1209,passed,unicode_text_whitespace_normalized
+046-2025-IV-II-E,Paket,Muatan Keterampilan Robotika,E,046-2025,1209,1210,passed,unicode_text_whitespace_normalized
+046-2025-IV-II-F,Paket,Muatan Keterampilan Robotika,F,046-2025,1210,1211,passed,unicode_text_whitespace_normalized
+046-2025-IV-III-A,Paket,Muatan Keterampilan Pengelolaan Sampah,A,046-2025,1215,1215,passed,unicode_text_whitespace_normalized
+046-2025-IV-III-B,Paket,Muatan Keterampilan Pengelolaan Sampah,B,046-2025,1215,1216,passed,unicode_text_whitespace_normalized
+046-2025-IV-III-C,Paket,Muatan Keterampilan Pengelolaan Sampah,C,046-2025,1216,1217,passed,unicode_text_whitespace_normalized
+046-2025-IV-III-D,Paket,Muatan Keterampilan Pengelolaan Sampah,D,046-2025,1217,1218,passed,unicode_text_whitespace_normalized
+046-2025-IV-III-E,Paket,Muatan Keterampilan Pengelolaan Sampah,E,046-2025,1218,1219,passed,unicode_text_whitespace_normalized
+046-2025-IV-III-F,Paket,Muatan Keterampilan Pengelolaan Sampah,F,046-2025,1219,1219,passed,unicode_text_whitespace_normalized
+046-2025-IV-IV-A,Paket,Muatan Keterampilan Pertanian Terpadu,A,046-2025,1224,1225,passed,unicode_text_whitespace_normalized
+046-2025-IV-IV-B,Paket,Muatan Keterampilan Pertanian Terpadu,B,046-2025,1225,1225,passed,unicode_text_whitespace_normalized
+046-2025-IV-IV-C,Paket,Muatan Keterampilan Pertanian Terpadu,C,046-2025,1225,1226,passed,unicode_text_whitespace_normalized
+046-2025-IV-IV-D,Paket,Muatan Keterampilan Pertanian Terpadu,D,046-2025,1226,1227,passed,unicode_text_whitespace_normalized
+046-2025-IV-IV-E,Paket,Muatan Keterampilan Pertanian Terpadu,E,046-2025,1227,1228,passed,unicode_text_whitespace_normalized
+046-2025-IV-IV-F,Paket,Muatan Keterampilan Pertanian Terpadu,F,046-2025,1228,1229,passed,unicode_text_whitespace_normalized
+046-2025-IV-V-A,Paket,Muatan Keterampilan Barista,A,046-2025,1233,1233,passed,unicode_text_whitespace_normalized
+046-2025-IV-V-B,Paket,Muatan Keterampilan Barista,B,046-2025,1233,1234,passed,unicode_text_whitespace_normalized
+046-2025-IV-V-C,Paket,Muatan Keterampilan Barista,C,046-2025,1234,1235,passed,unicode_text_whitespace_normalized
+046-2025-IV-V-D,Paket,Muatan Keterampilan Barista,D,046-2025,1235,1236,passed,unicode_text_whitespace_normalized
+046-2025-IV-V-E,Paket,Muatan Keterampilan Barista,E,046-2025,1236,1236,passed,unicode_text_whitespace_normalized
+046-2025-IV-V-F,Paket,Muatan Keterampilan Barista,F,046-2025,1236,1237,passed,unicode_text_whitespace_normalized
+046-2025-IV-VI-A,Paket,Muatan Keterampilan Perikanan Tangkap,A,046-2025,1242,1243,passed,unicode_text_whitespace_normalized
+046-2025-IV-VI-B,Paket,Muatan Keterampilan Perikanan Tangkap,B,046-2025,1243,1243,passed,unicode_text_whitespace_normalized
+046-2025-IV-VI-C,Paket,Muatan Keterampilan Perikanan Tangkap,C,046-2025,1243,1244,passed,unicode_text_whitespace_normalized
+046-2025-IV-VI-D,Paket,Muatan Keterampilan Perikanan Tangkap,D,046-2025,1244,1244,passed,unicode_text_whitespace_normalized
+046-2025-IV-VI-E,Paket,Muatan Keterampilan Perikanan Tangkap,E,046-2025,1244,1245,passed,unicode_text_whitespace_normalized
+046-2025-IV-VI-F,Paket,Muatan Keterampilan Perikanan Tangkap,F,046-2025,1245,1246,passed,unicode_text_whitespace_normalized
+046-2025-IV-VII-A,Paket,Muatan Keterampilan Tata Boga,A,046-2025,1250,1250,passed,unicode_text_whitespace_normalized
+046-2025-IV-VII-B,Paket,Muatan Keterampilan Tata Boga,B,046-2025,1250,1251,passed,unicode_text_whitespace_normalized
+046-2025-IV-VII-C,Paket,Muatan Keterampilan Tata Boga,C,046-2025,1251,1252,passed,unicode_text_whitespace_normalized
+046-2025-IV-VII-D,Paket,Muatan Keterampilan Tata Boga,D,046-2025,1252,1252,passed,unicode_text_whitespace_normalized
+046-2025-IV-VII-E,Paket,Muatan Keterampilan Tata Boga,E,046-2025,1252,1253,passed,unicode_text_whitespace_normalized
+046-2025-IV-VII-F,Paket,Muatan Keterampilan Tata Boga,F,046-2025,1253,1254,passed,unicode_text_whitespace_normalized
+046-2025-IV-VIII-A,Paket,Muatan Keterampilan Tata Busana,A,046-2025,1258,1258,passed,unicode_text_whitespace_normalized
+046-2025-IV-VIII-B,Paket,Muatan Keterampilan Tata Busana,B,046-2025,1258,1259,passed,unicode_text_whitespace_normalized
+046-2025-IV-VIII-C,Paket,Muatan Keterampilan Tata Busana,C,046-2025,1259,1260,passed,unicode_text_whitespace_normalized
+046-2025-IV-VIII-D,Paket,Muatan Keterampilan Tata Busana,D,046-2025,1260,1260,passed,unicode_text_whitespace_normalized
+046-2025-IV-VIII-E,Paket,Muatan Keterampilan Tata Busana,E,046-2025,1260,1261,passed,unicode_text_whitespace_normalized
+046-2025-IV-VIII-F,Paket,Muatan Keterampilan Tata Busana,F,046-2025,1261,1262,passed,unicode_text_whitespace_normalized
+046-2025-IV-IX-A,Paket,Muatan Keterampilan Komputer Aplikasi Perkantoran,A,046-2025,1265,1266,passed,unicode_text_whitespace_normalized
+046-2025-IV-IX-B,Paket,Muatan Keterampilan Komputer Aplikasi Perkantoran,B,046-2025,1266,1267,passed,unicode_text_whitespace_normalized
+046-2025-IV-IX-C,Paket,Muatan Keterampilan Komputer Aplikasi Perkantoran,C,046-2025,1267,1267,passed,unicode_text_whitespace_normalized
+046-2025-IV-IX-D,Paket,Muatan Keterampilan Komputer Aplikasi Perkantoran,D,046-2025,1267,1268,passed,unicode_text_whitespace_normalized
+046-2025-IV-IX-E,Paket,Muatan Keterampilan Komputer Aplikasi Perkantoran,E,046-2025,1268,1269,passed,unicode_text_whitespace_normalized
+046-2025-IV-IX-F,Paket,Muatan Keterampilan Komputer Aplikasi Perkantoran,F,046-2025,1269,1270,passed,unicode_text_whitespace_normalized
+046-2025-IV-X-A,Paket,Muatan Keterampilan Kreator Konten,A,046-2025,1274,1275,passed,unicode_text_whitespace_normalized
+046-2025-IV-X-B,Paket,Muatan Keterampilan Kreator Konten,B,046-2025,1275,1276,passed,unicode_text_whitespace_normalized
+046-2025-IV-X-C,Paket,Muatan Keterampilan Kreator Konten,C,046-2025,1276,1277,passed,unicode_text_whitespace_normalized
+046-2025-IV-X-D,Paket,Muatan Keterampilan Kreator Konten,D,046-2025,1277,1278,passed,unicode_text_whitespace_normalized
+046-2025-IV-X-E,Paket,Muatan Keterampilan Kreator Konten,E,046-2025,1278,1278,passed,unicode_text_whitespace_normalized
+046-2025-IV-X-F,Paket,Muatan Keterampilan Kreator Konten,F,046-2025,1278,1279,passed,unicode_text_whitespace_normalized
+046-2025-IV-XI-C,Paket,Muatan Keterampilan Koding Dan Kecerdasan Artifisial,C,046-2025,1283,1284,passed,unicode_text_whitespace_normalized
+046-2025-IV-XI-D,Paket,Muatan Keterampilan Koding Dan Kecerdasan Artifisial,D,046-2025,1284,1285,passed,unicode_text_whitespace_normalized
+046-2025-IV-XI-E,Paket,Muatan Keterampilan Koding Dan Kecerdasan Artifisial,E,046-2025,1285,1286,passed,unicode_text_whitespace_normalized
+046-2025-IV-XI-F,Paket,Muatan Keterampilan Koding Dan Kecerdasan Artifisial,F,046-2025,1286,1287,passed,unicode_text_whitespace_normalized
+046-2025-V-II-A,Khusus,Pendidikan Khusus Pendidikan Pancasila,A,046-2025,1337,1338,passed,unicode_text_whitespace_normalized
+046-2025-V-II-B,Khusus,Pendidikan Khusus Pendidikan Pancasila,B,046-2025,1338,1339,passed,unicode_text_whitespace_normalized
+046-2025-V-II-C,Khusus,Pendidikan Khusus Pendidikan Pancasila,C,046-2025,1339,1340,passed,unicode_text_whitespace_normalized
+046-2025-V-II-D,Khusus,Pendidikan Khusus Pendidikan Pancasila,D,046-2025,1340,1341,passed,unicode_text_whitespace_normalized
+046-2025-V-II-E,Khusus,Pendidikan Khusus Pendidikan Pancasila,E,046-2025,1341,1342,passed,unicode_text_whitespace_normalized
+046-2025-V-II-F,Khusus,Pendidikan Khusus Pendidikan Pancasila,F,046-2025,1342,1343,passed,unicode_text_whitespace_normalized
+046-2025-V-III-A,Khusus,Pendidikan Khusus Bahasa Indonesia,A,046-2025,1349,1350,passed,unicode_text_whitespace_normalized
+046-2025-V-III-B,Khusus,Pendidikan Khusus Bahasa Indonesia,B,046-2025,1350,1351,passed,unicode_text_whitespace_normalized
+046-2025-V-III-C,Khusus,Pendidikan Khusus Bahasa Indonesia,C,046-2025,1351,1351,passed,unicode_text_whitespace_normalized
+046-2025-V-III-D,Khusus,Pendidikan Khusus Bahasa Indonesia,D,046-2025,1351,1352,passed,unicode_text_whitespace_normalized
+046-2025-V-III-E,Khusus,Pendidikan Khusus Bahasa Indonesia,E,046-2025,1352,1353,passed,unicode_text_whitespace_normalized
+046-2025-V-III-F,Khusus,Pendidikan Khusus Bahasa Indonesia,F,046-2025,1353,1354,passed,unicode_text_whitespace_normalized
+046-2025-V-IV-A,Khusus,Pendidikan Khusus Matematika,A,046-2025,1358,1359,passed,unicode_text_whitespace_normalized
+046-2025-V-IV-B,Khusus,Pendidikan Khusus Matematika,B,046-2025,1359,1360,passed,unicode_text_whitespace_normalized
+046-2025-V-IV-C,Khusus,Pendidikan Khusus Matematika,C,046-2025,1360,1361,passed,unicode_text_whitespace_normalized
+046-2025-V-IV-D,Khusus,Pendidikan Khusus Matematika,D,046-2025,1361,1362,passed,unicode_text_whitespace_normalized
+046-2025-V-IV-E,Khusus,Pendidikan Khusus Matematika,E,046-2025,1362,1363,passed,unicode_text_whitespace_normalized
+046-2025-V-IV-F,Khusus,Pendidikan Khusus Matematika,F,046-2025,1363,1364,passed,unicode_text_whitespace_normalized
+046-2025-V-V-B,Khusus,Pendidikan Khusus Bahasa Inggris,B,046-2025,1367,1368,passed,unicode_text_whitespace_normalized
+046-2025-V-V-C,Khusus,Pendidikan Khusus Bahasa Inggris,C,046-2025,1368,1369,passed,unicode_text_whitespace_normalized
+046-2025-V-V-D,Khusus,Pendidikan Khusus Bahasa Inggris,D,046-2025,1369,1370,passed,unicode_text_whitespace_normalized
+046-2025-V-V-E,Khusus,Pendidikan Khusus Bahasa Inggris,E,046-2025,1370,1372,passed,unicode_text_whitespace_normalized
+046-2025-V-V-F,Khusus,Pendidikan Khusus Bahasa Inggris,F,046-2025,1372,1373,passed,unicode_text_whitespace_normalized
+046-2025-V-VI-B,Khusus,Pendidikan Khusus Ilmu Pengetahuan Alam Dan Sosial,B,046-2025,1377,1378,passed,unicode_text_whitespace_normalized
+046-2025-V-VI-C,Khusus,Pendidikan Khusus Ilmu Pengetahuan Alam Dan Sosial,C,046-2025,1378,1379,passed,unicode_text_whitespace_normalized
+046-2025-V-VII-D,Khusus,Pendidikan Khusus Ilmu Pengetahuan Alam,D,046-2025,1384,1385,passed,unicode_text_whitespace_normalized
+046-2025-V-VII-E,Khusus,Pendidikan Khusus Ilmu Pengetahuan Alam,E,046-2025,1385,1387,passed,unicode_text_whitespace_normalized
+046-2025-V-VII-F,Khusus,Pendidikan Khusus Ilmu Pengetahuan Alam,F,046-2025,1387,1389,passed,unicode_text_whitespace_normalized
+046-2025-V-VIII-D,Khusus,Pendidikan Khusus Ilmu Pengetahuan Sosial,D,046-2025,1393,1395,passed,unicode_text_whitespace_normalized
+046-2025-V-VIII-E,Khusus,Pendidikan Khusus Ilmu Pengetahuan Sosial,E,046-2025,1395,1397,passed,unicode_text_whitespace_normalized
+046-2025-V-VIII-F,Khusus,Pendidikan Khusus Ilmu Pengetahuan Sosial,F,046-2025,1397,1399,passed,unicode_text_whitespace_normalized
+046-2025-V-IX.1-A,Khusus,Pendidikan Khusus Seni Musik,A,046-2025,1403,1404,passed,unicode_text_whitespace_normalized
+046-2025-V-IX.1-B,Khusus,Pendidikan Khusus Seni Musik,B,046-2025,1404,1405,passed,unicode_text_whitespace_normalized
+046-2025-V-IX.1-C,Khusus,Pendidikan Khusus Seni Musik,C,046-2025,1405,1406,passed,unicode_text_whitespace_normalized
+046-2025-V-IX.1-D,Khusus,Pendidikan Khusus Seni Musik,D,046-2025,1406,1407,passed,unicode_text_whitespace_normalized
+046-2025-V-IX.1-E,Khusus,Pendidikan Khusus Seni Musik,E,046-2025,1407,1408,passed,unicode_text_whitespace_normalized
+046-2025-V-IX.1-F,Khusus,Pendidikan Khusus Seni Musik,F,046-2025,1408,1410,passed,unicode_text_whitespace_normalized
+046-2025-V-IX.2-A,Khusus,Pendidikan Khusus Seni Rupa,A,046-2025,1415,1416,passed,unicode_text_whitespace_normalized
+046-2025-V-IX.2-B,Khusus,Pendidikan Khusus Seni Rupa,B,046-2025,1416,1417,passed,unicode_text_whitespace_normalized
+046-2025-V-IX.2-C,Khusus,Pendidikan Khusus Seni Rupa,C,046-2025,1417,1418,passed,unicode_text_whitespace_normalized
+046-2025-V-IX.2-D,Khusus,Pendidikan Khusus Seni Rupa,D,046-2025,1418,1419,passed,unicode_text_whitespace_normalized
+046-2025-V-IX.2-E,Khusus,Pendidikan Khusus Seni Rupa,E,046-2025,1419,1420,passed,unicode_text_whitespace_normalized
+046-2025-V-IX.2-F,Khusus,Pendidikan Khusus Seni Rupa,F,046-2025,1420,1421,passed,unicode_text_whitespace_normalized
+046-2025-V-IX.3-A,Khusus,Pendidikan Khusus Seni Tari,A,046-2025,1426,1426,passed,unicode_text_whitespace_normalized
+046-2025-V-IX.3-B,Khusus,Pendidikan Khusus Seni Tari,B,046-2025,1426,1427,passed,unicode_text_whitespace_normalized
+046-2025-V-IX.3-C,Khusus,Pendidikan Khusus Seni Tari,C,046-2025,1427,1428,passed,unicode_text_whitespace_normalized
+046-2025-V-IX.3-D,Khusus,Pendidikan Khusus Seni Tari,D,046-2025,1428,1429,passed,unicode_text_whitespace_normalized
+046-2025-V-IX.3-E,Khusus,Pendidikan Khusus Seni Tari,E,046-2025,1429,1430,passed,unicode_text_whitespace_normalized
+046-2025-V-IX.3-F,Khusus,Pendidikan Khusus Seni Tari,F,046-2025,1430,1430,passed,unicode_text_whitespace_normalized
+046-2025-V-IX.4-A,Khusus,Pendidikan Khusus Seni Teater,A,046-2025,1434,1435,passed,unicode_text_whitespace_normalized
+046-2025-V-IX.4-B,Khusus,Pendidikan Khusus Seni Teater,B,046-2025,1435,1436,passed,unicode_text_whitespace_normalized
+046-2025-V-IX.4-C,Khusus,Pendidikan Khusus Seni Teater,C,046-2025,1436,1436,passed,unicode_text_whitespace_normalized
+046-2025-V-IX.4-D,Khusus,Pendidikan Khusus Seni Teater,D,046-2025,1436,1437,passed,unicode_text_whitespace_normalized
+046-2025-V-IX.4-E,Khusus,Pendidikan Khusus Seni Teater,E,046-2025,1437,1438,passed,unicode_text_whitespace_normalized
+046-2025-V-IX.4-F,Khusus,Pendidikan Khusus Seni Teater,F,046-2025,1438,1438,passed,unicode_text_whitespace_normalized
+046-2025-V-X-A,Khusus,"Pendidikan Khusus Pendidikan Jasmani, Olahraga, Dan Kesehatan",A,046-2025,1444,1445,passed,unicode_text_whitespace_normalized
+046-2025-V-X-B,Khusus,"Pendidikan Khusus Pendidikan Jasmani, Olahraga, Dan Kesehatan",B,046-2025,1445,1446,passed,unicode_text_whitespace_normalized
+046-2025-V-X-C,Khusus,"Pendidikan Khusus Pendidikan Jasmani, Olahraga, Dan Kesehatan",C,046-2025,1446,1447,passed,unicode_text_whitespace_normalized
+046-2025-V-X-D,Khusus,"Pendidikan Khusus Pendidikan Jasmani, Olahraga, Dan Kesehatan",D,046-2025,1447,1448,passed,unicode_text_whitespace_normalized
+046-2025-V-X-E,Khusus,"Pendidikan Khusus Pendidikan Jasmani, Olahraga, Dan Kesehatan",E,046-2025,1448,1449,passed,unicode_text_whitespace_normalized
+046-2025-V-X-F,Khusus,"Pendidikan Khusus Pendidikan Jasmani, Olahraga, Dan Kesehatan",F,046-2025,1449,1451,passed,unicode_text_whitespace_normalized
+046-2025-V-XI-D,Khusus,Pendidikan Khusus Keterampilan Perbengkelan Sepeda Motor,D,046-2025,1453,1453,passed,unicode_text_whitespace_normalized
+046-2025-V-XI-E,Khusus,Pendidikan Khusus Keterampilan Perbengkelan Sepeda Motor,E,046-2025,1453,1454,passed,unicode_text_whitespace_normalized
+046-2025-V-XI-F,Khusus,Pendidikan Khusus Keterampilan Perbengkelan Sepeda Motor,F,046-2025,1454,1455,passed,unicode_text_whitespace_normalized
+046-2025-V-XII-D,Khusus,Pendidikan Khusus Keterampilan Seni Membatik,D,046-2025,1458,1459,passed,unicode_text_whitespace_normalized
+046-2025-V-XII-E,Khusus,Pendidikan Khusus Keterampilan Seni Membatik,E,046-2025,1459,1461,passed,unicode_text_whitespace_normalized
+046-2025-V-XII-F,Khusus,Pendidikan Khusus Keterampilan Seni Membatik,F,046-2025,1461,1463,passed,unicode_text_whitespace_normalized
+046-2025-V-XIII-D,Khusus,Pendidikan Khusus Keterampilan Tata Gerha,D,046-2025,1466,1467,passed,unicode_text_whitespace_normalized
+046-2025-V-XIII-E,Khusus,Pendidikan Khusus Keterampilan Tata Gerha,E,046-2025,1467,1468,passed,unicode_text_whitespace_normalized
+046-2025-V-XIII-F,Khusus,Pendidikan Khusus Keterampilan Tata Gerha,F,046-2025,1468,1469,passed,unicode_text_whitespace_normalized
+046-2025-V-XIV-D,Khusus,Pendidikan Khusus Keterampilan Pijat (Massage),D,046-2025,1473,1474,passed,unicode_text_whitespace_normalized
+046-2025-V-XIV-E,Khusus,Pendidikan Khusus Keterampilan Pijat (Massage),E,046-2025,1474,1476,passed,unicode_text_whitespace_normalized
+046-2025-V-XIV-F,Khusus,Pendidikan Khusus Keterampilan Pijat (Massage),F,046-2025,1476,1477,passed,unicode_text_whitespace_normalized
+046-2025-V-XV-D,Khusus,Pendidikan Khusus Keterampilan Budi Daya Peternakan Unggas,D,046-2025,1480,1482,passed,unicode_text_whitespace_normalized
+046-2025-V-XV-E,Khusus,Pendidikan Khusus Keterampilan Budi Daya Peternakan Unggas,E,046-2025,1482,1484,passed,unicode_text_whitespace_normalized
+046-2025-V-XV-F,Khusus,Pendidikan Khusus Keterampilan Budi Daya Peternakan Unggas,F,046-2025,1484,1486,passed,unicode_text_whitespace_normalized
+046-2025-V-XVI-D,Khusus,Pendidikan Khusus Keterampilan Cetak Sablon,D,046-2025,1489,1490,passed,unicode_text_whitespace_normalized
+046-2025-V-XVI-E,Khusus,Pendidikan Khusus Keterampilan Cetak Sablon,E,046-2025,1490,1491,passed,unicode_text_whitespace_normalized
+046-2025-V-XVI-F,Khusus,Pendidikan Khusus Keterampilan Cetak Sablon,F,046-2025,1491,1492,passed,unicode_text_whitespace_normalized
+046-2025-V-XVII-D,Khusus,Pendidikan Khusus Keterampilan Budi Daya Perikanan,D,046-2025,1495,1496,passed,unicode_text_whitespace_normalized
+046-2025-V-XVII-E,Khusus,Pendidikan Khusus Keterampilan Budi Daya Perikanan,E,046-2025,1496,1497,passed,unicode_text_whitespace_normalized
+046-2025-V-XVII-F,Khusus,Pendidikan Khusus Keterampilan Budi Daya Perikanan,F,046-2025,1497,1497,passed,unicode_text_whitespace_normalized
+046-2025-V-XVIII-D,Khusus,Pendidikan Khusus Keterampilan Fotografi,D,046-2025,1501,1502,passed,unicode_text_whitespace_normalized
+046-2025-V-XVIII-E,Khusus,Pendidikan Khusus Keterampilan Fotografi,E,046-2025,1502,1502,passed,unicode_text_whitespace_normalized
+046-2025-V-XVIII-F,Khusus,Pendidikan Khusus Keterampilan Fotografi,F,046-2025,1502,1503,passed,unicode_text_whitespace_normalized
+046-2025-V-XIX-D,Khusus,Pendidikan Khusus Keterampilan Teknologi Informasi Dan Komunikasi,D,046-2025,1508,1509,passed,unicode_text_whitespace_normalized
+046-2025-V-XIX-E,Khusus,Pendidikan Khusus Keterampilan Teknologi Informasi Dan Komunikasi,E,046-2025,1509,1509,passed,unicode_text_whitespace_normalized
+046-2025-V-XIX-F,Khusus,Pendidikan Khusus Keterampilan Teknologi Informasi Dan Komunikasi,F,046-2025,1509,1510,passed,unicode_text_whitespace_normalized
+046-2025-V-XX-D,Khusus,Pendidikan Khusus Keterampilan Tata Busana,D,046-2025,1514,1515,passed,unicode_text_whitespace_normalized
+046-2025-V-XX-E,Khusus,Pendidikan Khusus Keterampilan Tata Busana,E,046-2025,1515,1516,passed,unicode_text_whitespace_normalized
+046-2025-V-XX-F,Khusus,Pendidikan Khusus Keterampilan Tata Busana,F,046-2025,1516,1517,passed,unicode_text_whitespace_normalized
+046-2025-V-XXI-D,Khusus,Pendidikan Khusus Keterampilan Tata Boga,D,046-2025,1521,1522,passed,unicode_text_whitespace_normalized
+046-2025-V-XXI-E,Khusus,Pendidikan Khusus Keterampilan Tata Boga,E,046-2025,1522,1523,passed,unicode_text_whitespace_normalized
+046-2025-V-XXI-F,Khusus,Pendidikan Khusus Keterampilan Tata Boga,F,046-2025,1523,1523,passed,unicode_text_whitespace_normalized
+046-2025-V-XXII-D,Khusus,Pendidikan Khusus Keterampilan Budi Daya Tanaman Hortikultura,D,046-2025,1528,1529,passed,unicode_text_whitespace_normalized
+046-2025-V-XXII-E,Khusus,Pendidikan Khusus Keterampilan Budi Daya Tanaman Hortikultura,E,046-2025,1529,1530,passed,unicode_text_whitespace_normalized
+046-2025-V-XXII-F,Khusus,Pendidikan Khusus Keterampilan Budi Daya Tanaman Hortikultura,F,046-2025,1530,1531,passed,unicode_text_whitespace_normalized
+046-2025-V-XXIII-D,Khusus,Pendidikan Khusus Keterampilan Tata Kecantikan,D,046-2025,1535,1536,passed,unicode_text_whitespace_normalized
+046-2025-V-XXIII-E,Khusus,Pendidikan Khusus Keterampilan Tata Kecantikan,E,046-2025,1536,1537,passed,unicode_text_whitespace_normalized
+046-2025-V-XXIII-F,Khusus,Pendidikan Khusus Keterampilan Tata Kecantikan,F,046-2025,1537,1538,passed,unicode_text_whitespace_normalized
+046-2025-V-XXIV-D,Khusus,Pendidikan Khusus Keterampilan Suvenir,D,046-2025,1542,1544,passed,unicode_text_whitespace_normalized
+046-2025-V-XXIV-E,Khusus,Pendidikan Khusus Keterampilan Suvenir,E,046-2025,1544,1545,passed,unicode_text_whitespace_normalized
+046-2025-V-XXIV-F,Khusus,Pendidikan Khusus Keterampilan Suvenir,F,046-2025,1545,1547,passed,unicode_text_whitespace_normalized
+046-2025-V-XXV-D,Khusus,Pendidikan Khusus Keterampilan Elektronika Alat Rumah Tangga,D,046-2025,1551,1551,passed,unicode_text_whitespace_normalized
+046-2025-V-XXV-E,Khusus,Pendidikan Khusus Keterampilan Elektronika Alat Rumah Tangga,E,046-2025,1551,1553,passed,unicode_text_whitespace_normalized
+046-2025-V-XXV-F,Khusus,Pendidikan Khusus Keterampilan Elektronika Alat Rumah Tangga,F,046-2025,1553,1553,passed,unicode_text_whitespace_normalized
+046-2025-V-XXVI-D,Khusus,Pendidikan Khusus Keterampilan Seni Tari,D,046-2025,1557,1559,passed,unicode_text_whitespace_normalized
+046-2025-V-XXVI-E,Khusus,Pendidikan Khusus Keterampilan Seni Tari,E,046-2025,1559,1560,passed,unicode_text_whitespace_normalized
+046-2025-V-XXVI-F,Khusus,Pendidikan Khusus Keterampilan Seni Tari,F,046-2025,1560,1561,passed,unicode_text_whitespace_normalized
+046-2025-V-XXVII-D,Khusus,Pendidikan Khusus Keterampilan Desain Grafis,D,046-2025,1565,1567,passed,unicode_text_whitespace_normalized
+046-2025-V-XXVII-E,Khusus,Pendidikan Khusus Keterampilan Desain Grafis,E,046-2025,1567,1568,passed,unicode_text_whitespace_normalized
+046-2025-V-XXVII-F,Khusus,Pendidikan Khusus Keterampilan Desain Grafis,F,046-2025,1568,1570,passed,unicode_text_whitespace_normalized
+046-2025-V-XXVIII-D,Khusus,Pendidikan Khusus Keterampilan Penyiaran Radio,D,046-2025,1573,1574,passed,unicode_text_whitespace_normalized
+046-2025-V-XXVIII-E,Khusus,Pendidikan Khusus Keterampilan Penyiaran Radio,E,046-2025,1574,1575,passed,unicode_text_whitespace_normalized
+046-2025-V-XXVIII-F,Khusus,Pendidikan Khusus Keterampilan Penyiaran Radio,F,046-2025,1575,1575,passed,unicode_text_whitespace_normalized
+046-2025-V-XXIX-D,Khusus,Pendidikan Khusus Keterampilan Seni Lukis,D,046-2025,1580,1581,passed,unicode_text_whitespace_normalized
+046-2025-V-XXIX-E,Khusus,Pendidikan Khusus Keterampilan Seni Lukis,E,046-2025,1581,1582,passed,unicode_text_whitespace_normalized
+046-2025-V-XXIX-F,Khusus,Pendidikan Khusus Keterampilan Seni Lukis,F,046-2025,1582,1583,passed,unicode_text_whitespace_normalized
+046-2025-V-XXX-D,Khusus,Pendidikan Khusus Keterampilan Seni Musik,D,046-2025,1588,1589,passed,unicode_text_whitespace_normalized
+046-2025-V-XXX-E,Khusus,Pendidikan Khusus Keterampilan Seni Musik,E,046-2025,1589,1590,passed,unicode_text_whitespace_normalized
+046-2025-V-XXX-F,Khusus,Pendidikan Khusus Keterampilan Seni Musik,F,046-2025,1590,1591,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXI-D,Khusus,Pendidikan Khusus Keterampilan Koding Dan Kecerdasan Artifisial,D,046-2025,1595,1596,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXI-E,Khusus,Pendidikan Khusus Keterampilan Koding Dan Kecerdasan Artifisial,E,046-2025,1596,1597,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXI-F,Khusus,Pendidikan Khusus Keterampilan Koding Dan Kecerdasan Artifisial,F,046-2025,1597,1598,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXII.1-Fondasi,Khusus,"Fase Fondasi Program Kebutuhan Khusus: Pengembangan Orientasi, Mobilitas, Sosial, Dan Komunikasi (POMSK) Untuk Murid Dengan Hambatan Penglihatan/Tunanetra",Fondasi,046-2025,1602,1602,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXII.2-Fondasi,Khusus,"Fase Fondasi Program Kebutuhan Khusus Pengembangan Komunikasi, Persepsi Bunyi, Dan Irama (PKPBI)",Fondasi,046-2025,1605,1606,passed,unicode_text_whitespace_normalized
+046-2025-V-XXII.3-Fondasi,Khusus,Fase Fondasi Program Kebutuhan Khusus Pengembangan Diri Untuk Murid Berkebutuhan Khusus Hambatan Intelektual/Tunagrahita,Fondasi,046-2025,1608,1609,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXII.4-Fondasi,Khusus,Fase Fondasi Program Kebutuhan Khusus Pengembangan Diri Dan Gerak Untuk Murid Berkebutuhan Khusus Dengan Hambatan Fisik/Tunadaksa,Fondasi,046-2025,1612,1612,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXII.5-Fondasi,Khusus,"Fase Fondasi Program Kebutuhan Khusus Pengembangan Interaksi Sosial, Komunikasi, Dan Perilaku Murid Berkebutuhan Khusus Dengan Autisme",Fondasi,046-2025,1616,1616,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXIII.1-A,Khusus,"Program Kebutuhan Khusus Pengembangan Orientasi, Mobilitas, Sosial Dan Komunikasi (Pomsk) Untuk Murid Dengan Hambatan Penglihatan/Tunanetra",A,046-2025,1621,1622,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXIII.1-B,Khusus,"Program Kebutuhan Khusus Pengembangan Orientasi, Mobilitas, Sosial Dan Komunikasi (Pomsk) Untuk Murid Dengan Hambatan Penglihatan/Tunanetra",B,046-2025,1622,1624,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXIII.1-C,Khusus,"Program Kebutuhan Khusus Pengembangan Orientasi, Mobilitas, Sosial Dan Komunikasi (Pomsk) Untuk Murid Dengan Hambatan Penglihatan/Tunanetra",C,046-2025,1624,1626,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXIII.1-D,Khusus,"Program Kebutuhan Khusus Pengembangan Orientasi, Mobilitas, Sosial Dan Komunikasi (Pomsk) Untuk Murid Dengan Hambatan Penglihatan/Tunanetra",D,046-2025,1626,1629,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXIII.1-E,Khusus,"Program Kebutuhan Khusus Pengembangan Orientasi, Mobilitas, Sosial Dan Komunikasi (Pomsk) Untuk Murid Dengan Hambatan Penglihatan/Tunanetra",E,046-2025,1629,1630,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXIII.1-F,Khusus,"Program Kebutuhan Khusus Pengembangan Orientasi, Mobilitas, Sosial Dan Komunikasi (Pomsk) Untuk Murid Dengan Hambatan Penglihatan/Tunanetra",F,046-2025,1630,1631,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXIII.2-A,Khusus,"Program Kebutuhan Khusus Pengembangan Komunikasi, Persepsi Bunyi, Dan Irama (PKPBI)",A,046-2025,1636,1638,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXIII.2-B,Khusus,"Program Kebutuhan Khusus Pengembangan Komunikasi, Persepsi Bunyi, Dan Irama (PKPBI)",B,046-2025,1638,1641,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXIII.2-C,Khusus,"Program Kebutuhan Khusus Pengembangan Komunikasi, Persepsi Bunyi, Dan Irama (PKPBI)",C,046-2025,1641,1643,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXIII.2-D,Khusus,"Program Kebutuhan Khusus Pengembangan Komunikasi, Persepsi Bunyi, Dan Irama (PKPBI)",D,046-2025,1643,1646,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXIII.2-E,Khusus,"Program Kebutuhan Khusus Pengembangan Komunikasi, Persepsi Bunyi, Dan Irama (PKPBI)",E,046-2025,1646,1648,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXIII.2-F,Khusus,"Program Kebutuhan Khusus Pengembangan Komunikasi, Persepsi Bunyi, Dan Irama (PKPBI)",F,046-2025,1648,1650,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXIII.3-A,Khusus,Program Kebutuhan Khusus Pengembangan Diri Untuk Murid Berkebutuhan Khusus Hambatan Intelektual/Tunagrahita,A,046-2025,1656,1657,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXIII.3-B,Khusus,Program Kebutuhan Khusus Pengembangan Diri Untuk Murid Berkebutuhan Khusus Hambatan Intelektual/Tunagrahita,B,046-2025,1657,1658,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXIII.3-C,Khusus,Program Kebutuhan Khusus Pengembangan Diri Untuk Murid Berkebutuhan Khusus Hambatan Intelektual/Tunagrahita,C,046-2025,1658,1659,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXIII.3-D,Khusus,Program Kebutuhan Khusus Pengembangan Diri Untuk Murid Berkebutuhan Khusus Hambatan Intelektual/Tunagrahita,D,046-2025,1659,1661,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXIII.3-E,Khusus,Program Kebutuhan Khusus Pengembangan Diri Untuk Murid Berkebutuhan Khusus Hambatan Intelektual/Tunagrahita,E,046-2025,1661,1662,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXIII.3-F,Khusus,Program Kebutuhan Khusus Pengembangan Diri Untuk Murid Berkebutuhan Khusus Hambatan Intelektual/Tunagrahita,F,046-2025,1662,1664,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXIII.4-A,Khusus,Program Kebutuhan Khusus Pengembangan Diri Dan Gerak Untuk Murid Berkebutuhan Khusus Dengan Hambatan Fisik/Tunadaksa,A,046-2025,1669,1670,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXIII.4-B,Khusus,Program Kebutuhan Khusus Pengembangan Diri Dan Gerak Untuk Murid Berkebutuhan Khusus Dengan Hambatan Fisik/Tunadaksa,B,046-2025,1670,1672,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXIII.4-C,Khusus,Program Kebutuhan Khusus Pengembangan Diri Dan Gerak Untuk Murid Berkebutuhan Khusus Dengan Hambatan Fisik/Tunadaksa,C,046-2025,1672,1674,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXIII.4-D,Khusus,Program Kebutuhan Khusus Pengembangan Diri Dan Gerak Untuk Murid Berkebutuhan Khusus Dengan Hambatan Fisik/Tunadaksa,D,046-2025,1674,1676,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXIII.4-E,Khusus,Program Kebutuhan Khusus Pengembangan Diri Dan Gerak Untuk Murid Berkebutuhan Khusus Dengan Hambatan Fisik/Tunadaksa,E,046-2025,1676,1677,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXIII.4-F,Khusus,Program Kebutuhan Khusus Pengembangan Diri Dan Gerak Untuk Murid Berkebutuhan Khusus Dengan Hambatan Fisik/Tunadaksa,F,046-2025,1677,1678,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXIII.5-A,Khusus,"Program Kebutuhan Khusus Pengembangan Interaksi Sosial, Komunikasi, Dan Perilaku Peserta Didik Berkebutuhan Khusus Dengan Autisme",A,046-2025,1684,1685,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXIII.5-B,Khusus,"Program Kebutuhan Khusus Pengembangan Interaksi Sosial, Komunikasi, Dan Perilaku Peserta Didik Berkebutuhan Khusus Dengan Autisme",B,046-2025,1685,1687,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXIII.5-C,Khusus,"Program Kebutuhan Khusus Pengembangan Interaksi Sosial, Komunikasi, Dan Perilaku Peserta Didik Berkebutuhan Khusus Dengan Autisme",C,046-2025,1687,1688,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXIII.5-D,Khusus,"Program Kebutuhan Khusus Pengembangan Interaksi Sosial, Komunikasi, Dan Perilaku Peserta Didik Berkebutuhan Khusus Dengan Autisme",D,046-2025,1688,1689,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXIII.5-E,Khusus,"Program Kebutuhan Khusus Pengembangan Interaksi Sosial, Komunikasi, Dan Perilaku Peserta Didik Berkebutuhan Khusus Dengan Autisme",E,046-2025,1689,1690,passed,unicode_text_whitespace_normalized
+046-2025-V-XXXIII.5-F,Khusus,"Program Kebutuhan Khusus Pengembangan Interaksi Sosial, Komunikasi, Dan Perilaku Peserta Didik Berkebutuhan Khusus Dengan Autisme",F,046-2025,1690,1691,passed,unicode_text_whitespace_normalized
+020-2026-I-1.1-A,Umum,Pendidikan Agama Islam Dan Budi Pekerti,A,020-2026,6,7,not_verified,tesseract_ocr
+020-2026-I-1.1-B,Umum,Pendidikan Agama Islam Dan Budi Pekerti,B,020-2026,7,7,not_verified,tesseract_ocr
+020-2026-I-1.1-C,Umum,Pendidikan Agama Islam Dan Budi Pekerti,C,020-2026,7,8,not_verified,tesseract_ocr
+020-2026-I-1.1-D,Umum,Pendidikan Agama Islam Dan Budi Pekerti,D,020-2026,8,8,not_verified,tesseract_ocr
+020-2026-I-1.1-E,Umum,Pendidikan Agama Islam Dan Budi Pekerti,E,020-2026,8,8,not_verified,tesseract_ocr
+020-2026-I-1.1-F,Umum,Pendidikan Agama Islam Dan Budi Pekerti,F,020-2026,8,9,not_verified,tesseract_ocr
+020-2026-I-1.2-A,Umum,Pendidikan Agama Kristen Dan Budi Pekerti,A,020-2026,12,13,not_verified,tesseract_ocr
+020-2026-I-1.2-B,Umum,Pendidikan Agama Kristen Dan Budi Pekerti,B,020-2026,13,14,not_verified,tesseract_ocr
+020-2026-I-1.2-C,Umum,Pendidikan Agama Kristen Dan Budi Pekerti,C,020-2026,14,14,not_verified,tesseract_ocr
+020-2026-I-1.2-D,Umum,Pendidikan Agama Kristen Dan Budi Pekerti,D,020-2026,14,16,not_verified,tesseract_ocr
+020-2026-I-1.2-E,Umum,Pendidikan Agama Kristen Dan Budi Pekerti,E,020-2026,16,17,not_verified,tesseract_ocr
+020-2026-I-1.2-F,Umum,Pendidikan Agama Kristen Dan Budi Pekerti,F,020-2026,17,18,not_verified,tesseract_ocr
+020-2026-I-1.3-A,Umum,Pendidikan Agama Katolik Dan Budi Pekerti,A,020-2026,20,21,not_verified,tesseract_ocr
+020-2026-I-1.3-B,Umum,Pendidikan Agama Katolik Dan Budi Pekerti,B,020-2026,21,22,not_verified,tesseract_ocr
+020-2026-I-1.3-C,Umum,Pendidikan Agama Katolik Dan Budi Pekerti,C,020-2026,22,23,not_verified,tesseract_ocr
+020-2026-I-1.3-D,Umum,Pendidikan Agama Katolik Dan Budi Pekerti,D,020-2026,23,24,not_verified,tesseract_ocr
+020-2026-I-1.3-E,Umum,Pendidikan Agama Katolik Dan Budi Pekerti,E,020-2026,24,25,not_verified,tesseract_ocr
+020-2026-I-1.3-F,Umum,Pendidikan Agama Katolik Dan Budi Pekerti,F,020-2026,25,25,not_verified,tesseract_ocr
+020-2026-I-1.4-A,Umum,Pendidikan Agama Hindu Dan Budi Pekerti,A,020-2026,29,29,not_verified,tesseract_ocr
+020-2026-I-1.4-B,Umum,Pendidikan Agama Hindu Dan Budi Pekerti,B,020-2026,29,29,not_verified,tesseract_ocr
+020-2026-I-1.4-C,Umum,Pendidikan Agama Hindu Dan Budi Pekerti,C,020-2026,29,29,not_verified,tesseract_ocr
+020-2026-I-1.4-D,Umum,Pendidikan Agama Hindu Dan Budi Pekerti,D,020-2026,29,30,not_verified,tesseract_ocr
+020-2026-I-1.4-E,Umum,Pendidikan Agama Hindu Dan Budi Pekerti,E,020-2026,30,30,not_verified,tesseract_ocr
+020-2026-I-1.4-F,Umum,Pendidikan Agama Hindu Dan Budi Pekerti,F,020-2026,30,30,not_verified,tesseract_ocr
+020-2026-I-1.5-A,Umum,Pendidikan Agama Buddha Dan Budi Pekerti,A,020-2026,34,35,not_verified,tesseract_ocr
+020-2026-I-1.5-B,Umum,Pendidikan Agama Buddha Dan Budi Pekerti,B,020-2026,35,36,not_verified,tesseract_ocr
+020-2026-I-1.5-C,Umum,Pendidikan Agama Buddha Dan Budi Pekerti,C,020-2026,36,37,not_verified,tesseract_ocr
+020-2026-I-1.5-D,Umum,Pendidikan Agama Buddha Dan Budi Pekerti,D,020-2026,37,37,not_verified,tesseract_ocr
+020-2026-I-1.5-E,Umum,Pendidikan Agama Buddha Dan Budi Pekerti,E,020-2026,37,37,not_verified,tesseract_ocr
+020-2026-I-1.5-F,Umum,Pendidikan Agama Buddha Dan Budi Pekerti,F,020-2026,37,38,not_verified,tesseract_ocr
+020-2026-I-1.6-A,Umum,Pendidikan Agama Khonghucu Dan Budi Pekerti,A,020-2026,40,41,not_verified,tesseract_ocr
+020-2026-I-1.6-B,Umum,Pendidikan Agama Khonghucu Dan Budi Pekerti,B,020-2026,41,42,not_verified,tesseract_ocr
+020-2026-I-1.6-C,Umum,Pendidikan Agama Khonghucu Dan Budi Pekerti,C,020-2026,42,43,not_verified,tesseract_ocr
+020-2026-I-1.6-D,Umum,Pendidikan Agama Khonghucu Dan Budi Pekerti,D,020-2026,43,43,not_verified,tesseract_ocr
+020-2026-I-1.6-E,Umum,Pendidikan Agama Khonghucu Dan Budi Pekerti,E,020-2026,43,44,not_verified,tesseract_ocr
+020-2026-I-1.6-F,Umum,Pendidikan Agama Khonghucu Dan Budi Pekerti,F,020-2026,44,44,not_verified,tesseract_ocr
+020-2026-II-2.1-A,Khusus,Pendidikan Khusus Agama Islam Dan Budi Pekerti,A,020-2026,47,47,not_verified,tesseract_ocr
+020-2026-II-2.1-B,Khusus,Pendidikan Khusus Agama Islam Dan Budi Pekerti,B,020-2026,47,48,not_verified,tesseract_ocr
+020-2026-II-2.1-C,Khusus,Pendidikan Khusus Agama Islam Dan Budi Pekerti,C,020-2026,48,48,not_verified,tesseract_ocr
+020-2026-II-2.1-D,Khusus,Pendidikan Khusus Agama Islam Dan Budi Pekerti,D,020-2026,48,49,not_verified,tesseract_ocr
+020-2026-II-2.1-E,Khusus,Pendidikan Khusus Agama Islam Dan Budi Pekerti,E,020-2026,49,49,not_verified,tesseract_ocr
+020-2026-II-2.1-F,Khusus,Pendidikan Khusus Agama Islam Dan Budi Pekerti,F,020-2026,49,50,not_verified,tesseract_ocr
+020-2026-II-2.2-A,Khusus,Pendidikan Khusus Agama Kristen Dan Budi Pekerti,A,020-2026,52,53,not_verified,tesseract_ocr
+020-2026-II-2.2-B,Khusus,Pendidikan Khusus Agama Kristen Dan Budi Pekerti,B,020-2026,53,54,not_verified,tesseract_ocr
+020-2026-II-2.2-C,Khusus,Pendidikan Khusus Agama Kristen Dan Budi Pekerti,C,020-2026,54,55,not_verified,tesseract_ocr
+020-2026-II-2.2-D,Khusus,Pendidikan Khusus Agama Kristen Dan Budi Pekerti,D,020-2026,55,56,not_verified,tesseract_ocr
+020-2026-II-2.2-E,Khusus,Pendidikan Khusus Agama Kristen Dan Budi Pekerti,E,020-2026,56,58,not_verified,tesseract_ocr
+020-2026-II-2.2-F,Khusus,Pendidikan Khusus Agama Kristen Dan Budi Pekerti,F,020-2026,58,59,not_verified,tesseract_ocr
+020-2026-II-2.3-A,Khusus,Pendidikan Khusus Agama Katolik Dan Budi Pekerti,A,020-2026,61,61,not_verified,tesseract_ocr
+020-2026-II-2.3-B,Khusus,Pendidikan Khusus Agama Katolik Dan Budi Pekerti,B,020-2026,61,62,not_verified,tesseract_ocr
+020-2026-II-2.3-C,Khusus,Pendidikan Khusus Agama Katolik Dan Budi Pekerti,C,020-2026,62,62,not_verified,tesseract_ocr
+020-2026-II-2.3-D,Khusus,Pendidikan Khusus Agama Katolik Dan Budi Pekerti,D,020-2026,62,62,not_verified,tesseract_ocr
+020-2026-II-2.3-E,Khusus,Pendidikan Khusus Agama Katolik Dan Budi Pekerti,E,020-2026,62,63,not_verified,tesseract_ocr
+020-2026-II-2.3-F,Khusus,Pendidikan Khusus Agama Katolik Dan Budi Pekerti,F,020-2026,63,63,not_verified,tesseract_ocr
+020-2026-II-2.4-A,Khusus,Pendidikan Khusus Agama Hindu Dan Budi Pekerti,A,020-2026,66,67,not_verified,tesseract_ocr
+020-2026-II-2.4-B,Khusus,Pendidikan Khusus Agama Hindu Dan Budi Pekerti,B,020-2026,67,67,not_verified,tesseract_ocr
+020-2026-II-2.4-C,Khusus,Pendidikan Khusus Agama Hindu Dan Budi Pekerti,C,020-2026,67,67,not_verified,tesseract_ocr
+020-2026-II-2.4-D,Khusus,Pendidikan Khusus Agama Hindu Dan Budi Pekerti,D,020-2026,67,68,not_verified,tesseract_ocr
+020-2026-II-2.4-E,Khusus,Pendidikan Khusus Agama Hindu Dan Budi Pekerti,E,020-2026,68,68,not_verified,tesseract_ocr
+020-2026-II-2.4-F,Khusus,Pendidikan Khusus Agama Hindu Dan Budi Pekerti,F,020-2026,68,68,not_verified,tesseract_ocr
+020-2026-II-2.5-A,Khusus,Pendidikan Khusus Agama Buddha Dan Budi Pekerti,A,020-2026,72,73,not_verified,tesseract_ocr
+020-2026-II-2.5-B,Khusus,Pendidikan Khusus Agama Buddha Dan Budi Pekerti,B,020-2026,73,73,not_verified,tesseract_ocr
+020-2026-II-2.5-C,Khusus,Pendidikan Khusus Agama Buddha Dan Budi Pekerti,C,020-2026,73,74,not_verified,tesseract_ocr
+020-2026-II-2.5-D,Khusus,Pendidikan Khusus Agama Buddha Dan Budi Pekerti,D,020-2026,74,74,not_verified,tesseract_ocr
+020-2026-II-2.5-E,Khusus,Pendidikan Khusus Agama Buddha Dan Budi Pekerti,E,020-2026,74,74,not_verified,tesseract_ocr
+020-2026-II-2.5-F,Khusus,Pendidikan Khusus Agama Buddha Dan Budi Pekerti,F,020-2026,74,75,not_verified,tesseract_ocr
+020-2026-II-2.6-A,Khusus,Pendidikan Khusus Agama Khonghucu Dan Budi Pekerti,A,020-2026,77,77,not_verified,tesseract_ocr
+020-2026-II-2.6-B,Khusus,Pendidikan Khusus Agama Khonghucu Dan Budi Pekerti,B,020-2026,77,78,not_verified,tesseract_ocr
+020-2026-II-2.6-C,Khusus,Pendidikan Khusus Agama Khonghucu Dan Budi Pekerti,C,020-2026,78,78,not_verified,tesseract_ocr
+020-2026-II-2.6-D,Khusus,Pendidikan Khusus Agama Khonghucu Dan Budi Pekerti,D,020-2026,78,78,not_verified,tesseract_ocr
+020-2026-II-2.6-E,Khusus,Pendidikan Khusus Agama Khonghucu Dan Budi Pekerti,E,020-2026,78,79,not_verified,tesseract_ocr
+020-2026-II-2.6-F,Khusus,Pendidikan Khusus Agama Khonghucu Dan Budi Pekerti,F,020-2026,79,79,not_verified,tesseract_ocr

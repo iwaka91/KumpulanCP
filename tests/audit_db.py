@@ -23,6 +23,8 @@ for r in rec:
  if re.search(r'(?im)^\s*[IVXLCDM]+(?:\.\d+)?\.?\s+CAPAIAN\s+PEMBELAJARAN\b',r['text']):bad.append((r['id'],'next title leaked'))
  if r['source']=='046-2025' and re.search(r'(?i)(Agama (Islam|Kristen|Katolik|Hindu|Buddha|Khonghucu)|Kepercayaan)',r['subject']) and 'Seni' not in r['subject']:bad.append((r['id'],'replaced 2025 religious still active'))
  assert r['reviewed'] is False
+ if r['source']=='046-2025':assert r.get('verification',{}).get('status')=='passed'
+ if r['source']=='020-2026':assert r.get('verification',{}).get('status')=='not_verified'
 assert not bad,bad[:25]
 
 # Verify all named 2025 sections are represented or intentionally inactive.

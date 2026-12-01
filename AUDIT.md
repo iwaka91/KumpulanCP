@@ -1,4 +1,14 @@
-# Catatan audit database Kumpulan CP — 1 Desember 2026
+# Catatan audit database Kumpulan CP — 1 Desember 2026 (pembaruan v3)
+
+
+## Hasil verifikasi lanjutan — 1 Desember 2026
+
+- **505/505 entri aktif tahun 2025 lulus perbandingan penuh teks digital** dengan PDF asli. Setiap `record.text` wajib menjadi subrentang kontigu hasil `PyMuPDF.get_text(sort=True)` pada `pageStart..pageEnd`, dengan satu-satunya normalisasi berupa spasi dan karakter tak terlihat (`\uFEFF`, `\u200B`, `\u00AD`, `\u200C`). Tidak dilakukan parafrase atau pembetulan kata otomatis.
+- Berkas sumber PDF 2025 diidentifikasi SHA-256: `f8e5f478de4dc1790bfc800104135f992c8fe6cb2d8f770f46b616932a2aec34`.
+- **72 entri 2026 belum dapat dinyatakan lulus verifikasi kata demi kata** karena sumbernya berupa 79 halaman gambar pindai. Pencocokan dua hasil OCR bukan bukti kecocokan dengan gambar asli. Ditemukan misalnya OCR `Al-Our'an` dan simbol usia mental yang berubah.
+- Antarmuka menampilkan status verifikasi sesuai jenis sumber tanpa peringatan panjang yang sama untuk semua entri. Entri 2026 tetap menampilkan label `PDF pindaian · Teks OCR, lihat dokumen asli`.
+- Pemeriksaan ini memverifikasi **kesetiaan teks 2025 kepada lapisan teks digital PDF**, bukan menjamin kebenaran redaksi pada gambar apabila lapisan teks sumber sendiri mengandung kesalahan. Dua ketidaksesuaian `Pada akhir Fase E` di bawah judul `Fase F` adalah cacat yang terdapat pada PDF, bukan kesalahan parser.
+- Verifikator `scripts/verify_source_text.py` harus sukses sebelum GitHub Actions mengunggah database hasil rebuild. Bila PDF tidak cocok, verifikator gagal sehingga status lulus tidak diterbitkan.
 
 ## Hasil audit struktur setelah perbaikan
 

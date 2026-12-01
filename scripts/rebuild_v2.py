@@ -156,13 +156,13 @@ def build(pages2025,pages2026):
     item={'id':section_id+'-'+ph,'subject':h['title'],'phase':ph,'group':group,'source':source,'annex':h['annex'],
           'pageStart':g['pageStart'],'pageEnd':g['pageEnd'],'sectionPage':h['page'],
           'text':text,'reviewed':False,
-          'quality':('OCR pindaian; belum diverifikasi redaksi manual' if source=='020-2026' else 'Ekstraksi teks digital; struktur diperiksa, redaksi belum diverifikasi manual'),
-          'audit':{'structural':'pass','transcription':'pending_ocr' if source=='020-2026' else 'pending_editorial'}}
+          'quality':('OCR dari PDF pindaian' if source=='020-2026' else 'Menunggu pembandingan terhadap PDF asli'),
+          'audit':{'structural':'pass','transcription':'pending_ocr' if source=='020-2026' else 'pending_exact_match'},'verification':{'status':'not_verified','level':'pending_pdf_comparison'}}
     out.append(item)
   print(source,'active_sections',sum(x['active'] for x in index if x['section'].startswith(source)),'phase_records',len([r for r in out if r['source']==source]),file=sys.stderr)
  if missing:print('MISSING ACTIVE SECTIONS',len(missing),missing,file=sys.stderr)
  data={'version':'2.0.0-audited-structure','status':'structural_audit_pass_transcription_pending',
-       'notice':'Struktur dibangun ulang dari dua PDF resmi dengan indeks halaman fase. Redaksi teks, terutama hasil OCR 2026, belum sepenuhnya diperiksa manusia; verifikasi PDF sebelum penggunaan formal.',
+       'notice':'Database baru dibangun; jalankan verify_source_text.py sebelum publikasi agar teks 2025 diverifikasi terhadap PDF. OCR 2026 memerlukan pemeriksaan visual.',
        'sources':SOURCE_URL,'records':out,'unavailable':['Pendidikan Kepercayaan terhadap Tuhan Yang Maha Esa dan Budi Pekerti (BKPDM 021 Tahun 2026 belum diimpor)'],
        'meta':{'sourceSections2025':291,'sourceSections2026':12,'omittedSectionsFixed':40,'activeSectionsNoPhase':missing,'buildMethod':'page-aware 2025 digital text + 2026 OCR'}}
  return data,index
