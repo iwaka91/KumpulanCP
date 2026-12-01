@@ -3,6 +3,15 @@ on:
   push:
     paths:
       - 'data/active.json'
+      - 'cp-search.js'
+      - 'app.js'
+      - 'index.html'
+      - 'styles.css'
+      - 'cp-formatter.js'
+      - 'cp-relations.js'
+      - 'tests/search.test.cjs'
+      - 'tests/formatting.test.cjs'
+      - 'tests/relations.test.cjs'
       - 'data/regulasi/**'
       - 'data/build-metadata.json'
       - 'data/cp.json'
@@ -12,6 +21,11 @@ on:
   pull_request:
     paths:
       - 'data/**'
+      - 'cp-search.js'
+      - 'app.js'
+      - 'index.html'
+      - 'styles.css'
+      - 'tests/search.test.cjs'
       - 'scripts/compile_active_db.py'
       - 'tests/test_regulation_switch.py'
   workflow_dispatch:
@@ -25,6 +39,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify keyword search and CP formatting
+        run: |
+          node --check app.js
+          node --check cp-search.js
+          node tests/search.test.cjs
+          node tests/formatting.test.cjs
+          node tests/relations.test.cjs
       - name: Check compiled database matches active regulations
         run: python scripts/compile_active_db.py --check
       - name: Test full and partial replacements
