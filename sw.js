@@ -1,4 +1,4 @@
-const CACHE='kumpulan-cp-v15.1.0-tema-rapi';
+const CACHE='kumpulan-cp-v16.0.0-alur-layar';
 // Naikkan nomor CACHE setiap kali berkas aplikasi (html/js/css) berubah, agar pengguna ditawari pembaruan.
 const ASSETS=['./','./index.html','./styles.css','./app.js','./cp-search.js','./cp-worker.js','./cp-extras.js','./cp-export.js','./cp-relations.js','./cp-formatter.js','./manifest.webmanifest','./icons/app.svg','./icons/icon-192.png','./icons/icon-512.png','./data/shards/manifest.json','./data/shards/umum.json','./data/shards/khusus.json','./data/shards/paket.json','./data/shards/paud.json','./data/shards/smk.json'];
 self.addEventListener('install',event=>{

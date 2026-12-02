@@ -2,7 +2,7 @@
  'use strict';
  const $=id=>document.getElementById(id);
  const controls={grade:$('jenjang'),subject:$('mapel'),subjectInput:$('mapel-input'),suggestions:$('mapel-suggestions'),phase:$('fase')};
- const result=$('result');
+ const result=$('result');const START_HASH=location.hash;
  const quick={input:$('keyword'),form:$('keyword-form'),grade:$('keyword-grade'),phase:$('keyword-phase'),results:$('keyword-results')};
  let db,installPrompt,searchIndex=[],searchTimer=null,shown=0,subjectNames=[],suggestItems=[],activeSuggestion=-1,savedTab='favorites',reportRow=null,savedFolder='*',fullLoaded=false,fullReady=Promise.resolve(),indexReady=Promise.resolve();
  const library=window.CPExtras.createLibrary(window.localStorage);
@@ -232,7 +232,6 @@
   })
  }
 
- function setSearch(grade,subject,phase,keyword='',jump=false){showMode('telusur',false);controls.grade.value=grade;updateGrade();selectSubject(subject);controls.phase.value=phase;runSearch(keyword,jump);}
  function highlightTerms(container,query){
   const words=window.CPSearch.tokens(query).filter(x=>x.length>=2);
   if(!words.length)return;
@@ -253,6 +252,7 @@
  }
  function renderQuick(){if(!db)return;const query=quick.input.value.trim();quick.results.replaceChildren();shown=0;
   if(!query)return;
+  setHasilHead('Hasil pencarian','Kata kunci “'+query+'”');
   if(!fullLoaded||!searchIndex.length){quick.results.append(tag('p','quick-empty','Menyiapkan pencarian…'));indexReady.then(()=>{if(quick.input.value.trim()===query)renderQuick()});return;}
   if(window.CPSearch.normalize(query).length<2){quick.results.append(tag('p','quick-empty','Masukkan setidaknya dua karakter.'));return;}
   const filters={grade:quick.grade.value,phase:quick.phase.value};let found=window.CPSearch.search(searchIndex,query,{...filters,limit:12}),note=null,effective=query;
@@ -261,21 +261,37 @@
   if(note)quick.results.append(tag('p','quick-fix','Tidak ada hasil untuk “'+query+'”. Menampilkan hasil untuk “'+note+'”.'));
   const summary=tag('p','quick-count',found.total?found.total+' hasil cocok · menampilkan '+shown+' pertama':'Belum ada CP yang cocok');quick.results.append(summary);
   const list=tag('div','quick-list');quick.results.append(list);
-  const renderItem=({item,grade})=>{const r=item.row;const article=tag('article','quick-item');const head=tag('div','quick-item-head');const h=tag('h3','',subjectName(r,grade));head.append(h,tag('span','quick-phase','Fase '+r.phase));article.append(head);
-   article.append(tag('p','quick-meta',item.grades.join(' · ')+' · '+(r.source==='021-2026'?'BKPDM 021/2026':r.source==='020-2026'?'BKPDM 020/2026':r.source==='046-2025'?'BSKAP 046/2025':r.source)));
-   const snip=tag('p','quick-excerpt',excerpt(r,effective));highlightTerms(snip,effective);article.append(snip);
-   const open=tag('button','quick-open','Buka CP lengkap →');open.type='button';open.addEventListener('click',()=>setSearch(grade,subjectName(r,grade),r.phase,effective));article.append(open);list.append(article);
-  };
+  const renderItem=({item,grade})=>previewItem(item.row,grade,effective,list,item.grades);
   for(const match of found.results)renderItem(match);
   if(found.total>shown){const more=tag('button','more-results','Tampilkan 12 lagi ('+(found.total-shown)+' tersisa)');more.type='button';quick.results.append(more);more.addEventListener('click',()=>{const next=window.CPSearch.search(searchIndex,effective,{...filters,limit:12,offset:shown});next.results.forEach(renderItem);shown+=next.results.length;summary.textContent=found.total+' hasil cocok · menampilkan '+shown;if(shown>=found.total)more.remove();else more.textContent='Tampilkan 12 lagi ('+(found.total-shown)+' tersisa)';});}
  }
  function initQuick(){options(quick.grade,GRADES.map(x=>({value:x,label:x})),'Semua jenjang','');quick.grade.value='';setQuickPhase();
-  quick.form.addEventListener('submit',e=>{e.preventDefault();if(searchTimer)clearTimeout(searchTimer);renderQuick();});
-  quick.input.addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(renderQuick,180);});
-  quick.grade.addEventListener('change',()=>{setQuickPhase();renderQuick();});quick.phase.addEventListener('change',renderQuick);
+  quick.grade.addEventListener('change',setQuickPhase);
+  quick.form.addEventListener('submit',e=>{e.preventDefault();if(searchTimer)clearTimeout(searchTimer);renderQuick();nav('hasil')});
  }
-
- function alternate(label,grade,subject,phase,why){const b=tag('button','alternative');b.type='button';b.append(tag('strong','',label),tag('small','',why));b.addEventListener('click',()=>{setSearch(grade,subject,phase);window.scrollTo({top:500,behavior:'smooth'})});return b}
+ const regShort=r=>r.source==='021-2026'?'BKPDM 021/2026':r.source==='020-2026'?'BKPDM 020/2026':r.source==='046-2025'?'BSKAP 046/2025':r.source;
+ function previewItem(r,grade,query,list,grades){
+  const article=tag('article','quick-item'),head=tag('div','quick-item-head');
+  head.append(tag('h3','',subjectName(r,grade)),tag('span','quick-phase','Fase '+r.phase));article.append(head);
+  article.append(tag('p','quick-meta',(grades||[grade]).join(' · ')+' · '+regShort(r)));
+  const snip=tag('p','quick-excerpt',excerpt(r,query||''));if(query)highlightTerms(snip,query);article.append(snip);
+  const open=tag('button','quick-open','Lihat CP selengkapnya →');open.type='button';
+  const go=()=>openRecords([r],grade,query||'');
+  open.addEventListener('click',go);
+  article.addEventListener('click',e=>{if(e.target.closest('button,a'))return;const sel=window.getSelection?String(window.getSelection()):'';if(sel)return;go()});
+  article.append(open);list.append(article);
+ }
+ function setHasilHead(title,sub){$('hasil-title').textContent=title;$('hasil-sub').textContent=sub||''}
+ function showTelusurHasil(){
+  if(!db)return;const grade=controls.grade.value,subject=controls.subject.value,phase=controls.phase.value;if(!grade||!subject||!phase)return;
+  quick.results.replaceChildren();setHasilHead(subject+' · Fase '+phase,grade);
+  const matches=matchesFor(grade,subject,phase);
+  if(matches.length){remember({grade,subject,phase});const list=tag('div','quick-list');quick.results.append(tag('p','quick-count',matches.length+' CP ditemukan'),list);for(const r of matches)previewItem(r,grade,'',list,[grade])}
+  else quick.results.append(recommend(grade,subject,phase));
+  nav('hasil');
+ }
+ function showHasilError(msg){quick.results.replaceChildren();setHasilHead('Terjadi kendala','');quick.results.append(tag('p','message-card error',msg));nav('hasil')}
+ function alternate(label,grade,subject,phase,why){const b=tag('button','alternative');b.type='button';b.append(tag('strong','',label),tag('small','',why));b.addEventListener('click',()=>setSearch(grade,subject,phase));return b}
  function recommend(grade,subject,phase){const card=tag('section','message-card');card.append(tag('h2','empty-title','🔍 CP tidak ditemukan untuk pilihan ini'),tag('p','empty-detail',`${subject} — Fase ${phase} (${grade}). Beberapa mata pelajaran memiliki CP induk atau hanya tersedia pada fase/jenjang tertentu.`));const alts=tag('div','alt-grid');let n=0;const seen=new Set();
  const add=(label,g,s,p,why)=>{const key=[g,s,p].join('|');if(seen.has(key)||n>=5)return;seen.add(key);alts.append(alternate(label,g,s,p,why));n++};
  // Relasi CP induk berasal dari BSKAP 046/H/KR/2025; tidak menyarankan data yang tidak tersedia.
@@ -295,20 +311,22 @@
   const g=r.group==='SMK'?'SMK/MAK':r.group==='Khusus'?'Pendidikan Khusus':r.group==='Paket'?'Paket C':'SMA/MA';if(available(g).some(x=>x.id===r.id))add(`${subjectName(r,g)} · ${g} · Fase ${r.phase}`,g,subjectName(r,g),r.phase,'Mata pelajaran dan fase sama pada satuan pendidikan berbeda.');
  }
  if(n){card.append(tag('p','alt-title','Coba pilihan terdekat ini:'),alts)}else card.append(tag('p','source','Tidak tersedia alternatif yang dapat dipastikan dari database saat ini. Periksa PDF resmi.'));
- result.append(card);
+ return card;
  }
- let jumpObserver=null;
- function offerJump(){const chip=$('jump-chip'),target=result.firstElementChild;if(!target){chip.hidden=true;return}
-  if(jumpObserver)jumpObserver.disconnect();
-  const r=target.getBoundingClientRect();if(r.top<innerHeight*.6&&r.bottom>80){chip.hidden=true;return}
-  chip.hidden=false;chip.onclick=()=>{target.scrollIntoView({block:'start',behavior:'smooth'});chip.hidden=true};
-  if('IntersectionObserver' in window){jumpObserver=new IntersectionObserver(es=>{if(es[0].isIntersecting){chip.hidden=true;jumpObserver.disconnect()}},{threshold:.15});jumpObserver.observe(target)}}
- function runSearch(keyword='',jump=false){result.replaceChildren();if(!db)return;const grade=controls.grade.value,subject=controls.subject.value,phase=controls.phase.value;if(!grade||!subject||!phase)return;
- const matches=available(grade).filter(r=>r.phase===phase&&canon(subjectName(r,grade))===canon(subject));
- if(matches.length){for(const r of matches){showRecord(r,grade,keyword);library.opened({id:r.id,grade})}renderSaved()}else recommend(grade,subject,phase);
- if(matches.length)remember({grade,subject,phase});
- if(jump)result.scrollIntoView({block:'start',behavior:'smooth'});else offerJump();
+function matchesFor(grade,subject,phase){return available(grade).filter(r=>r.phase===phase&&canon(subjectName(r,grade))===canon(subject))}
+ function openRecords(rows,grade,keyword=''){
+  result.replaceChildren();
+  for(const r of rows){showRecord(r,grade,keyword);library.opened({id:r.id,grade})}
+  renderSaved();const r0=rows[0];remember({grade,subject:subjectName(r0,grade),phase:r0.phase});
+  $('detail-sheet').scrollTop=0;
+  nav('detail',{hash:'#cp='+encodeURIComponent(r0.id)+'&j='+encodeURIComponent(grade)});
  }
+ function setSearch(grade,subject,phase,keyword=''){
+  const m=matchesFor(grade,subject,phase);
+  if(m.length)openRecords(m,grade,keyword);
+  else{quick.results.replaceChildren();setHasilHead(subject+' · Fase '+phase,grade);quick.results.append(recommend(grade,subject,phase));nav('hasil')}
+ }
+
  function showMode(mode,focus){const cari=mode==='cari';
   $('quick-panel').hidden=!cari;$('search-panel').hidden=cari;
   for(const [id,on] of [['mode-cari',cari],['mode-telusur',!cari]]){const b=$(id);b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1}
@@ -327,12 +345,11 @@
   apply();
  }
  function initDock(setd){
-  const ids=['dock-cari','dock-fav','dock-riwayat'],mark=id=>{for(const i of ids)$(i).classList.toggle('on',i===id)};
-  const goSaved=tab=>{savedTab=tab;renderSaved();document.querySelector('.saved-panel').scrollIntoView({behavior:'smooth'})};
-  $('dock-cari').addEventListener('click',()=>{mark('dock-cari');showMode('cari',false);window.scrollTo({top:0,behavior:'smooth'})});
-  $('dock-fav').addEventListener('click',()=>{mark('dock-fav');goSaved('favorites')});
-  $('dock-riwayat').addEventListener('click',()=>{mark('dock-riwayat');goSaved('history')});
+  $('dock-cari').addEventListener('click',()=>nav('home'));
+  $('dock-fav').addEventListener('click',()=>{savedTab='favorites';renderSaved();nav('saved')});
+  $('dock-riwayat').addEventListener('click',()=>{savedTab='history';renderSaved();nav('saved')});
   $('dock-atur').addEventListener('click',()=>setd.showModal());
+  $('saved-open').addEventListener('click',()=>{renderSaved();nav('saved')});
  }
  function initChrome(){
   initTheme();
@@ -349,11 +366,11 @@
   const apply=()=>{document.documentElement.style.setProperty('--fs',steps[i]);$('fs-label').textContent=Math.round(steps[i]*100)+'%';$('fs-down').disabled=i===0;$('fs-up').disabled=i===steps.length-1;try{localStorage.setItem(KEY,String(steps[i]))}catch(_){}};
   $('fs-down').addEventListener('click',()=>{if(i>0){i--;apply()}});$('fs-up').addEventListener('click',()=>{if(i<steps.length-1){i++;apply()}});apply();
  }
- function handleHash(){const h=location.hash;
+ function handleHash(){const h=START_HASH;
   if(h.startsWith('#cp=')){const q=new URLSearchParams(h.slice(1)),id=q.get('cp'),grade=q.get('j');const r=db.records.find(x=>x.id===id);
-   if(r&&GRADES.includes(grade)&&available(grade).some(x=>x.id===r.id)){setSearch(grade,subjectName(r,grade),r.phase,'',true);return}
-   result.append(tag('p','message-card error','Tautan CP tidak dikenali atau CP sudah tidak aktif.'));return}
-  if(h==='#favorit'||h==='#riwayat'){savedTab=h==='#favorit'?'favorites':'history';renderSaved();document.querySelector('.saved-panel').scrollIntoView({behavior:'smooth'})}else if(h==='#cari'){showMode('cari',true)}}
+   if(r&&GRADES.includes(grade)&&available(grade).some(x=>x.id===r.id)){openRecords([r],grade,'');return}
+   showHasilError('Tautan CP tidak dikenali atau CP sudah tidak aktif.');return}
+  if(h==='#favorit'||h==='#riwayat'){savedTab=h==='#favorit'?'favorites':'history';renderSaved();nav('saved')}else if(h==='#cari'){showMode('cari',true)}}
  const getJSON=async(url,opt)=>{const res=await fetch(url,opt);if(!res.ok)throw new Error(`HTTP ${res.status} (${url})`);return res.json()};
  function bodiesFor(records){return new Promise(resolve=>{
   if(!window.Worker)return resolve(null);
@@ -385,11 +402,11 @@
   const last=recall();options(controls.grade,GRADES.map(x=>({value:x,label:x})),'Pilih jenjang',last?last.grade:'SMA/MA');updateGrade();if(last){selectSubject(last.subject);if((PHASES[last.grade]||[]).includes(last.phase))controls.phase.value=last.phase}else{selectSubject('Sejarah');controls.phase.value='E'}
   fullReady=rest.then(async()=>{fullLoaded=true;$('data-count').textContent=`${db.records.length} entri fase`;
    const g=controls.grade.value;if(g)subjectNames=[...new Set(available(g).map(r=>subjectName(r,g)))].sort((x,y)=>x.localeCompare(y,'id'));
-   indexReady=buildIndex();await indexReady;renderSaved();handleHash();if(quick.input.value.trim())renderQuick()});
+   indexReady=buildIndex();await indexReady;renderSaved();handleHash()});
   await fullReady;
  }
- catch(err){$('data-count').textContent='Database tidak terbaca';result.append(tag('p','message-card error','Data CP belum tersedia. Jika membuka dari repositori GitHub, pastikan workflow pembentukan database selesai. Untuk versi unduhan lokal, gunakan server HTTP agar data JSON dapat dimuat. '+err.message))}}
- $('search-form').addEventListener('submit',e=>{e.preventDefault();runSearch('',true)});controls.grade.addEventListener('change',async()=>{if(!fullLoaded){$('submit').disabled=true;await fullReady}updateGrade()});
+ catch(err){$('data-count').textContent='Database tidak terbaca';showHasilError('Data CP belum tersedia. Jika membuka dari repositori GitHub, pastikan workflow pembentukan database selesai. Untuk versi unduhan lokal, gunakan server HTTP agar data JSON dapat dimuat. '+err.message)}}
+ $('search-form').addEventListener('submit',e=>{e.preventDefault();showTelusurHasil()});controls.grade.addEventListener('change',async()=>{if(!fullLoaded){$('submit').disabled=true;await fullReady}updateGrade()});
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').hidden=false});$('install').addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('install').hidden=true});
  if('serviceWorker' in navigator)window.addEventListener('load',async()=>{
   try{const hadController=!!navigator.serviceWorker.controller;const reg=await navigator.serviceWorker.register('./sw.js');
@@ -399,5 +416,66 @@
    reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)offer(w)})});
    navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading||!hadController)return;reloading=true;location.reload()});
   }catch(e){console.warn(e)}});
+
+ // ===== Navigasi layar: Beranda, Hasil, Tersimpan, dan lapisan CP lengkap =====
+ let armed=false,curBase='home',layerOpen=false,lastFocus=null;const scrollMem={};
+ const reduceMotion=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function setLayer(open){
+  const layer=$('detail-layer');if(open===layerOpen)return;layerOpen=open;
+  if(open){lastFocus=document.activeElement;layer.hidden=false;document.body.classList.add('detail-open');
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{layer.classList.add('open');$('detail-back').focus({preventScroll:true})}))}
+  else{layer.classList.remove('open');document.body.classList.remove('detail-open');
+   const done=()=>{if(!layerOpen)layer.hidden=true};if(reduceMotion())done();else setTimeout(done,240);
+   if(lastFocus&&lastFocus.focus)try{lastFocus.focus({preventScroll:true})}catch(_){}}
+ }
+ function paint(st){
+  const detail=st.s==='detail',base=detail?(st.base||'hasil'):(st.s==='guard'?'home':st.s);
+  const prev=document.body.dataset.screen;
+  if(!detail&&prev&&prev!==base&&!layerOpen)scrollMem[prev]=window.scrollY;
+  document.body.dataset.screen=base;
+  if(base==='saved')renderSaved();
+  setLayer(detail);
+  if(!detail&&prev!==base)requestAnimationFrame(()=>window.scrollTo(0,scrollMem[base]||0));
+  curBase=base;
+  const on=base==='saved'?(savedTab==='history'?'dock-riwayat':'dock-fav'):base==='home'||base==='hasil'?'dock-cari':'';
+  for(const i of ['dock-cari','dock-fav','dock-riwayat'])$(i).classList.toggle('on',i===on);
+ }
+ function ensureArmed(){
+  if(armed)return;armed=true;
+  try{if((history.state||{}).s==='guard')history.pushState({s:'home'},'',location.pathname+location.search)}catch(_){}
+ }
+ function nav(s,extra={}){
+  ensureArmed();const st={s,...extra};if(s==='detail')st.base=curBase;
+  const url=s==='detail'?(extra.hash||location.hash):location.pathname+location.search;
+  try{if((history.state||{}).s===s&&s!=='detail')history.replaceState(st,'',url);else history.pushState(st,'',url)}catch(_){}
+  paint(st);
+ }
+ function initNav(){
+  try{history.replaceState({s:'guard'},'',location.pathname+location.search)}catch(_){}
+  document.body.dataset.screen='home';
+  document.addEventListener('pointerdown',ensureArmed,{capture:true,once:true});
+  document.addEventListener('keydown',ensureArmed,{capture:true,once:true});
+  const dlg=$('exit-dialog');
+  const stay=()=>{if(dlg.open)dlg.close();try{history.pushState({s:'home'},'',location.pathname+location.search)}catch(_){};paint({s:'home'})};
+  $('exit-stay').addEventListener('click',stay);dlg.addEventListener('cancel',e=>{e.preventDefault();stay()});
+  $('exit-go').addEventListener('click',()=>{dlg.close();history.back();setTimeout(()=>{try{window.close()}catch(_){}},350)});
+  window.addEventListener('popstate',e=>{
+   const st=e.state;
+   if(!st||!st.s){paint({s:'home'});return}
+   if(st.s==='guard'){
+    if(!armed)return;
+    if(dlg.open){dlg.close();history.back();return}
+    paint({s:'home'});dlg.showModal();return}
+   if(dlg.open)dlg.close();
+   if(st.s==='detail'&&!result.firstElementChild){paint({s:'home'});return}
+   paint(st);
+  });
+  $('hasil-back').addEventListener('click',()=>history.back());
+  $('saved-back').addEventListener('click',()=>history.back());
+  $('detail-back').addEventListener('click',()=>history.back());
+  $('detail-scrim').addEventListener('click',()=>history.back());
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&layerOpen&&!document.querySelector('dialog[open]'))history.back()});
+ }
+ initNav();
  init();
 })();

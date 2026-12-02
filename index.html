@@ -17,13 +17,13 @@
 <div class="shell">
   <header class="topbar">
     <div class="brand"><span class="brand-mark" aria-hidden="true">▤</span><span><strong>Kumpulan CP</strong><small>Capaian Pembelajaran Nasional</small></span></div>
-    <div class="top-actions"><button type="button" id="settings-open" class="ghost">⚙ Pengaturan</button><button type="button" id="about-open" class="ghost">Tentang</button><button id="install" class="ghost install" hidden>＋ Instal Aplikasi</button></div>
+    <div class="top-actions"><button type="button" id="saved-open" class="ghost saved-open">★ Favorit</button><button type="button" id="settings-open" class="ghost">⚙ Pengaturan</button><button type="button" id="about-open" class="ghost">Tentang</button><button id="install" class="ghost install" hidden>＋ Instal Aplikasi</button></div>
   </header>
   <main>
-    <div class="hero"><span class="eyebrow">PERPUSTAKAAN KURIKULUM</span><h1>Temukan CP.<br><span>Tepat dan cepat.</span></h1><p>Pilih jenjang, mata pelajaran, dan fase. Dapatkan teks CP beserta rujukan keputusan dan halaman sumber.</p></div>
-    <div id="resume" class="resume" hidden></div>
-<div class="mode-tabs" role="tablist" aria-label="Cara mencari CP"><button type="button" role="tab" id="mode-cari" class="mode-tab active" aria-selected="true" aria-controls="quick-panel">Cari kata kunci</button><button type="button" role="tab" id="mode-telusur" class="mode-tab" aria-selected="false" aria-controls="search-panel" tabindex="-1">Telusuri bertahap</button></div>
-<section class="quick-panel" id="quick-panel" role="tabpanel" aria-labelledby="mode-cari">
+    <div class="hero" data-s="home"><span class="eyebrow">PERPUSTAKAAN KURIKULUM</span><h1>Temukan CP.<br><span>Tepat dan cepat.</span></h1><p>Pilih jenjang, mata pelajaran, dan fase. Dapatkan teks CP beserta rujukan keputusan dan halaman sumber.</p></div>
+    <div id="resume" class="resume" data-s="home" hidden></div>
+<div class="mode-tabs" data-s="home" role="tablist" aria-label="Cara mencari CP"><button type="button" role="tab" id="mode-cari" class="mode-tab active" aria-selected="true" aria-controls="quick-panel">Cari kata kunci</button><button type="button" role="tab" id="mode-telusur" class="mode-tab" aria-selected="false" aria-controls="search-panel" tabindex="-1">Telusuri bertahap</button></div>
+<section class="quick-panel" data-s="home" id="quick-panel" role="tabpanel" aria-labelledby="mode-cari">
       <div class="section-head quick-head"><div><span class="eyebrow">PENCARIAN CEPAT</span><h2 id="quick-title">Cari mata pelajaran atau isi CP</h2></div></div>
       <form id="keyword-form" role="search">
         <label class="keyword-label" for="keyword">Kata kunci</label>
@@ -34,9 +34,8 @@
         </div>
         <p id="keyword-help" class="quick-help">Temukan kata dalam nama mata pelajaran atau teks CP resmi. Pencarian berlangsung di perangkat, juga saat offline.</p>
       </form>
-      <div id="keyword-results" class="keyword-results" aria-live="polite" aria-atomic="false"></div>
-    </section>
-    <section class="search-panel" id="search-panel" role="tabpanel" aria-labelledby="mode-telusur" hidden>
+      </section>
+    <section class="search-panel" data-s="home" id="search-panel" role="tabpanel" aria-labelledby="mode-telusur" hidden>
       <div class="section-head"><h2 id="search-title">Cari Capaian Pembelajaran</h2><span id="data-count" class="count">Memuat data…</span></div>
       <form id="search-form">
         <div class="field"><label for="jenjang">01 — Jenjang / Satuan Pendidikan</label><select id="jenjang" required><option value="">Memuat jenjang…</option></select></div>
@@ -49,10 +48,14 @@
         <button id="submit" type="submit" class="primary" disabled>Cari CP <span aria-hidden="true">→</span></button>
       </form>
     </section>
-    <section class="saved-panel" aria-labelledby="saved-title">
+    <section class="saved-panel" data-s="saved" aria-labelledby="saved-title">
+<button type="button" id="saved-back" class="ghost back-btn">← Beranda</button>
 <div class="saved-head"><h2 id="saved-title">CP tersimpan di perangkat</h2><span class="saved-note">Tanpa akun</span></div>
 <div class="saved-tabs"><button type="button" class="saved-tab active" id="tab-favorites" aria-pressed="true">☆ Favorit <span id="favorite-count">0</span></button><button type="button" class="saved-tab" id="tab-history" aria-pressed="false">◷ Riwayat <span id="history-count">0</span></button></div><div id="saved-list" class="saved-list" aria-live="polite"></div></section>
-    <section id="result" class="results" aria-live="polite" aria-label="Hasil pencarian"></section>
+    <section id="hasil-screen" class="hasil-screen" data-s="hasil" aria-labelledby="hasil-title">
+      <div class="hasil-top"><button type="button" id="hasil-back" class="ghost back-btn">← Beranda</button><div><h2 id="hasil-title">Hasil pencarian</h2><p id="hasil-sub" class="hasil-sub"></p></div></div>
+      <div id="keyword-results" class="keyword-results" aria-live="polite" aria-atomic="false"></div>
+    </section>
   </main>
   <footer><span>BSKAP 046/H/KR/2025 · BKPDM 020/2026 · BKPDM 021/2026. Bersumber dari dokumen resmi Kemendikdasmen.</span><span>Kumpulan CP ©2026 | <a href="https://totogutomo.com" target="_blank" rel="noopener noreferrer">totogutomo.com</a></span></footer>
 </div>
@@ -63,7 +66,15 @@
 <p class="report-help">Laporan menyertakan ID CP, jenjang, fase, serta tautan dan halaman PDF. Tanpa akun GitHub? Gunakan tombol surel.</p>
 <div class="report-actions"><button type="button" class="outline" id="report-copy">Salin laporan</button><button type="button" class="outline" id="report-mail">Kirim lewat surel</button><button type="button" class="primary" id="report-github">Kirim lewat GitHub</button></div>
 <p id="report-status" class="report-status" aria-live="polite"></p></form></dialog>
-<button type="button" id="jump-chip" class="jump-chip" hidden>↓ Lihat CP lengkap</button>
+<div id="detail-layer" class="detail-layer" hidden>
+<div class="detail-scrim" id="detail-scrim"></div>
+<div class="detail-sheet" role="dialog" aria-modal="true" aria-label="CP lengkap" id="detail-sheet">
+<div class="detail-bar"><button type="button" id="detail-back" class="ghost back-btn">← Kembali</button><span class="detail-bar-title">CP lengkap</span></div>
+<section id="result" class="results" aria-live="polite" aria-label="CP lengkap"></section>
+</div></div>
+<dialog id="exit-dialog" class="report-dialog exit-dialog" aria-labelledby="exit-title"><h2 id="exit-title">Keluar dari aplikasi?</h2>
+<p class="about-text">Tekan Kembali sekali lagi atau pilih Keluar untuk menutup Kumpulan CP.</p>
+<div class="report-actions"><button type="button" id="exit-stay" class="primary">Tetap di sini</button><button type="button" id="exit-go" class="outline">Keluar</button></div></dialog>
 <div id="update-banner" class="update-banner" role="status" hidden><span>Versi baru Kumpulan CP tersedia.</span><button type="button" id="update-now" class="primary">Perbarui sekarang</button><button type="button" id="update-later" class="ghost">Nanti</button></div>
 <dialog id="compare-dialog" class="report-dialog compare-dialog" aria-labelledby="compare-title"><div class="report-top"><h2 id="compare-title">Bandingkan fase</h2><button type="button" id="compare-close" aria-label="Tutup" class="report-close">×</button></div>
 <p id="compare-context" class="report-context"></p>

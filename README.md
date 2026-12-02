@@ -122,3 +122,10 @@ Saran IPS/IPA Fase E dalam `cp-relations.js` dibatasi untuk 046-2025. Pada perub
 ## Pengaturan dan tema
 - Tombol **⚙ Pengaturan** membuka dialog tema (**Neo Ceria** sebagai bawaan, **Aurora Kaca**, dan **Editorial Elegan** yang punya daftar isi CP) dan ukuran teks CP. Tema disimpan di `localStorage` (`kumpulan-cp-theme`); tema baru hanya mengubah variabel warna di `styles.css` (`:root[data-theme="rimba"|"sepia"]`).
 - Bagian Tentang memuat ajakan dukungan lewat Saweria (saweria.co/totogutomo).
+
+## Alur layar (v16)
+- Tiga layar: **Beranda** (form saja), **Hasil** (muncul hanya setelah menekan Cari/Enter; kartu ringkas), dan **CP lengkap** (lapisan dengan efek fade dan zoom). Mengetuk judul atau teks kartu membuka CP lengkap.
+- Tombol Kembali: CP lengkap → Hasil → Beranda. Di Beranda, Kembali memunculkan "Keluar dari aplikasi?"; Kembali sekali lagi atau tombol Keluar menutup aplikasi, Tetap di sini kembali ke aplikasi.
+- Favorit dan Riwayat punya layar sendiri (menu bawah atau tombol ★ Favorit).
+- Aurora Kaca di layar lebar tetap dua panel: pencarian di kiri, hasil di kanan.
+- Di tab browser biasa, "Keluar" hanya mundur ke halaman sebelumnya (situs tidak dapat menutup tab); pada aplikasi terpasang (PWA) aplikasi tertutup.
