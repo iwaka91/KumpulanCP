@@ -118,3 +118,7 @@ Saran IPS/IPA Fase E dalam `cp-relations.js` dibatasi untuk 046-2025. Pada perub
 - **Tampilan:** tab "Cari kata kunci"/"Telusuri bertahap", kartu hasil ringkas, aksen emas, tema Auto/Terang/Gelap manual, tampilan cetak.
 - **UX:** kartu "Lanjutkan membaca", pilihan terakhir diingat, "Salin + sumber", toleransi salah ketik (`CPSearch.correct`, saran mapel), tautan langsung `#cp=<id>&j=<jenjang>`, tombol "↓ Lihat CP lengkap".
 - **Fitur:** Bandingkan fase, ekspor **Word** (`cp-export.js`, .doc berbasis HTML, tanpa pustaka luar), ekspor **PDF** lewat dialog cetak peramban, folder dan catatan pada favorit (disimpan lokal di `localStorage`, ikut kunci `kumpulan-cp-library-v1`).
+
+## Pengaturan dan tema
+- Tombol **⚙ Pengaturan** membuka dialog tema (Auto, Terang, Gelap, **Rimba Kalimantan**, **Kertas Sepia**) dan ukuran teks CP. Tema disimpan di `localStorage` (`kumpulan-cp-theme`); tema baru hanya mengubah variabel warna di `styles.css` (`:root[data-theme="rimba"|"sepia"]`).
+- Bagian Tentang memuat ajakan dukungan lewat Saweria (saweria.co/totogutomo).

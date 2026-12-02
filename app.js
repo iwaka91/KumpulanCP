@@ -307,15 +307,19 @@
   if(focus)(cari?quick.input:controls.subjectInput).focus({preventScroll:true});
  }
  function initTheme(){
-  const KEY='kumpulan-cp-theme',order=['auto','light','dark'],names={auto:'otomatis',light:'terang',dark:'gelap'};let cur='auto';
+  const KEY='kumpulan-cp-theme',order=['auto','light','dark','rimba','sepia'],bar={auto:'#1d3557',light:'#1d3557',dark:'#0f1a28',rimba:'#1f4a33',sepia:'#5c3516'};let cur='auto';
   try{const t=localStorage.getItem(KEY);if(order.includes(t))cur=t}catch(_){}
+  const meta=document.querySelector('meta[name="theme-color"]');
   const apply=()=>{if(cur==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=cur;
-   const b=$('theme-toggle');b.setAttribute('aria-label','Tema: '+names[cur]);b.title='Tema: '+names[cur]+' (ketuk untuk ganti)';b.textContent='Tema: '+(cur==='light'?'Terang':cur==='dark'?'Gelap':'Auto');
+   if(meta)meta.setAttribute('content',bar[cur]);
+   for(const r of document.querySelectorAll('input[name="theme"]'))r.checked=r.value===cur;
    try{if(cur==='auto')localStorage.removeItem(KEY);else localStorage.setItem(KEY,cur)}catch(_){}};
-  $('theme-toggle').addEventListener('click',()=>{cur=order[(order.indexOf(cur)+1)%order.length];apply()});apply();
+  for(const r of document.querySelectorAll('input[name="theme"]'))r.addEventListener('change',()=>{if(r.checked){cur=r.value;apply()}});
+  apply();
  }
  function initChrome(){
   initTheme();
+  const setd=$('settings-dialog');$('settings-open').addEventListener('click',()=>setd.showModal());$('settings-close').addEventListener('click',()=>setd.close());setd.addEventListener('click',e=>{if(e.target===setd)setd.close()});
   const cmp=$('compare-dialog');$('compare-close').addEventListener('click',()=>cmp.close());cmp.addEventListener('click',e=>{if(e.target===cmp)cmp.close()});
   let mode='cari';try{if(localStorage.getItem('kumpulan-cp-mode')==='telusur')mode='telusur'}catch(_){}
   showMode(mode,false);
@@ -325,7 +329,7 @@
   about.addEventListener('click',e=>{if(e.target===about)about.close()});
   const KEY='kumpulan-cp-fs',steps=[0.9,1,1.15,1.3,1.5];let i=1;
   try{const v=parseFloat(localStorage.getItem(KEY));const k=steps.indexOf(v);if(k>=0)i=k}catch(_){}
-  const apply=()=>{document.documentElement.style.setProperty('--fs',steps[i]);$('fs-down').disabled=i===0;$('fs-up').disabled=i===steps.length-1;try{localStorage.setItem(KEY,String(steps[i]))}catch(_){}};
+  const apply=()=>{document.documentElement.style.setProperty('--fs',steps[i]);$('fs-label').textContent=Math.round(steps[i]*100)+'%';$('fs-down').disabled=i===0;$('fs-up').disabled=i===steps.length-1;try{localStorage.setItem(KEY,String(steps[i]))}catch(_){}};
   $('fs-down').addEventListener('click',()=>{if(i>0){i--;apply()}});$('fs-up').addEventListener('click',()=>{if(i<steps.length-1){i++;apply()}});apply();
  }
  function handleHash(){const h=location.hash;

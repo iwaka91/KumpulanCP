@@ -10,14 +10,14 @@
 <link rel="icon" href="icons/app.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 <title>Kumpulan CP — Capaian Pembelajaran</title>
-<script>try{var t=localStorage.getItem("kumpulan-cp-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem("kumpulan-cp-theme");if(t==="light"||t==="dark"||t==="rimba"||t==="sepia")document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <a class="skip-link" href="#keyword">Lewati ke pencarian</a>
 <div class="shell">
   <header class="topbar">
     <div class="brand"><span class="brand-mark" aria-hidden="true">▤</span><span><strong>Kumpulan CP</strong><small>Capaian Pembelajaran Nasional</small></span></div>
-    <div class="top-actions"><div class="fs-control" role="group" aria-label="Ukuran teks hasil CP"><button type="button" id="fs-down" class="ghost fs-btn" aria-label="Perkecil teks CP">A−</button><button type="button" id="fs-up" class="ghost fs-btn" aria-label="Perbesar teks CP">A+</button></div><button type="button" id="theme-toggle" class="ghost fs-btn" aria-label="Tema: otomatis" title="Ganti tema (otomatis, terang, gelap)">Tema: Auto</button><button type="button" id="about-open" class="ghost">Tentang</button><button id="install" class="ghost install" hidden>＋ Instal Aplikasi</button></div>
+    <div class="top-actions"><button type="button" id="settings-open" class="ghost">⚙ Pengaturan</button><button type="button" id="about-open" class="ghost">Tentang</button><button id="install" class="ghost install" hidden>＋ Instal Aplikasi</button></div>
   </header>
   <main>
     <div class="hero"><span class="eyebrow">PERPUSTAKAAN KURIKULUM</span><h1>Temukan CP.<br><span>Tepat dan cepat.</span></h1><p>Pilih jenjang, mata pelajaran, dan fase. Dapatkan teks CP beserta rujukan keputusan dan halaman sumber.</p></div>
@@ -70,10 +70,19 @@
 <div class="cmp-pickers"><div class="field"><label for="cmp-left">Kiri</label><select id="cmp-left"></select></div><div class="field"><label for="cmp-right">Kanan</label><select id="cmp-right"></select></div></div>
 <div class="cmp-grid"><section class="cmp-col" aria-live="polite"><h3 id="cmp-left-title"></h3><div id="cmp-left-body" class="cp-content"></div></section><section class="cmp-col"><h3 id="cmp-right-title"></h3><div id="cmp-right-body" class="cp-content"></div></section></div></dialog>
 <div id="print-sheet" class="print-sheet" aria-hidden="true"></div>
+<dialog id="settings-dialog" class="report-dialog" aria-labelledby="settings-title"><div class="report-top"><h2 id="settings-title">Pengaturan</h2><button type="button" id="settings-close" aria-label="Tutup" class="report-close">×</button></div>
+<fieldset class="set-group"><legend>Tema tampilan</legend><div id="theme-options" class="theme-options">
+<label class="theme-opt"><input type="radio" name="theme" value="auto"><span class="swatch sw-auto"></span><b>Auto</b><small>Ikut pengaturan HP</small></label>
+<label class="theme-opt"><input type="radio" name="theme" value="light"><span class="swatch sw-light"></span><b>Terang</b><small>Biru bersih</small></label>
+<label class="theme-opt"><input type="radio" name="theme" value="dark"><span class="swatch sw-dark"></span><b>Gelap</b><small>Hemat mata malam hari</small></label>
+<label class="theme-opt"><input type="radio" name="theme" value="rimba"><span class="swatch sw-rimba"></span><b>Rimba Kalimantan</b><small>Hijau rimba, aksen emas</small></label>
+<label class="theme-opt"><input type="radio" name="theme" value="sepia"><span class="swatch sw-sepia"></span><b>Kertas Sepia</b><small>Krem hangat, nyaman membaca</small></label></div></fieldset>
+<fieldset class="set-group"><legend>Ukuran teks CP</legend><div class="fs-control" role="group" aria-label="Ukuran teks hasil CP"><button type="button" id="fs-down" class="outline fs-btn" aria-label="Perkecil teks CP">A−</button><output id="fs-label" class="fs-label" aria-live="polite">100%</output><button type="button" id="fs-up" class="outline fs-btn" aria-label="Perbesar teks CP">A+</button></div></fieldset></dialog>
 <dialog id="about-dialog" class="report-dialog" aria-labelledby="about-title"><div class="report-top"><h2 id="about-title">Tentang Kumpulan CP</h2><button type="button" id="about-close" aria-label="Tutup" class="report-close">×</button></div>
 <p class="about-text">Aplikasi pencari Capaian Pembelajaran (CP) berdasarkan jenjang, mata pelajaran, dan fase. Berjalan di perangkat, tanpa akun, dan dapat dipakai offline.</p>
 <p class="about-maker"><strong>Toto Gutomo, S.Pd., Gr., M.Pd.</strong><br><span>Guru SMA Negeri 3 Maliku</span></p>
 <p class="about-text"><a href="https://totogutomo.com" target="_blank" rel="noopener noreferrer">totogutomo.com</a> · Belajar | Berkarya | Berinovasi</p>
+<p class="about-text support">☕ Suka dengan aplikasi ini? <b>Dukung pengembang dengan traktir</b> lewat Saweria: <a href="https://saweria.co/totogutomo" target="_blank" rel="noopener noreferrer">saweria.co/totogutomo</a></p>
 <p class="about-text">Kumpulan CP ©2026 | totogutomo.com</p></dialog>
 <script src="cp-extras.js" defer></script>
 <script src="cp-export.js" defer></script>
