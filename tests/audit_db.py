@@ -76,7 +76,7 @@ assert not exists('Sejarah','E','Umum')
 assert {r['phase'] for r in rec if r['source']=='021-2026'}==set('ABCDEF')
 for r in rec:
  if r['source']=='021-2026':
-  assert r['group']=='Umum' and len(re.findall(r'(?m)^\d+\.\d+\.?\s+.+
+  assert r['group']=='Umum' and len(re.findall(r'(?m)^\d+\.\d+\.?\s+.+$',r['text']))==5
 for section in [r for r in idx if r['section'].startswith('020-2026')]:
  assert set(section['phases'])==set('ABCDEF'),section
 
@@ -92,42 +92,6 @@ def eligible(r,grade):
  if g=='Umum':
   if grade!='SMK/MAK':return True
   return r['source'] in ('020-2026','021-2026') or re.sub(r'[, ]+',' ',s).strip() in ALLOWED or s.replace(',','') in ALLOWED
- if g=='SMK':return grade=='SMK/MAK'
- if g=='Paket':return grade.startswith('Paket ')
- return False
-keys=collections.defaultdict(list)
-for r in rec:
- for grade in PHASE:
-  if eligible(r,grade):
-   subject=r['subject']
-   if grade=='SMK/MAK' and subject=='Sejarah SMK/MAK':subject='Sejarah'
-   if grade=='SMK/MAK' and subject in ('Seni Musik','Seni Tari','Seni Teater'): subject += ' (Konsentrasi Keahlian)' if r['group']=='SMK' else ' (Umum)'
-   if grade=='Pendidikan Khusus':
-    subject=re.sub('^Pendidikan Khusus\\s+','',subject,flags=re.I)
-    if re.match('^Agama ',subject):subject='Pendidikan '+subject
-   keys[(grade,subject.lower(),r['phase'])].append(r['id'])
-conflicts={k:v for k,v in keys.items() if len(v)>1}
-assert not conflicts,list(conflicts.items())[:10]
-print('AUDIT PASS: records',len(rec),'headings',len(idx),'2026 OCR phase records',sum(r['source']=='020-2026' for r in rec),'unique grade-subject-phase',len(keys))
-
-# Wording discrepancy is in the primary PDF: preserve quote but mark UI note.
-assert {r["id"] for r in rec if r.get("sourceWarning")}=={"046-2025-II-XI-F", "046-2025-II-XXVIII-F"}
-,r['text']))==5
-for section in [r for r in idx if r['section'].startswith('020-2026')]:
- assert set(section['phases'])==set('ABCDEF'),section
-
-# Test eligibility mapping (a general SMA subject must not be shown as an SMK CP).
-PHASE={'PAUD':'Fondasi','SD/MI':'ABC','SMP/MTs':'D','SMA/MA':'EF','SMK/MAK':'EF','Paket A':'ABC','Paket B':'D','Paket C':'EF','Pendidikan Khusus':'FondasiABCDEF'}
-ALLOWED={'pendidikan pancasila','bahasa indonesia','matematika','pendidikan jasmaniolahraga dan kesehatan','seni musik','seni rupa','seni tari','seni teater','bahasa inggris','informatika'}
-def eligible(r,grade):
- p=r['phase'];g=r['group'];s=r['subject'].lower()
- if grade=='PAUD':return g=='PAUD'
- if grade=='Pendidikan Khusus':return g=='Khusus'
- if p not in ('A','B','C') if grade in ('SD/MI','Paket A') else False:return False
- if p not in ({'SMP/MTs':'D','Paket B':'D','SMA/MA':'EF','Paket C':'EF','SMK/MAK':'EF'}.get(grade,'ABC')):return False
- if g=='Umum':
-  if grade!='SMK/MAK':return True
-  return r['source']=='020-2026' or re.sub(r'[, ]+',' ',s).strip() in ALLOWED or s.replace(',','') in ALLOWED
  if g=='SMK':return grade=='SMK/MAK'
  if g=='Paket':return grade.startswith('Paket ')
  return False

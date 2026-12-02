@@ -17,6 +17,10 @@ on:
       - 'data/cp.json'
       - 'scripts/compile_active_db.py'
       - 'tests/test_regulation_switch.py'
+      - 'tests/audit_db.py'
+      - 'tests/check_data.py'
+      - 'tests/extras.test.cjs'
+      - 'cp-extras.js'
       - '.github/workflows/verify-modular-db.yml'
   pull_request:
     paths:
