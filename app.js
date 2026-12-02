@@ -94,7 +94,7 @@
  const verifyLabel=verifyStatus==='passed'?'✓ Cocok dengan teks digital PDF sumber':verifyStatus==='passed_visual'?'✓ Ditelaah visual terhadap pindaian sumber':'Belum diverifikasi terhadap keputusan sumber';
  const state=tag('div',verified?'verification verified':'verification scan',verifyLabel);info.append(state);if(r.sourceWarning)card.append(tag('div','warning',r.sourceWarning));
  const body=tag('div','cp-content');window.CPFormatter.render(body,r.text);if(keyword)highlightTerms(body,keyword);card.append(body);
- addCopyParts(body,r.text);
+ addCopyParts(body,r.text);addToc(body);
  const actions=tag('div','actions');const copy=tag('button','outline','⧉ Salin CP');copy.type='button';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(r.text);copy.textContent='✓ Tersalin'}catch(_){copy.textContent='Salin tidak tersedia; seleksi teks secara manual'}setTimeout(()=>copy.textContent='⧉ Salin CP',2000)});actions.append(copy);
  const cite=tag('button','outline','⧉ Salin + sumber');cite.type='button';cite.addEventListener('click',()=>copyText(cite,citation(r,grade),'⧉ Salin + sumber'));actions.append(cite);
  const share=tag('button','outline','🔗 Bagikan');share.type='button';share.addEventListener('click',async()=>{const url=shareUrl(r,grade),title=subjectName(r,grade)+' · Fase '+r.phase+' ('+grade+')';if(navigator.share){try{await navigator.share({title:'CP '+title,text:'Capaian Pembelajaran '+title,url});return}catch(e){if(e&&e.name==='AbortError')return}}copyText(share,url,'🔗 Bagikan','✓ Tautan tersalin')});actions.append(share);
@@ -164,6 +164,15 @@
  function citation(r,grade){const reg=r.source==='021-2026'?'BKPDM 021/2026':r.source==='020-2026'?'BKPDM 020/2026':r.source==='046-2025'?'BSKAP 046/H/KR/2025':r.source;
   return `${r.text}\n\n— Sumber: ${reg}, Lampiran ${r.annex}, hlm. ${r.pageStart}–${r.pageEnd}. ${subjectName(r,grade)}, Fase ${r.phase} (${grade}).\n${linkFor(r)}`}
  async function copyText(btn,text,label,okLabel='✓ Tersalin'){try{await navigator.clipboard.writeText(text);btn.textContent=okLabel}catch(_){btn.textContent='Salin tidak tersedia'}setTimeout(()=>btn.textContent=label,2000)}
+ function addToc(body){
+  const nodes=[...body.querySelectorAll('.cp-section,.cp-element')];if(nodes.length<3)return;
+  const nav=tag('nav','cp-toc');nav.setAttribute('aria-label','Isi halaman');nav.append(tag('span','cp-toc-title','Isi halaman'));
+  nodes.forEach((n,i)=>{const h=n.querySelector('h3'),label=(h?h.textContent:'').trim().replace(/\s+/g,' ');if(!label)return;
+   n.id=n.id||('cp-bag-'+Math.random().toString(36).slice(2,7)+i);
+   const b=tag('button','cp-toc-item',label.length>38?label.slice(0,36)+'…':label);b.type='button';b.title=label;
+   b.addEventListener('click',()=>{n.scrollIntoView({behavior:'smooth',block:'start'})});nav.append(b)});
+  if(nav.children.length>2)body.before(nav);
+ }
  function addCopyParts(body,source){
   const chunks=window.CPExtras.copySegments(source),nodes=[...body.querySelectorAll('.cp-section,.cp-element')];
   if(nodes.length!==chunks.length){console.warn('Copy-part mismatch',nodes.length,chunks.length);return}
@@ -307,14 +316,14 @@
   if(focus)(cari?quick.input:controls.subjectInput).focus({preventScroll:true});
  }
  function initTheme(){
-  const KEY='kumpulan-cp-theme',order=['editorial','aurora','neo'],bar={editorial:'#fdfcfa',aurora:'#0a0f1f',neo:'#fff4d6'};let cur='editorial';
+  const KEY='kumpulan-cp-theme',order=['neo','aurora','editorial'],bar={editorial:'#fdfcfa',aurora:'#0a0f1f',neo:'#fff4d6'};let cur='neo';
   try{const t=localStorage.getItem(KEY);if(order.includes(t))cur=t;else if(t==='dark')cur='aurora'}catch(_){}
   const meta=document.querySelector('meta[name="theme-color"]');
   const apply=()=>{document.documentElement.dataset.theme=cur;
    if(meta)meta.setAttribute('content',bar[cur]);
    for(const r of document.querySelectorAll('input[name="theme"]'))r.checked=r.value===cur;
-   try{localStorage.setItem(KEY,cur)}catch(_){}};
-  for(const r of document.querySelectorAll('input[name="theme"]'))r.addEventListener('change',()=>{if(r.checked){cur=r.value;apply()}});
+   };
+  for(const r of document.querySelectorAll('input[name="theme"]'))r.addEventListener('change',()=>{if(r.checked){cur=r.value;apply();try{localStorage.setItem(KEY,cur)}catch(_){}}});
   apply();
  }
  function initDock(setd){

@@ -120,5 +120,5 @@ Saran IPS/IPA Fase E dalam `cp-relations.js` dibatasi untuk 046-2025. Pada perub
 - **Fitur:** Bandingkan fase, ekspor **Word** (`cp-export.js`, .doc berbasis HTML, tanpa pustaka luar), ekspor **PDF** lewat dialog cetak peramban, folder dan catatan pada favorit (disimpan lokal di `localStorage`, ikut kunci `kumpulan-cp-library-v1`).
 
 ## Pengaturan dan tema
-- Tombol **⚙ Pengaturan** membuka dialog tema (**Editorial Elegan** sebagai bawaan, **Aurora Kaca**, dan **Neo Ceria**) dan ukuran teks CP. Tema disimpan di `localStorage` (`kumpulan-cp-theme`); tema baru hanya mengubah variabel warna di `styles.css` (`:root[data-theme="rimba"|"sepia"]`).
+- Tombol **⚙ Pengaturan** membuka dialog tema (**Neo Ceria** sebagai bawaan, **Aurora Kaca**, dan **Editorial Elegan** yang punya daftar isi CP) dan ukuran teks CP. Tema disimpan di `localStorage` (`kumpulan-cp-theme`); tema baru hanya mengubah variabel warna di `styles.css` (`:root[data-theme="rimba"|"sepia"]`).
 - Bagian Tentang memuat ajakan dukungan lewat Saweria (saweria.co/totogutomo).

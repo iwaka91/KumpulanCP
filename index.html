@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fdfcfa">
+<meta name="theme-color" content="#fff4d6">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Temukan Capaian Pembelajaran berdasarkan jenjang, mata pelajaran, dan fase. Bersumber dari regulasi resmi Kemendikdasmen.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/app.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 <title>Kumpulan CP — Capaian Pembelajaran</title>
-<script>(function(){var t="editorial";try{var s=localStorage.getItem("kumpulan-cp-theme");if(s==="aurora"||s==="neo"||s==="editorial")t=s;else if(s==="dark")t="aurora"}catch(e){}document.documentElement.dataset.theme=t})()</script>
+<script>(function(){var t="neo";try{var s=localStorage.getItem("kumpulan-cp-theme");if(s==="aurora"||s==="neo"||s==="editorial")t=s;else if(s==="dark")t="aurora"}catch(e){}document.documentElement.dataset.theme=t})()</script>
 </head>
 <body>
 <a class="skip-link" href="#keyword">Lewati ke pencarian</a>
@@ -22,7 +22,7 @@
   <main>
     <div class="hero"><span class="eyebrow">PERPUSTAKAAN KURIKULUM</span><h1>Temukan CP.<br><span>Tepat dan cepat.</span></h1><p>Pilih jenjang, mata pelajaran, dan fase. Dapatkan teks CP beserta rujukan keputusan dan halaman sumber.</p></div>
     <div id="resume" class="resume" hidden></div>
-<div class="mode-tabs" role="tablist" aria-label="Cara mencari CP"><button type="button" role="tab" id="mode-cari" class="mode-tab active" aria-selected="true" aria-controls="quick-panel">🔎 Cari kata kunci</button><button type="button" role="tab" id="mode-telusur" class="mode-tab" aria-selected="false" aria-controls="search-panel" tabindex="-1">☰ Telusuri bertahap</button></div>
+<div class="mode-tabs" role="tablist" aria-label="Cara mencari CP"><button type="button" role="tab" id="mode-cari" class="mode-tab active" aria-selected="true" aria-controls="quick-panel">Cari kata kunci</button><button type="button" role="tab" id="mode-telusur" class="mode-tab" aria-selected="false" aria-controls="search-panel" tabindex="-1">Telusuri bertahap</button></div>
 <section class="quick-panel" id="quick-panel" role="tabpanel" aria-labelledby="mode-cari">
       <div class="section-head quick-head"><div><span class="eyebrow">PENCARIAN CEPAT</span><h2 id="quick-title">Cari mata pelajaran atau isi CP</h2></div></div>
       <form id="keyword-form" role="search">
@@ -72,9 +72,9 @@
 <div id="print-sheet" class="print-sheet" aria-hidden="true"></div>
 <dialog id="settings-dialog" class="report-dialog" aria-labelledby="settings-title"><div class="report-top"><h2 id="settings-title">Pengaturan</h2><button type="button" id="settings-close" aria-label="Tutup" class="report-close">×</button></div>
 <fieldset class="set-group"><legend>Tema tampilan</legend><div id="theme-options" class="theme-options">
-<label class="theme-opt"><input type="radio" name="theme" value="editorial"><span class="swatch sw-editorial"></span><b>Editorial Elegan</b><small>Putih, huruf serif, tenang dan lega</small></label>
+<label class="theme-opt"><input type="radio" name="theme" value="neo"><span class="swatch sw-neo"></span><b>Neo Ceria</b><small>Krem ceria, garis tebal, tombol besar</small></label>
 <label class="theme-opt"><input type="radio" name="theme" value="aurora"><span class="swatch sw-aurora"></span><b>Aurora Kaca</b><small>Gelap modern, kartu kaca, menu melayang</small></label>
-<label class="theme-opt"><input type="radio" name="theme" value="neo"><span class="swatch sw-neo"></span><b>Neo Ceria</b><small>Krem ceria, garis tebal, tombol besar</small></label></div></fieldset>
+<label class="theme-opt"><input type="radio" name="theme" value="editorial"><span class="swatch sw-editorial"></span><b>Editorial Elegan</b><small>Putih, huruf serif, tenang dan lega</small></label></div></fieldset>
 <fieldset class="set-group"><legend>Ukuran teks CP</legend><div class="fs-control" role="group" aria-label="Ukuran teks hasil CP"><button type="button" id="fs-down" class="outline fs-btn" aria-label="Perkecil teks CP">A−</button><output id="fs-label" class="fs-label" aria-live="polite">100%</output><button type="button" id="fs-up" class="outline fs-btn" aria-label="Perbesar teks CP">A+</button></div></fieldset></dialog>
 <dialog id="about-dialog" class="report-dialog" aria-labelledby="about-title"><div class="report-top"><h2 id="about-title">Tentang Kumpulan CP</h2><button type="button" id="about-close" aria-label="Tutup" class="report-close">×</button></div>
 <p class="about-text">Aplikasi pencari Capaian Pembelajaran (CP) berdasarkan jenjang, mata pelajaran, dan fase. Berjalan di perangkat, tanpa akun, dan dapat dipakai offline.</p>
