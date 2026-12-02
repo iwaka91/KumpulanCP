@@ -10,13 +10,13 @@ const smkGeneral=new Set(['pendidikanpancasila','bahasaindonesia','matematika','
 function relevant(row,grade){
  if(row.group==='PAUD')return grade==='PAUD';if(row.group==='Khusus')return grade==='Pendidikan Khusus';
  if(['PAUD','Pendidikan Khusus'].includes(grade)||!phases[grade]?.includes(row.phase))return false;
- if(row.group==='Umum')return grade!=='SMK/MAK'||row.source==='020-2026'||smkGeneral.has(canon(row.subject));
+ if(row.group==='Umum')return grade!=='SMK/MAK'||['020-2026','021-2026'].includes(row.source)||smkGeneral.has(canon(row.subject));
  return row.group==='SMK'?grade==='SMK/MAK':row.group==='Paket'&&grade.startsWith('Paket ');
 }
 function name(row,grade){if(row.group==='SMK'&&row.subject==='Sejarah SMK/MAK')return 'Sejarah';return row.subject;}
 const index=createIndex(db.records,grades,relevant,name);
-assert.equal(db.records.length,577);
-assert.equal(index.length,577);
+assert.equal(db.records.length,583);
+assert.equal(index.length,583);
 function has(query,grade,phase,subject){return search(index,query,{grade,phase,limit:2000}).results.some(x=>x.item.row.subject===subject)}
 assert.ok(has('sejarah','SMA/MA','F','Sejarah'));
 assert.ok(has('IPS','SMA/MA','E','Ilmu Pengetahuan Sosial'));
@@ -34,3 +34,4 @@ for(const grade of grades){let x=search(index,'pembelajaran',{grade,limit:10});a
 assert.equal(index.find(x=>x.row.subject==='Sejarah').row.text,db.records.find(x=>x.subject==='Sejarah').text);
 const a=search(index,'sejarah',{limit:8}),b=search(index,'sejarah',{limit:8});assert.deepEqual(a.results.map(x=>x.item.row.id),b.results.map(x=>x.item.row.id));
 console.log('PASS: pencarian nama mapel dan isi CP, batas hasil, filter jenjang/fase, sumber utuh');
+for(const grade of ['SMA/MA','SMK/MAK','Paket C'])assert.ok(has('kepercayaan',grade,'E',"Pendidikan Kepercayaan terhadap Tuhan Yang Maha Esa dan Budi Pekerti"));

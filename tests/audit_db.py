@@ -4,18 +4,19 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 db=json.loads((ROOT/'data/cp.json').read_text('utf-8'))
 idx=json.loads((ROOT/'data/index_audit.json').read_text('utf-8'))
-rec=db['records']; assert len(idx)==303,(len(idx),'source section count')
-assert len(rec)>=570
+rec=db['records']; assert len(idx)==304,(len(idx),'source section count')
+assert len(rec)==583
 assert len(set(r['id'] for r in rec))==len(rec)
 assert sum(r['source']=='020-2026' for r in rec)==72
 assert sum(r['source']=='046-2025' for r in rec)==505
+assert sum(r['source']=='021-2026' for r in rec)==6
 assert sum(r['section'].startswith('046-2025') for r in idx)==291
 assert sum(r['section'].startswith('020-2026') for r in idx)==12
 P2025={'I':(7,22),'II':(23,347),'III':(348,1190),'IV':(1191,1287),'V':(1288,1691)}
 P2026={'I':(4,44),'II':(45,79)}
 bad=[]
 for r in rec:
- lo,hi=(P2025 if r['source']=='046-2025' else P2026)[r['annex']]
+ lo,hi=({'Tunggal':(4,9)} if r['source']=='021-2026' else P2025 if r['source']=='046-2025' else P2026)[r['annex']]
  if not lo<=r['sectionPage']<=r['pageStart']<=r['pageEnd']<=hi:bad.append((r['id'],'page bounds'))
  if r['phase'] not in ('Fondasi','A','B','C','D','E','F'):bad.append((r['id'],'invalid phase'))
  if len(r['text'])<60:bad.append((r['id'],'short text'))
@@ -25,12 +26,12 @@ for r in rec:
  if r['source']=='046-2025':
   assert r['reviewed'] is False
   assert r.get('verification',{}).get('status')=='passed'
- if r['source']=='020-2026':
+ if r['source'] in ('020-2026','021-2026'):
   v=r.get('verification',{}).get('status')
   assert v=='passed_visual',(r['id'],v)
   assert r['reviewed'] == (v=='passed_visual')
 assert not bad,bad[:25]
-assert sum(r.get('verification',{}).get('status')=='passed_visual' for r in rec)==72
+assert sum(r.get('verification',{}).get('status')=='passed_visual' for r in rec)==78
 assert sum(r.get('verification',{}).get('status')=='table_review_pending' for r in rec)==0
 assert all('[Isi tabel perlu ditinjau pada PDF asli]' not in r['text'] for r in rec)
 # All original 2026 scan tables have 10 Christian subelements or 4 Catholic elements.
@@ -72,7 +73,46 @@ assert exists('Ilmu Pengetahuan Sosial','E','Umum')
 assert exists('Sejarah','F','Umum')
 assert exists('Sejarah SMK/MAK','E','SMK')
 assert not exists('Sejarah','E','Umum')
-assert not any('Kepercayaan' in r['subject'] for r in rec)
+assert {r['phase'] for r in rec if r['source']=='021-2026'}==set('ABCDEF')
+for r in rec:
+ if r['source']=='021-2026':
+  assert r['group']=='Umum' and len(re.findall(r'(?m)^\d+\.\d+\.?\s+.+
+for section in [r for r in idx if r['section'].startswith('020-2026')]:
+ assert set(section['phases'])==set('ABCDEF'),section
+
+# Test eligibility mapping (a general SMA subject must not be shown as an SMK CP).
+PHASE={'PAUD':'Fondasi','SD/MI':'ABC','SMP/MTs':'D','SMA/MA':'EF','SMK/MAK':'EF','Paket A':'ABC','Paket B':'D','Paket C':'EF','Pendidikan Khusus':'FondasiABCDEF'}
+ALLOWED={'pendidikan pancasila','bahasa indonesia','matematika','pendidikan jasmaniolahraga dan kesehatan','seni musik','seni rupa','seni tari','seni teater','bahasa inggris','informatika'}
+def eligible(r,grade):
+ p=r['phase'];g=r['group'];s=r['subject'].lower()
+ if grade=='PAUD':return g=='PAUD'
+ if grade=='Pendidikan Khusus':return g=='Khusus'
+ if p not in ('A','B','C') if grade in ('SD/MI','Paket A') else False:return False
+ if p not in ({'SMP/MTs':'D','Paket B':'D','SMA/MA':'EF','Paket C':'EF','SMK/MAK':'EF'}.get(grade,'ABC')):return False
+ if g=='Umum':
+  if grade!='SMK/MAK':return True
+  return r['source'] in ('020-2026','021-2026') or re.sub(r'[, ]+',' ',s).strip() in ALLOWED or s.replace(',','') in ALLOWED
+ if g=='SMK':return grade=='SMK/MAK'
+ if g=='Paket':return grade.startswith('Paket ')
+ return False
+keys=collections.defaultdict(list)
+for r in rec:
+ for grade in PHASE:
+  if eligible(r,grade):
+   subject=r['subject']
+   if grade=='SMK/MAK' and subject=='Sejarah SMK/MAK':subject='Sejarah'
+   if grade=='SMK/MAK' and subject in ('Seni Musik','Seni Tari','Seni Teater'): subject += ' (Konsentrasi Keahlian)' if r['group']=='SMK' else ' (Umum)'
+   if grade=='Pendidikan Khusus':
+    subject=re.sub('^Pendidikan Khusus\\s+','',subject,flags=re.I)
+    if re.match('^Agama ',subject):subject='Pendidikan '+subject
+   keys[(grade,subject.lower(),r['phase'])].append(r['id'])
+conflicts={k:v for k,v in keys.items() if len(v)>1}
+assert not conflicts,list(conflicts.items())[:10]
+print('AUDIT PASS: records',len(rec),'headings',len(idx),'2026 OCR phase records',sum(r['source']=='020-2026' for r in rec),'unique grade-subject-phase',len(keys))
+
+# Wording discrepancy is in the primary PDF: preserve quote but mark UI note.
+assert {r["id"] for r in rec if r.get("sourceWarning")}=={"046-2025-II-XI-F", "046-2025-II-XXVIII-F"}
+,r['text']))==5
 for section in [r for r in idx if r['section'].startswith('020-2026')]:
  assert set(section['phases'])==set('ABCDEF'),section
 

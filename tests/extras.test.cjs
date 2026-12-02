@@ -8,7 +8,9 @@ const e='Fase F\n1. Pemahaman Konsep\nMenjelaskan sejarah.\n2. Keterampilan Pros
 assert.equal(copySegments(e).length,2);
 assert.equal(copySegments('Elemen: Allah Berkarya\nCapaian Pembelajaran: Murid memahami.\nElemen: Gereja\nCapaian Pembelajaran: Murid mengenal.').length,2);
 const d=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../data/cp.json'),'utf8'));
-assert.equal(d.records.length,577);
+assert.equal(d.records.length,583);
 let sections=0;for(const r of d.records)sections+=copySegments(r.text).length;assert.ok(sections>100);
 const txt=reportText({id:'id-1',grade:'SMA/MA',subject:'Sejarah',phase:'F',annex:'II',pageStart:200,pageEnd:210,source:'046-2025',sourceUrl:'https://example.org',detail:'Salah eja'});
 assert.ok(txt.includes('Salah eja')&&txt.includes('Fase: F'));console.log('PASS v10',sections,'copy sections; autocomplete, favorites/history, error reports, database intact');
+
+const belief=d.records.filter(r=>r.source==='021-2026');assert.equal(belief.length,6);for(const r of belief)assert.equal(copySegments(r.text).length,5,r.id);

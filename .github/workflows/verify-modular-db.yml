@@ -49,6 +49,7 @@ jobs:
           node tests/search.test.cjs
           node tests/formatting.test.cjs
           node tests/relations.test.cjs
+          node tests/extras.test.cjs
       - name: Check compiled database matches active regulations
         run: python scripts/compile_active_db.py --check
       - name: Test full and partial replacements
@@ -59,7 +60,7 @@ jobs:
           import json,subprocess
           d=json.load(open('data/cp.json',encoding='utf-8'))
           counts={k:sum(r['source']==k for r in d['records']) for k in d['sources']}
-          if counts=={'046-2025':505,'020-2026':72}:
+          if counts=={'046-2025':505,'020-2026':72,'021-2026':6}:
               subprocess.run(['python','tests/check_data.py'],check=True)
               subprocess.run(['python','tests/audit_db.py'],check=True)
           else:

@@ -18,3 +18,5 @@ assert(s.some(x=>x.type==='phase')&&s.filter(x=>x.type==='section').length>=2&&s
 const kristen=db.records.find(r=>r.source==='020-2026'&&r.phase==='E'&&/Kristen/.test(r.subject)&&r.group==='Umum');
 assert(CPFormatter.parse(kristen.text).some(x=>x.type==='element'));
 console.log('LULUS: '+db.records.length+' entri, tanpa perubahan redaksi');
+
+for(const r of db.records.filter(r=>r.source==='021-2026'))assert.equal(CPFormatter.parse(r.text).filter(b=>b.type==='section').length,5,r.id);
