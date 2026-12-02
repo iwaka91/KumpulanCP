@@ -80,7 +80,7 @@ def compile_db(root, config=None):
         version = 'modular-draft-pending-review'
         status = 'regulation_selection_changed_requires_audit'
         notice = 'Susunan CP aktif berubah; audit kembali semua CP pengganti sebelum menjadi rujukan resmi.'
-        for field in ('verification', 'verification2026', 'sourceSections2025', 'sourceSections2026',
+        for field in ('verification', 'verification2026', 'verification0212026', 'sourceSections2025', 'sourceSections2026', 'sourceSections0212026',
                       'omittedSectionsFixed', 'activeSectionsNoPhase', 'buildMethod'):
             out_meta.pop(field, None)
         out_meta['activeSourceCounts'] = active_counts

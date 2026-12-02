@@ -33,7 +33,7 @@
   if(group==='Umum'){
    if(grade!=='SMK/MAK')return true;
    // Lampiran III lists exactly which general subjects refer to Lampiran II.
-   return r.source==='020-2026' || SMK_GENERAL.has(canon(r.subject));
+   return ['020-2026','021-2026'].includes(r.source) || SMK_GENERAL.has(canon(r.subject));
   }
   if(group==='SMK')return grade==='SMK/MAK';
   if(group==='Paket')return grade.startsWith('Paket ');
@@ -84,8 +84,8 @@
  function remember(v){try{localStorage.setItem(LAST_KEY,JSON.stringify(v))}catch(_){}}
  function recall(){try{const v=JSON.parse(localStorage.getItem(LAST_KEY)||'null');return v&&GRADES.includes(v.grade)&&typeof v.subject==='string'&&typeof v.phase==='string'?v:null}catch(_){return null}}
  const tag=(name,cls,text)=>{const e=document.createElement(name);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
- function linkFor(r){const base=db.sources[r.source];return `${base}#page=${r.pageStart}`;}
- function showRecord(r,grade,keyword=''){const card=tag('article','result-card');const heading=tag('div','card-heading');const info=tag('div','');info.append(tag('span','overline',`Fase ${r.phase} · ${grade}`),tag('h2','',subjectName(r,grade)),tag('div','subline',`Lampiran ${r.annex} · Halaman ${r.pageStart}–${r.pageEnd} · ${r.source==='020-2026'?'BKPDM 020/2026':r.source==='046-2025'?'BSKAP 046/H/KR/2025':r.source}`));heading.append(info);card.append(heading);
+ function linkFor(r){const base=db.sources[r.source];return r.source==='021-2026'?base:`${base}#page=${r.pageStart}`;}
+ function showRecord(r,grade,keyword=''){const card=tag('article','result-card');const heading=tag('div','card-heading');const info=tag('div','');info.append(tag('span','overline',`Fase ${r.phase} · ${grade}`),tag('h2','',subjectName(r,grade)),tag('div','subline',`Lampiran ${r.annex} · Halaman ${r.pageStart}–${r.pageEnd} · ${r.source==='021-2026'?'BKPDM 021/2026':r.source==='020-2026'?'BKPDM 020/2026':r.source==='046-2025'?'BSKAP 046/H/KR/2025':r.source}`));heading.append(info);card.append(heading);
  const entry={id:r.id,grade},fav=tag('button','card-favorite');fav.type='button';
  const updateFav=()=>{const yes=library.has(entry);fav.textContent=yes?'★ Favorit':'☆ Favorit';fav.setAttribute('aria-label',yes?'Hapus dari favorit':'Tambah ke favorit');fav.setAttribute('aria-pressed',String(yes))};
  updateFav();fav.addEventListener('click',()=>{const cur=library.getFavorite(entry);if(cur&&cur.note&&!confirm('Menghapus dari favorit juga menghapus catatan Anda. Lanjutkan?'))return;library.toggle(entry);updateFav();renderSaved();const box=fav.closest('.result-card')?.querySelector('.fav-extra');if(box)box.refresh&&box.refresh()});heading.append(fav);
@@ -105,7 +105,7 @@
  mk('⇩ Word',()=>exportWord([{r,grade,fav:library.getFavorite({id:r.id,grade})}]));
  mk('⇩ PDF / Cetak',()=>printSheet([{r,grade,fav:library.getFavorite({id:r.id,grade})}]));
  mk('⚑ Lapor kesalahan',()=>openReport(r,grade));
- const source=tag('a','outline','PDF asli ↗');source.href=linkFor(r);source.target='_blank';source.rel='noopener noreferrer';moreBox.append(source);
+ const source=tag('a','outline',r.source==='021-2026'?'Katalog regulasi ↗':'PDF asli ↗');source.href=linkFor(r);source.target='_blank';source.rel='noopener noreferrer';moreBox.append(source);
  actions.append(more);card.append(actions);
  card.append(favExtra(entry,()=>updateFav()));card.append(tag('p','source',`ID data: ${r.id} · Status: ${verifyStatus==='passed'?'cocok teks PDF digital':verifyStatus==='passed_visual'?'ditelaah visual dari gambar PDF':'belum diverifikasi'} · Sumber: ${r.source}`));result.append(card);
  }
@@ -127,7 +127,7 @@
  }
  // ---- Ekspor Word / PDF ----
  function renderHtml(text){const d=document.createElement('div');window.CPFormatter.render(d,text);return d.innerHTML}
- const regName=r=>r.source==='020-2026'?'BKPDM 020/2026':r.source==='046-2025'?'BSKAP 046/H/KR/2025':r.source;
+ const regName=r=>r.source==='021-2026'?'BKPDM 021/2026':r.source==='020-2026'?'BKPDM 020/2026':r.source==='046-2025'?'BSKAP 046/H/KR/2025':r.source;
  function exportWord(list){
   if(!list.length)return;
   const items=list.map(({r,grade,fav})=>({heading:`${subjectName(r,grade)} — Fase ${r.phase} (${grade})`,sub:`${regName(r)}, Lampiran ${r.annex}, hlm. ${r.pageStart}–${r.pageEnd}`,html:renderHtml(r.text),note:fav&&fav.note,folder:fav&&fav.folder}));
@@ -161,7 +161,7 @@
   $('compare-dialog').showModal();
  }
  function shareUrl(r,grade){return location.origin+location.pathname+'#cp='+encodeURIComponent(r.id)+'&j='+encodeURIComponent(grade)}
- function citation(r,grade){const reg=r.source==='020-2026'?'BKPDM 020/2026':r.source==='046-2025'?'BSKAP 046/H/KR/2025':r.source;
+ function citation(r,grade){const reg=r.source==='021-2026'?'BKPDM 021/2026':r.source==='020-2026'?'BKPDM 020/2026':r.source==='046-2025'?'BSKAP 046/H/KR/2025':r.source;
   return `${r.text}\n\n— Sumber: ${reg}, Lampiran ${r.annex}, hlm. ${r.pageStart}–${r.pageEnd}. ${subjectName(r,grade)}, Fase ${r.phase} (${grade}).\n${linkFor(r)}`}
  async function copyText(btn,text,label,okLabel='✓ Tersalin'){try{await navigator.clipboard.writeText(text);btn.textContent=okLabel}catch(_){btn.textContent='Salin tidak tersedia'}setTimeout(()=>btn.textContent=label,2000)}
  function addCopyParts(body,source){
@@ -253,7 +253,7 @@
   const summary=tag('p','quick-count',found.total?found.total+' hasil cocok · menampilkan '+shown+' pertama':'Belum ada CP yang cocok');quick.results.append(summary);
   const list=tag('div','quick-list');quick.results.append(list);
   const renderItem=({item,grade})=>{const r=item.row;const article=tag('article','quick-item');const head=tag('div','quick-item-head');const h=tag('h3','',subjectName(r,grade));head.append(h,tag('span','quick-phase','Fase '+r.phase));article.append(head);
-   article.append(tag('p','quick-meta',item.grades.join(' · ')+' · '+(r.source==='020-2026'?'BKPDM 020/2026':r.source==='046-2025'?'BSKAP 046/2025':r.source)));
+   article.append(tag('p','quick-meta',item.grades.join(' · ')+' · '+(r.source==='021-2026'?'BKPDM 021/2026':r.source==='020-2026'?'BKPDM 020/2026':r.source==='046-2025'?'BSKAP 046/2025':r.source)));
    const snip=tag('p','quick-excerpt',excerpt(r,effective));highlightTerms(snip,effective);article.append(snip);
    const open=tag('button','quick-open','Buka CP lengkap →');open.type='button';open.addEventListener('click',()=>setSearch(grade,subjectName(r,grade),r.phase,effective));article.append(open);list.append(article);
   };

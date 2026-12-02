@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "id": "021-2026",
+  "sourceUrl": "https://sikn-live.cosmicdigital.co.id/unduhan/regulasi-kurikulum",
+  "sourceLinkType": "catalogue",
+  "sourceSha256": "6eeb3b79eabb4610332c3a6b6335921af3b93d840d7339319bc3c74cf34d8098",
+  "records": [
+    {
+      "id": "021-2026-LAMPIRAN-KEPERCAYAAN-A",
+      "subject": "Pendidikan Kepercayaan terhadap Tuhan Yang Maha Esa dan Budi Pekerti",
+      "phase": "A",
+      "group": "Umum",
+      "source": "021-2026",
+      "annex": "Tunggal",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "sectionPage": 4,
+      "text": "1. Fase A (Umumnya untuk Kelas I dan II SD/Program Paket A)\nPada akhir Fase A, murid memiliki kemampuan sebagai berikut:\n1.1. Sejarah\nMemahami kisah beberapa tokoh Kepercayaan Terhadap Tuhan Yang Maha Esa.\n1.2. Keagungan Tuhan\nMemahami dan mensyukuri keberadaan diri sendiri dan alam sekitar sebagai karunia ciptaan Tuhan.\n1.3. Budi Pekerti\nMemahami makna budi pekerti dan menerapkannya dalam berbagai aspek kehidupan.\n1.4. Martabat Spiritual\nMemahami tempat kegiatan ritual Kepercayaan Terhadap Tuhan Yang Maha Esa dan mengikuti ritualnya.\n1.5. Larangan dan Kewajiban\nMengenal larangan dan kewajiban sederhana dalam Kepercayaan Terhadap Tuhan Yang Maha Esa di lingkungan keluarga dan sekolah.",
+      "reviewed": true,
+      "quality": "Transkripsi langsung ditelaah terhadap gambar PDF asli",
+      "audit": {
+        "structural": "pass",
+        "transcription": "visually_proofread_against_original_pdf_pages"
+      },
+      "verification": {
+        "status": "passed_visual",
+        "level": "visual_pdf_image_proofreading",
+        "method": "direct_transcription_from_original_scanned_page_images",
+        "pages": [
+          6
+        ],
+        "reviewArtifact": "AUDIT_021_2026.md"
+      }
+    },
+    {
+      "id": "021-2026-LAMPIRAN-KEPERCAYAAN-B",
+      "subject": "Pendidikan Kepercayaan terhadap Tuhan Yang Maha Esa dan Budi Pekerti",
+      "phase": "B",
+      "group": "Umum",
+      "source": "021-2026",
+      "annex": "Tunggal",
+      "pageStart": 6,
+      "pageEnd": 7,
+      "sectionPage": 4,
+      "text": "2. Fase B (Umumnya untuk Kelas III dan IV SD/Program Paket A)\nPada akhir Fase B, murid memiliki kemampuan sebagai berikut:\n2.1. Sejarah\nMemahami keteladanan sikap tokoh Kepercayaan Terhadap Tuhan Yang Maha Esa di daerahnya.\n2.2. Keagungan Tuhan\nMemahami rasa syukur atas keagungan Tuhan Yang Maha Esa dengan cara manembah.\n2.3. Budi Pekerti\nMemahami sikap jujur dan tolong menolong dalam berinteraksi dengan keluarga dan lingkungan sekitar.\n2.4. Martabat Spiritual\nMemahami rasa syukur atas anugerah Tuhan Yang Maha Esa dengan melaksanakan kegiatan ritual Kepercayaan Terhadap Tuhan Yang Maha Esa dan menerapkan sikap budi pekerti luhur.\n2.5. Larangan dan Kewajiban\nMemahami sikap patuh terhadap bentuk-bentuk larangan dan kewajiban dalam ajaran Kepercayaan Terhadap Tuhan Yang Maha Esa.",
+      "reviewed": true,
+      "quality": "Transkripsi langsung ditelaah terhadap gambar PDF asli",
+      "audit": {
+        "structural": "pass",
+        "transcription": "visually_proofread_against_original_pdf_pages"
+      },
+      "verification": {
+        "status": "passed_visual",
+        "level": "visual_pdf_image_proofreading",
+        "method": "direct_transcription_from_original_scanned_page_images",
+        "pages": [
+          6,
+          7
+        ],
+        "reviewArtifact": "AUDIT_021_2026.md"
+      }
+    },
+    {
+      "id": "021-2026-LAMPIRAN-KEPERCAYAAN-C",
+      "subject": "Pendidikan Kepercayaan terhadap Tuhan Yang Maha Esa dan Budi Pekerti",
+      "phase": "C",
+      "group": "Umum",
+      "source": "021-2026",
+      "annex": "Tunggal",
+      "pageStart": 7,
+      "pageEnd": 7,
+      "sectionPage": 4,
+      "text": "3. Fase C (Umumnya untuk kelas V dan VI SD/Program Paket A)\nPada akhir Fase C, murid memiliki kemampuan sebagai berikut:\n3.1 Sejarah\nMemahami keragaman Kepercayaan Terhadap Tuhan Yang Maha Esa, dan kearifan lokal di daerahnya.\n3.2. Keagungan Tuhan\nMemahami rasa bersyukur kepada Tuhan Yang Maha Esa dengan mengikuti kegiatan seni tradisi nusantara di lingkungan sekolah.\n3.3. Budi Pekerti\nMemahami sikap dan perilaku budi pekerti luhur dalam berinteraksi dengan keluarga, masyarakat, serta kehidupan berbangsa dan bernegara.\n3.4. Martabat Spiritual\nMemahami adat, kesenian dan ritual Kepercayaan Terhadap Tuhan Yang Maha Esa serta kearifan lokal di daerahnya.\n3.5. Larangan dan Kewajiban\nMemahami manfaat mematuhi kewajiban dan tidak melanggar aturan dalam ajaran Kepercayaan Terhadap Tuhan Yang Maha Esa di lingkungan keluarga, sekolah, dan lingkungan sekitar.",
+      "reviewed": true,
+      "quality": "Transkripsi langsung ditelaah terhadap gambar PDF asli",
+      "audit": {
+        "structural": "pass",
+        "transcription": "visually_proofread_against_original_pdf_pages"
+      },
+      "verification": {
+        "status": "passed_visual",
+        "level": "visual_pdf_image_proofreading",
+        "method": "direct_transcription_from_original_scanned_page_images",
+        "pages": [
+          7
+        ],
+        "reviewArtifact": "AUDIT_021_2026.md"
+      }
+    },
+    {
+      "id": "021-2026-LAMPIRAN-KEPERCAYAAN-D",
+      "subject": "Pendidikan Kepercayaan terhadap Tuhan Yang Maha Esa dan Budi Pekerti",
+      "phase": "D",
+      "group": "Umum",
+      "source": "021-2026",
+      "annex": "Tunggal",
+      "pageStart": 7,
+      "pageEnd": 8,
+      "sectionPage": 4,
+      "text": "4. Fase D (Umumnya untuk kelas VII, VIII dan IX SMP/Program Paket B)\nPada akhir Fase D, murid memiliki kemampuan sebagai berikut:\n4.1. Sejarah\nMemahami perjuangan Tokoh Kepercayaan Terhadap Tuhan Yang Maha Esa untuk eksistensi ajaran, keragaman, dan keberadaan Penghayat Kepercayaan Terhadap Tuhan Yang Maha Esa di Indonesia.\n4.2. Keagungan Tuhan\nMemahami sifat-sifat Tuhan Yang Maha Esa dan kemahakuasaan-Nya di dalam berbagai peristiwa kehidupan.\n4.3. Budi Pekerti\nMemahami pengamalan sikap budi pekerti luhur pada diri sendiri, dalam kehidupan bermasyarakat, berbangsa dan bernegara.\n4.4. Martabat Spiritual\nMemahami adat istiadat, dan budaya lokal daerahnya sehingga dapat mengamalkan dan mengapresiasinya di dalam kehidupan sehari-hari.\n4.5. Larangan dan Kewajiban\nMemahami sebab dan akibat dari mengamalkan kewajiban dan melanggar larangan ajaran Kepercayaan Terhadap Tuhan Yang Maha Esa di dalam kehidupan sehari-hari.",
+      "reviewed": true,
+      "quality": "Transkripsi langsung ditelaah terhadap gambar PDF asli",
+      "audit": {
+        "structural": "pass",
+        "transcription": "visually_proofread_against_original_pdf_pages"
+      },
+      "verification": {
+        "status": "passed_visual",
+        "level": "visual_pdf_image_proofreading",
+        "method": "direct_transcription_from_original_scanned_page_images",
+        "pages": [
+          7,
+          8
+        ],
+        "reviewArtifact": "AUDIT_021_2026.md"
+      }
+    },
+    {
+      "id": "021-2026-LAMPIRAN-KEPERCAYAAN-E",
+      "subject": "Pendidikan Kepercayaan terhadap Tuhan Yang Maha Esa dan Budi Pekerti",
+      "phase": "E",
+      "group": "Umum",
+      "source": "021-2026",
+      "annex": "Tunggal",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "sectionPage": 4,
+      "text": "5. Fase E (Umumnya untuk kelas X SMA/SMK/Program Paket C)\nPada akhir Fase E, murid memiliki kemampuan sebagai berikut:\n5.1. Sejarah\nMenganalisis hubungan sejarah eksistensi Kepercayaan Terhadap Tuhan Yang Maha Esa dengan dinamika politik Indonesia dan perjuangan tokoh-tokohnya.\n5.2. Keagungan Tuhan\nMemahami hubungan keagungan Tuhan Yang Maha Esa dengan ketaatan melaksanakan ritual Kepercayaan Terhadap Tuhan Yang Maha Esa, dan adanya keragaman sistem Kepercayaan Terhadap Tuhan Yang Maha Esa.\n5.3. Budi Pekerti\nMenganalisis konsep prosedural penanaman sikap budi pekerti luhur dan penerapannya dalam diri, dan bermasyarakat, serta dalam kehidupan berbangsa dan bernegara berdasarkan nilai-nilai Pancasila.\n5.4. Martabat Spiritual\nMenganalisis pola spiritualitas dalam ritual Kepercayaan Terhadap Tuhan Yang Maha Esa, serta menghubungkan dengan kearifan lokal dalam adat istiadat, dan kesenian tradisional daerah masing-masing.\n5.5. Larangan dan Kewajiban\nMenganalisis berbagai ketentuan dalam ritual Kepercayaan Terhadap Tuhan Yang Maha Esa sebagai benteng pengendalian diri untuk secara konsisten menjalankan kewajiban dan menjauhi larangan dalam ajaran Kepercayaan Terhadap Tuhan Yang Maha Esa.",
+      "reviewed": true,
+      "quality": "Transkripsi langsung ditelaah terhadap gambar PDF asli",
+      "audit": {
+        "structural": "pass",
+        "transcription": "visually_proofread_against_original_pdf_pages"
+      },
+      "verification": {
+        "status": "passed_visual",
+        "level": "visual_pdf_image_proofreading",
+        "method": "direct_transcription_from_original_scanned_page_images",
+        "pages": [
+          8
+        ],
+        "reviewArtifact": "AUDIT_021_2026.md"
+      }
+    },
+    {
+      "id": "021-2026-LAMPIRAN-KEPERCAYAAN-F",
+      "subject": "Pendidikan Kepercayaan terhadap Tuhan Yang Maha Esa dan Budi Pekerti",
+      "phase": "F",
+      "group": "Umum",
+      "source": "021-2026",
+      "annex": "Tunggal",
+      "pageStart": 8,
+      "pageEnd": 9,
+      "sectionPage": 4,
+      "text": "6. Fase F (Umumnya untuk kelas XI dan XII SMA/SMK/Program Paket C)\nPada akhir Fase F, murid memiliki kemampuan sebagai berikut:\n6.1. Sejarah\nMenganalisis nilai-nilai ekologi dalam sistem Kepercayaan Terhadap Tuhan Yang Maha Esa dan kearifan lokal nusantara.\n6.2. Keagungan Tuhan\nMemahami percikan energi semesta dan Ketuhanan dalam diri untuk berbuat kebaikan selaras dengan hukum alam.\n6.3. Budi Pekerti\nMemahami kultur moral ke-Indonesia-an untuk melestarikan alam dalam lingkup kehidupan bermasyarakat, berbangsa, bernegara, dan pergaulan global.\n6.4. Martabat Spiritual\nMengkreasi nilai-nilai ajaran Kepercayaan Terhadap Tuhan Yang Maha Esa dalam menjaga kedamaian masyarakat di sekitarnya dan keseimbangan alam sebagai bagian dari merawat kehidupan.\n6.5. Larangan dan Kewajiban\nMengkolaborasikan dan mengkomunikasikan pentingnya kesadaran diri dalam menjalankan kewajiban dan menjauhi larangan dalam ajaran Kepercayaan Terhadap Tuhan Yang Maha Esa di lingkungan keluarga, sekolah, masyarakat, bangsa, negara dan lingkungan alam.",
+      "reviewed": true,
+      "quality": "Transkripsi langsung ditelaah terhadap gambar PDF asli",
+      "audit": {
+        "structural": "pass",
+        "transcription": "visually_proofread_against_original_pdf_pages"
+      },
+      "verification": {
+        "status": "passed_visual",
+        "level": "visual_pdf_image_proofreading",
+        "method": "direct_transcription_from_original_scanned_page_images",
+        "pages": [
+          8,
+          9
+        ],
+        "reviewArtifact": "AUDIT_021_2026.md"
+      }
+    }
+  ]
+}

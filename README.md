@@ -1,14 +1,14 @@
-# Kumpulan CP — PWA v5 (Audit visual 72 CP agama 2026)
+# Kumpulan CP — PWA v11 (Tiga regulasi CP)
 
 PWA statis untuk mencari CP menurut **Jenjang → Mata Pelajaran → Fase**. Ringan, tanpa akun, mendukung offline setelah sumber daya ter-cache.
 
 ## Status data (1 Desember 2026)
-- **577 entri per fase**: 505 dari BSKAP 046/H/KR/2025 (teks PDF digital), 72 dari BKPDM 020/2026 (OCR scan).
-- **303 judul bagian ditemukan** (291 dokumen 2025 + 12 dokumen 2026). Termasuk **40 judul 2025 yang terlewat** pada versi sebelumnya.
+- **583 entri per fase**: 505 dari BSKAP 046/H/KR/2025, 72 dari BKPDM 020/2026, dan 6 dari BKPDM 021/2026.
+- **304 judul bagian ditemukan** (291 dokumen 046/2025 + 12 dokumen 020/2026 + 1 dokumen 021/2026). Termasuk **40 judul 2025 yang terlewat** pada versi sebelumnya.
 - Batas antarbagian, phase heading, halaman tepat, dan risiko salah mewarisi CP umum ke SMK diperbaiki.
 - Entri lama agama 2025 tidak dipakai; agama baru mengikuti 020/2026 termasuk pendidikan khusus.
 - **505 dari 505 entri 2025 cocok dengan teks digital PDF resmi** (hanya spasi dan karakter tak terlihat dinormalisasi); ini pemeriksaan otomatis tekstual, bukan audit visual setiap halaman. **72 dari 72 entri CP agama 2026 telah ditelaah visual terhadap PDF pindaian dan diperbaiki**, termasuk 18 entri tabel yang berlanjut lintas halaman.
-- CP Pendidikan Kepercayaan terhadap Tuhan Yang Maha Esa **belum dimasukkan** (menunggu keputusan 021/2026).
+- CP Pendidikan Kepercayaan terhadap Tuhan Yang Maha Esa dan Budi Pekerti 021/2026 telah ditranskripsi langsung dan ditelaah terhadap PDF sumber (6 fase, 30 elemen).
 
 Lihat `AUDIT_2026_V5.md`, `AUDIT.md`, `data/verification_status.csv`, `data/index_audit.json`, dan `tests/audit_db.py`.
 
@@ -44,7 +44,7 @@ File `data/cp-2026-visual-overrides.json` menyimpan salinan 72 transkripsi visua
 
 ## Status keterbatasan
 
-Sumber 020/2026 berupa pindaian: seluruh 72 entri sudah ditelaah dari gambar asli, namun audit visual tidak berarti jaminan kesempurnaan karakter. Periksa PDF primer saat mengutip untuk penggunaan formal. CP Pendidikan Kepercayaan 021/2026 belum diimpor.
+Sumber 020/2026 berupa pindaian: seluruh 72 entri sudah ditelaah dari gambar asli, namun audit visual tidak berarti jaminan kesempurnaan karakter. Periksa PDF primer saat mengutip untuk penggunaan formal. CP Pendidikan Kepercayaan 021/2026 telah diimpor pada v11.
 
 
 ## Tampilan CP v6
@@ -101,6 +101,12 @@ Saran IPS/IPA Fase E dalam `cp-relations.js` dibatasi untuk 046-2025. Pada perub
 - **Favorit** dan **Riwayat** disimpan lokal dalam `localStorage`, tanpa akun, dan dapat digunakan offline. CP lama yang sudah tidak aktif ditandai tidak tersedia.
 - **Laporkan kesalahan** menyertakan identitas, fase, halaman, PDF primer dan catatan. Laporan bisa disalin atau dibuat sebagai GitHub Issue (akun GitHub diperlukan).
 - Tidak ada perubahan pada 577 entri CP. Unit test: `node tests/extras.test.cjs`.
+
+## BKPDM 021/2026 (v11)
+
+- `data/regulasi/021-2026.json` berisi enam CP Fase A–F; setiap fase memiliki lima elemen. Berlaku pada satuan reguler dan Paket A–C, termasuk SMK untuk E–F; tidak dibuat CP PAUD atau pendidikan khusus yang tidak tercantum dalam keputusan.
+- Sumber: salinan PDF yang diunggah pengguna, SHA-256 dicatat pada modul dan audit. Tautan aplikasi mengarah ke katalog SIKN karena URL PDF langsung belum berhasil diverifikasi.
+- Teks lama footer tentang OCR masih diaudit dihapus; 577 entri sebelumnya dipertahankan. Lihat `AUDIT_021_2026.md`.
 
 
 ## Kecepatan dan offline (bundle 2)

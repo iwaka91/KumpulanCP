@@ -2,7 +2,7 @@
 (function (root) {
  'use strict';
  const phaseRx=/^(?:\d+\.\s*)?Fase\s+(?:Fondasi|[A-F])\b/i;
- const headingRx=/^(\d+(?:\.\d+)*\.)\s+(.+)$/;
+ const headingRx=/^(\d+(?:\.\d+)+\.?|\d+\.)\s+(.+)$/;
  const bulletRx=/^([●•▪◦])\s*(.+)$/;
  const fieldRx=/^(Elemen|Subelemen|Capaian Pembelajaran):\s*(.*)$/i;
  const cleanLines=source=>String(source||'').replace(/\r\n?/g,'\n').split('\n').map(x=>x.trim());

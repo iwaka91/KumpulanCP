@@ -27,7 +27,7 @@ function createLibrary(storage){
   if('note' in patch){const t=String(patch.note||'').trim().slice(0,600);if(t)f.note=t;else delete f.note}
   persist();return true}}
 }
-const heading=/^(\d+(?:\.\d+)*\.)\s+(.+)$/;
+const heading=/^(\d+(?:\.\d+)+\.?|\d+\.)\s+(.+)$/;
 function isHeading(s){const m=s.match(heading);return !!(m&&!/^(?:\d+\.\s*)?Fase\s+/i.test(s)&&m[2].trim().length<=105&&!/[.!?;:]$/.test(m[2].trim()))}
 function copySegments(source){const lines=String(source||'').replace(/\r\n?/g,'\n').split('\n'),out=[];let cur=null;
 const flush=()=>{if(cur){cur.text=cur.lines.join('\n').trim();delete cur.lines;if(cur.text)out.push(cur)}cur=null};

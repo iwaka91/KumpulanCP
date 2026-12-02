@@ -24,6 +24,10 @@ on:
       - 'sw.js'
       - 'scripts/compile_active_db.py'
       - 'tests/test_regulation_switch.py'
+      - 'tests/audit_db.py'
+      - 'tests/check_data.py'
+      - 'tests/extras.test.cjs'
+      - 'cp-extras.js'
       - '.github/workflows/verify-modular-db.yml'
   pull_request:
     paths:
@@ -73,7 +77,7 @@ jobs:
           import json,subprocess
           d=json.load(open('data/cp.json',encoding='utf-8'))
           counts={k:sum(r['source']==k for r in d['records']) for k in d['sources']}
-          if counts=={'046-2025':505,'020-2026':72}:
+          if counts=={'046-2025':505,'020-2026':72,'021-2026':6}:
               subprocess.run(['python','tests/check_data.py'],check=True)
               subprocess.run(['python','tests/audit_db.py'],check=True)
           else:
