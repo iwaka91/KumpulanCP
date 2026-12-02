@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1d3557">
+<meta name="theme-color" content="#fdfcfa">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Temukan Capaian Pembelajaran berdasarkan jenjang, mata pelajaran, dan fase. Bersumber dari regulasi resmi Kemendikdasmen.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/app.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 <title>Kumpulan CP — Capaian Pembelajaran</title>
-<script>try{var t=localStorage.getItem("kumpulan-cp-theme");if(t==="light"||t==="dark"||t==="rimba"||t==="sepia")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>(function(){var t="editorial";try{var s=localStorage.getItem("kumpulan-cp-theme");if(s==="aurora"||s==="neo"||s==="editorial")t=s;else if(s==="dark")t="aurora"}catch(e){}document.documentElement.dataset.theme=t})()</script>
 </head>
 <body>
 <a class="skip-link" href="#keyword">Lewati ke pencarian</a>
@@ -72,11 +72,9 @@
 <div id="print-sheet" class="print-sheet" aria-hidden="true"></div>
 <dialog id="settings-dialog" class="report-dialog" aria-labelledby="settings-title"><div class="report-top"><h2 id="settings-title">Pengaturan</h2><button type="button" id="settings-close" aria-label="Tutup" class="report-close">×</button></div>
 <fieldset class="set-group"><legend>Tema tampilan</legend><div id="theme-options" class="theme-options">
-<label class="theme-opt"><input type="radio" name="theme" value="auto"><span class="swatch sw-auto"></span><b>Auto</b><small>Ikut pengaturan HP</small></label>
-<label class="theme-opt"><input type="radio" name="theme" value="light"><span class="swatch sw-light"></span><b>Terang</b><small>Biru bersih</small></label>
-<label class="theme-opt"><input type="radio" name="theme" value="dark"><span class="swatch sw-dark"></span><b>Gelap</b><small>Hemat mata malam hari</small></label>
-<label class="theme-opt"><input type="radio" name="theme" value="rimba"><span class="swatch sw-rimba"></span><b>Rimba Kalimantan</b><small>Hijau rimba, aksen emas</small></label>
-<label class="theme-opt"><input type="radio" name="theme" value="sepia"><span class="swatch sw-sepia"></span><b>Kertas Sepia</b><small>Krem hangat, nyaman membaca</small></label></div></fieldset>
+<label class="theme-opt"><input type="radio" name="theme" value="editorial"><span class="swatch sw-editorial"></span><b>Editorial Elegan</b><small>Putih, huruf serif, tenang dan lega</small></label>
+<label class="theme-opt"><input type="radio" name="theme" value="aurora"><span class="swatch sw-aurora"></span><b>Aurora Kaca</b><small>Gelap modern, kartu kaca, menu melayang</small></label>
+<label class="theme-opt"><input type="radio" name="theme" value="neo"><span class="swatch sw-neo"></span><b>Neo Ceria</b><small>Krem ceria, garis tebal, tombol besar</small></label></div></fieldset>
 <fieldset class="set-group"><legend>Ukuran teks CP</legend><div class="fs-control" role="group" aria-label="Ukuran teks hasil CP"><button type="button" id="fs-down" class="outline fs-btn" aria-label="Perkecil teks CP">A−</button><output id="fs-label" class="fs-label" aria-live="polite">100%</output><button type="button" id="fs-up" class="outline fs-btn" aria-label="Perbesar teks CP">A+</button></div></fieldset></dialog>
 <dialog id="about-dialog" class="report-dialog" aria-labelledby="about-title"><div class="report-top"><h2 id="about-title">Tentang Kumpulan CP</h2><button type="button" id="about-close" aria-label="Tutup" class="report-close">×</button></div>
 <p class="about-text">Aplikasi pencari Capaian Pembelajaran (CP) berdasarkan jenjang, mata pelajaran, dan fase. Berjalan di perangkat, tanpa akun, dan dapat dipakai offline.</p>
@@ -84,6 +82,11 @@
 <p class="about-text"><a href="https://totogutomo.com" target="_blank" rel="noopener noreferrer">totogutomo.com</a> · Belajar | Berkarya | Berinovasi</p>
 <p class="about-text support">☕ Suka dengan aplikasi ini? <b>Dukung pengembang dengan traktir</b> lewat Saweria: <a href="https://saweria.co/totogutomo" target="_blank" rel="noopener noreferrer">saweria.co/totogutomo</a></p>
 <p class="about-text">Kumpulan CP ©2026 | totogutomo.com</p></dialog>
+<nav id="dock" class="dock" aria-label="Menu utama">
+<button type="button" id="dock-cari" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>Cari</button>
+<button type="button" id="dock-fav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Favorit</button>
+<button type="button" id="dock-riwayat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Riwayat</button>
+<button type="button" id="dock-atur"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Atur</button></nav>
 <script src="cp-extras.js" defer></script>
 <script src="cp-export.js" defer></script>
 <script src="cp-formatter.js" defer></script>

@@ -307,19 +307,27 @@
   if(focus)(cari?quick.input:controls.subjectInput).focus({preventScroll:true});
  }
  function initTheme(){
-  const KEY='kumpulan-cp-theme',order=['auto','light','dark','rimba','sepia'],bar={auto:'#1d3557',light:'#1d3557',dark:'#0f1a28',rimba:'#1f4a33',sepia:'#5c3516'};let cur='auto';
-  try{const t=localStorage.getItem(KEY);if(order.includes(t))cur=t}catch(_){}
+  const KEY='kumpulan-cp-theme',order=['editorial','aurora','neo'],bar={editorial:'#fdfcfa',aurora:'#0a0f1f',neo:'#fff4d6'};let cur='editorial';
+  try{const t=localStorage.getItem(KEY);if(order.includes(t))cur=t;else if(t==='dark')cur='aurora'}catch(_){}
   const meta=document.querySelector('meta[name="theme-color"]');
-  const apply=()=>{if(cur==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=cur;
+  const apply=()=>{document.documentElement.dataset.theme=cur;
    if(meta)meta.setAttribute('content',bar[cur]);
    for(const r of document.querySelectorAll('input[name="theme"]'))r.checked=r.value===cur;
-   try{if(cur==='auto')localStorage.removeItem(KEY);else localStorage.setItem(KEY,cur)}catch(_){}};
+   try{localStorage.setItem(KEY,cur)}catch(_){}};
   for(const r of document.querySelectorAll('input[name="theme"]'))r.addEventListener('change',()=>{if(r.checked){cur=r.value;apply()}});
   apply();
  }
+ function initDock(setd){
+  const ids=['dock-cari','dock-fav','dock-riwayat'],mark=id=>{for(const i of ids)$(i).classList.toggle('on',i===id)};
+  const goSaved=tab=>{savedTab=tab;renderSaved();document.querySelector('.saved-panel').scrollIntoView({behavior:'smooth'})};
+  $('dock-cari').addEventListener('click',()=>{mark('dock-cari');showMode('cari',false);window.scrollTo({top:0,behavior:'smooth'})});
+  $('dock-fav').addEventListener('click',()=>{mark('dock-fav');goSaved('favorites')});
+  $('dock-riwayat').addEventListener('click',()=>{mark('dock-riwayat');goSaved('history')});
+  $('dock-atur').addEventListener('click',()=>setd.showModal());
+ }
  function initChrome(){
   initTheme();
-  const setd=$('settings-dialog');$('settings-open').addEventListener('click',()=>setd.showModal());$('settings-close').addEventListener('click',()=>setd.close());setd.addEventListener('click',e=>{if(e.target===setd)setd.close()});
+  const setd=$('settings-dialog');initDock(setd);$('settings-open').addEventListener('click',()=>setd.showModal());$('settings-close').addEventListener('click',()=>setd.close());setd.addEventListener('click',e=>{if(e.target===setd)setd.close()});
   const cmp=$('compare-dialog');$('compare-close').addEventListener('click',()=>cmp.close());cmp.addEventListener('click',e=>{if(e.target===cmp)cmp.close()});
   let mode='cari';try{if(localStorage.getItem('kumpulan-cp-mode')==='telusur')mode='telusur'}catch(_){}
   showMode(mode,false);
