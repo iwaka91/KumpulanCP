@@ -1,10 +1,8 @@
 {
-  "version": "5.0.0-2026-visual-proofread-72-of-72",
-  "status": "505_digital_match__72_scanned_visual_proofread",
-  "notice": "505 entri 2025 cocok dengan teks PDF digital setelah normalisasi teknis; 72 entri CP Agama tahun 2026 telah ditelaah terhadap gambar pindaian termasuk tabel lintas halaman. Keputusan Kepercayaan 021/2026 belum termasuk.",
-  "unavailable": [
-    "Pendidikan Kepercayaan terhadap Tuhan Yang Maha Esa dan Budi Pekerti (BKPDM 021 Tahun 2026 belum diimpor)"
-  ],
+  "version": "11.0.0-three-regulations-verified",
+  "status": "505_digital_match__78_scanned_visual_review",
+  "notice": "505 entri 046/2025 lulus pencocokan teks digital; 72 entri 020/2026 dan 6 entri 021/2026 ditelaah terhadap gambar PDF sumber. Telaah tidak menjamin kesempurnaan setiap karakter.",
+  "unavailable": [],
   "meta": {
     "sourceSections2025": 291,
     "sourceSections2026": 12,
@@ -35,10 +33,23 @@
       "sourcePages": 79,
       "method": "native-resolution OCR crosschecked and transcribed against source images; cross-page table structure checked",
       "checkedAt": "2026-12-01"
+    },
+    "sourceSections0212026": 1,
+    "verification0212026": {
+      "source": "BKPDM 021/2026",
+      "sourcePages": 9,
+      "visualProofread": 6,
+      "elements": 30,
+      "sourceSha256": "6eeb3b79eabb4610332c3a6b6335921af3b93d840d7339319bc3c74cf34d8098",
+      "method": "direct transcription and visual review of CP pages 6–9",
+      "checkedAt": "2026-12-02",
+      "revokes": "057/H/KR/2022",
+      "sourceLinkType": "catalogue"
     }
   },
   "baselineSourceCounts": {
     "046-2025": 505,
-    "020-2026": 72
+    "020-2026": 72,
+    "021-2026": 6
   }
 }

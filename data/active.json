@@ -13,6 +13,12 @@
       "file": "regulasi/020-2026.json",
       "enabled": true,
       "exclude": []
+    },
+    {
+      "id": "021-2026",
+      "file": "regulasi/021-2026.json",
+      "enabled": true,
+      "exclude": []
     }
   ],
   "notes": [
