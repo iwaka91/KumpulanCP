@@ -1,4 +1,6 @@
-# Kumpulan CP — PWA v11 (Tiga regulasi CP)
+# Kumpulan CP
+
+**Situs resmi: [kumpulancp.totogutomo.com](https://kumpulancp.totogutomo.com/)**
 
 PWA statis untuk mencari CP menurut **Jenjang → Mata Pelajaran → Fase**. Ringan, tanpa akun, mendukung offline setelah sumber daya ter-cache.
 
@@ -12,13 +14,23 @@ PWA statis untuk mencari CP menurut **Jenjang → Mata Pelajaran → Fase**. Rin
 
 Lihat `AUDIT_2026_V5.md`, `AUDIT.md`, `data/verification_status.csv`, `data/index_audit.json`, dan `tests/audit_db.py`.
 
-## Memulai
+## Menggunakan Kumpulan CP
+
+1. Buka [situs resmi](https://kumpulancp.totogutomo.com/) di ponsel atau komputer, tanpa perlu mengunduh repositori atau membuat akun.
+2. Pilih **Jenjang → Mata Pelajaran → Fase**, atau cari dengan kata kunci.
+3. Buka hasil untuk membaca CP lengkap, menyalin teks, dan melihat rujukan halaman dokumen sumber.
+
+Untuk memasang aplikasi di layar utama, gunakan opsi **Instal aplikasi** atau **Tambahkan ke Layar Utama** jika tersedia di peramban. Buka aplikasi saat online terlebih dahulu agar berkas yang diperlukan tersimpan untuk penggunaan offline.
+
+## Menjalankan secara lokal (pengembang)
+
+Jalankan perintah berikut dari folder utama repositori:
 
 ```bash
 python -m http.server 8000
 ```
 
-Buka `http://localhost:8000` pada folder root. GitHub Pages: Settings → Pages → Deploy from a branch → main / root. Gunakan HTTPS untuk instal PWA. Offline perlu membuka situs sekali saat online.
+Lalu buka `http://localhost:8000`. Alamat ini hanya untuk pengembangan lokal; bagikan tautan situs resmi kepada pengguna.
 
 ## Basis regulasi dan pewarisan
 - Lampiran I 046/2025: PAUD/Fondasi.
